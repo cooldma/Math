@@ -24,7 +24,7 @@ Full proofs are in [`results.md`](results.md), and the chronological research lo
 | **Theorems 2 & 2C** | Integer intervals $[X\exp(-\frac{\log X}{\omega(X)}), X] \subset \mathbb{N}$ | Pure self-convolution $|r_A(n) - c\log n| = O(\omega(X)^{-1/10}\log n)$ for every $\omega(X) \to \infty$ | [`verify/verify_all_cyclic_and_2c.py`](verify/verify_all_cyclic_and_2c.py) |
 | **Theorem 2D** | All of $\mathbb{N}$ (global sharp upper bound) | $\limsup_{n\to\infty} r_A(n)/\log n = c$ everywhere + $\overline{d}(S) = 1$ convergence | — |
 | **Theorem 6 & Cor 6A** | All of $\mathbb{N}$ (2D badly approximable Kronecker + CRT) | Full natural density $d(E) = 1$ self-convolution convergence; bipartite $1_A * 1_B \sim c\log n$ | [`verify/verify_theorem6_density1.py`](verify/verify_theorem6_density1.py) |
-| **Theorem 6-sharp** | All of $\mathbb{N}$ (1-line prime-free Kronecker $S_1 \cup S_2$) | **Global sharp lower bound** $r_S(n) \ge c\log n - O((\log n)^{2/3}(\log\log n)^2)$ everywhere + quantitative density-$1$ convergence ($O(N(\log\log N)^6/\log N)$ exceptions at $\frac{\log n}{\log\log n}$, $O(N(\log\log N)^3/(\log N)^{1/2})$ at $(\log n)^{5/6}$) + zero-exception ultra-short tail $\le 2$ + power-saving self-strip localization | [`verify/verify_theorem6_sharp.py`](verify/verify_theorem6_sharp.py) |
+| **Theorem 6-sharp** | All of $\mathbb{N}$ (1-line prime-free Kronecker $S_1 \cup S_2$) | **Global sharp lower bound** $r_S(n) \ge c\log n - O((\log n)^{2/3}(\log\log n)^2)$ everywhere + **super-polynomial-in-$\log N$ density-$1$ convergence** ($O(N\exp(-c_2\frac{\sqrt{\log N}}{\log\log N})) \ll_A N(\log N)^{-A}$ at $\frac{\log n}{\log\log n}$; $O(N\exp(-c_2(\log N)^{1/3}))$ at $(\log n)^{5/6}$) via rectangular-box Lemma 6.1 + global bipartite $(1_{S_1}*1_{S_2})(n) \ll (\log n)^{3/2}$ + zero-exception ultra-short tail $\le 2$ + power-saving self-strip localization | [`verify/verify_theorem6_sharp.py`](verify/verify_theorem6_sharp.py), [`verify/verify_lemma6_1_sharp.py`](verify/verify_lemma6_1_sharp.py) |
 | **Theorems 12, 12B, 12C** | Analytic chirps on $\mathbb{N}$ ($\sum f \sim \sum |f|^2 \sim \sum \rho$) | Complex ($O((\log n)^{3/4})$, $\Gamma \approx 1.51$), smooth real ($O(\sqrt{\log n}(\log\log n)^{1/4})$), and **bump-free strictly real dyadic chirp reaching exact $O(\sqrt{c\log n})$ everywhere** (Thm 12C) | [`verify/verify_theorem12_chirp.py`](verify/verify_theorem12_chirp.py), [`verify/verify_theorem12c_sharp_real.py`](verify/verify_theorem12c_sharp_real.py) |
 
 ### Unconditional Obstructions & Structural Necessities in $\mathbb{N}$
@@ -53,6 +53,7 @@ python verify/verify_all_cyclic_and_2c.py
 python verify/verify_linear_curvature.py
 python verify/verify_theorem6_density1.py
 python verify/verify_theorem6_sharp.py
+python verify/verify_lemma6_1_sharp.py
 python verify/verify_theorem9_sharp.py
 python verify/verify_theorem12_chirp.py
 python verify/verify_theorem12c_sharp_real.py
