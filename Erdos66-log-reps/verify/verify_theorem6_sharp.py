@@ -90,6 +90,21 @@ def main():
         v2 = int(np.sum(rS2[lo : N + 1] > ub_S2_cap + 1e-9))
         assert v1 == 0 and v2 == 0, f"Self-strip bound violated: v1={v1}, v2={v2}"
 
+        # 2b. Zero-exception ultra-short endpoint tail check:
+        #     For Delta(N) = c1 * sqrt(pi * (N/2) / (c * log(N/2))), every n in [N/2, N] has
+        #     sum_{a in [2, Delta)} 1_{S2}(n - a) <= 1 and sum_{a in [2, Delta)} 1_{S1}(n - a) <= 1!
+        Delta_a = int(math.floor(c1_alpha * math.sqrt(math.pi * lo / (c * math.log(lo)))))
+        Delta_b = int(math.floor(c1_beta * math.sqrt(math.pi * lo / (c * math.log(lo)))))
+        # Rolling window sum over [n - Delta + 1, n - 2] via prefix sums
+        cs_S1 = np.concatenate([[0], np.cumsum(S1)])
+        cs_S2 = np.concatenate([[0], np.cumsum(S2)])
+        n_int = np.arange(lo, N + 1, dtype=np.int64)
+        cnt_S2_short = cs_S2[n_int - 1] - cs_S2[n_int - Delta_a]  # b in [n - Delta_a, n - 2] -> a in [2, Delta_a]
+        cnt_S1_short = cs_S1[n_int - 1] - cs_S1[n_int - Delta_b]
+        # Wait: exact strict bound is a < Delta(n) -> interval length Delta - 2 <= c1/delta_0(n/2) - 1
+        assert int(np.max(cnt_S2_short)) <= 1, f"Short-tail S2 exceeded 1: {np.max(cnt_S2_short)}"
+        assert int(np.max(cnt_S1_short)) <= 1, f"Short-tail S1 exceeded 1: {np.max(cnt_S1_short)}"
+
         # 3. Check global lower bound on [N//2, N]
         targ = c * np.log(n_arr)
         min_ratio = float(np.min(rS[lo : N + 1] / targ))
