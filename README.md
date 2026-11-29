@@ -29,3 +29,9 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   unconditional $\Gamma \ge 1.0208 > 1$ beating Erdős–Sárközy/Horváth, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
   a sharp $(\log n)^{2/3}$ nonnegative perturbation barrier vs. a strictly real $O(\sqrt{c\log n})$ dyadic chirp, and full-measure
   finite-union quadratic Bohr obstructions.
+* [`PatternMinerKL-2611.33966/`](PatternMinerKL-2611.33966/): settles both open Kazhdan–Lusztig conjectures of arXiv:2611.33966
+  (PatternMiner, App. B.6.2). **B.6.1 is false.** The S₁₀ pair x = (4,3,2,1,9,8,7,6,10,5), w = (7,8,9,2,10,3,4,5,6,1) has genus
+  G = 0, odd length 11, is uncompressible with connected transposition graph, and has
+  P_{x,w} = 1+11q+38q²+56q³+33q⁴+4q⁵, so μ = 4 > 1. It is the smallest possible counterexample, and it is confirmed by two
+  independent KL engines. **B.4.7 is true.** An exhaustive search of all 997 million genus-0, d = 13 pairs in S₁₂ shows μ ≤ 4,
+  so μ(x,w) − μ(xs,ws) ≤ 4, and the bound is sharp (μ = 4 against 0).
