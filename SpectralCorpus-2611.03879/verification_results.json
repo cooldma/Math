@@ -1,0 +1,66 @@
+{
+  "verify.py": {
+    "arithmetic": "exact integers and rational numbers",
+    "passed": 3,
+    "results": [
+      {
+        "id": "1128",
+        "vertices": 60,
+        "edges": 465,
+        "rank": 60,
+        "R": "29/2+sqrt(30)",
+        "conclusion": "60 > 3R"
+      },
+      {
+        "id": "1053896",
+        "vertices": 11,
+        "edges": 30,
+        "lambda2": 4,
+        "lambda1": "2+sqrt(14)",
+        "diameter": 2,
+        "rhs_strict_upper_bound": "996237/250000",
+        "conclusion": "lambda2 > lambda1*log(diameter)"
+      },
+      {
+        "id": "1055221",
+        "vertices": 21,
+        "edges": 70,
+        "lambda2": 5,
+        "rank": 5,
+        "radius": 1,
+        "rhs": 4,
+        "conclusion": "5 > 4"
+      }
+    ]
+  },
+  "independent_verify.py": [
+    {
+      "id": "1128",
+      "vertices": 60,
+      "edges": 465,
+      "rank": 60,
+      "randic": "29/2+sqrt(30)",
+      "squared_margin": 9
+    },
+    {
+      "id": "1053896",
+      "vertices": 11,
+      "edges": 30,
+      "diameter": 2,
+      "lambda2": 4,
+      "lambda1": "2+sqrt(14)",
+      "log2_upper": "139/200",
+      "exponential_taylor_lower": "25627958747/12800000000",
+      "rhs_upper": "3197/800"
+    },
+    {
+      "id": "1055221",
+      "vertices": 21,
+      "edges": 70,
+      "radius": 1,
+      "rank": 5,
+      "lambda2": 5,
+      "rhs": 4
+    }
+  ]
+}

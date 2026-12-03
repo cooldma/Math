@@ -1,0 +1,4 @@
+id,statut,profondeur,enonce,lemmes_utilises,conditionnelle_a,verifiee_lean,fichier_lean,theoreme_lean,contre_exemple,marge_base,formule_prefixe
+1128,ouverte,,rank(A) ≤ (Randić * (1 + 2)),,,non,,,,-0.9188571860210288,<= rank Adj * IndRand Adj + 1 2
+1053896,ouverte,,λ2 ≤ (λ1 * log(diam)),,,non,,,,-0.19116895439803283,<= large-2 eigen Adj * large eigen Adj log dia Adj
+1055221,ouverte,,λ2 ≤ ((rank(A) ^ rad) - 1),,,non,,,,-1.0,<= large-2 eigen Adj - ^ rank Adj rad Adj 1

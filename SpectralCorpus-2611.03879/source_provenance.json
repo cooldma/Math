@@ -1,0 +1,81 @@
+{
+  "primary_paper": "https://arxiv.org/abs/2611.03879v1",
+  "primary_paper_submission_date": "2026-11-02",
+  "primary_archive_url": "https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip",
+  "original_corpus_url": "https://www.lamsade.dauphine.fr/~cazenave/papers/Conjectures.zip",
+  "archive_sha256": "aa113f4a64c0a05260e381987de19c8ad7d66f8c372639f2543f1dd08c6ed500",
+  "archive_bytes": 18212753,
+  "index_sha256": "0fe17238cd725ea6237bb24d18c6da48e9d17488b26d79c682ed8c8bcad46aec",
+  "evaluator_sha256": "1d7eddcde2bd5aa0148785ab3db98d70f44395fe862a7baec4853045015e1e47",
+  "provenance_recorded_at_utc": "2026-12-03T05:36:27.460584+00:00",
+  "retrieved_on_user_date": "2026-12-02",
+  "selected_rows": [
+    {
+      "id": "1128",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "rank(A) ≤ (Randić * (1 + 2))",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-0.9188571860210288",
+      "formule_prefixe": "<= rank Adj * IndRand Adj + 1 2"
+    },
+    {
+      "id": "1053896",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "λ2 ≤ (λ1 * log(diam))",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-0.19116895439803283",
+      "formule_prefixe": "<= large-2 eigen Adj * large eigen Adj log dia Adj"
+    },
+    {
+      "id": "1055221",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "λ2 ≤ ((rank(A) ^ rad) - 1)",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-1.0",
+      "formule_prefixe": "<= large-2 eigen Adj - ^ rank Adj rad Adj 1"
+    }
+  ],
+  "source_status_interpretation": "ouverte is the source archive status; no global novelty claim follows from it",
+  "logarithm_semantics": "upstream prouveur/evalnum.py ev uses numpy.log, the natural logarithm",
+  "original_corpus_sha256": "1349f791447c58275cc5029736f354cab1336240449a56713b55dc115b217ada",
+  "original_corpus_bytes": 19109795,
+  "original_open_txt_sha256": "faf0e6fb9196b2b1a57f37c554a31d2e33ecb710356d1466f23cf269fac2c954",
+  "original_symbol_md_sha256": "81d8306c30f31fd651211cb2486aa8c07b3da397af359503c887e8ffec0764ef",
+  "original_selected_open_lines": [
+    "1128 : <= rank Adj * IndRand Adj + 1 2",
+    "1053896 : <= large-2 eigen Adj * large eigen Adj log dia Adj",
+    "1055221 : <= large-2 eigen Adj - ^ rank Adj rad Adj 1"
+  ],
+  "original_log_definition": "symbol.md: log is the natural logarithm",
+  "original_source_checked_at_utc": "2026-12-03T05:37:27.792023+00:00",
+  "bounded_priority_search": {
+    "queries": [
+      "Cazenave 1053896",
+      "Cazenave 1055221",
+      "Cazenave 1128 graph",
+      "Cazenave rank Randic counterexample",
+      "Cazenave diameter log conjecture",
+      "rank Randic corona conjecture counterexample"
+    ],
+    "result": "No matching prior disproof located in these web searches. This is not a worldwide novelty guarantee.",
+    "user_date": "2026-12-02"
+  }
+}
