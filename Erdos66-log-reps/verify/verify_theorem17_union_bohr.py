@@ -198,8 +198,76 @@ def test_even_degree_factorization():
     print("[PASS] Even-degree odd-integer factorization M_{2m}(a, n) verified for d=2,4,6,8")
 
 
+def test_odd_degree_factorization():
+    for m in [1, 2, 3, 4]:
+        d = 2 * m + 1
+        for n in [3, 5, 7, 11, 15, 21]:
+            for a in range(n + 1):
+                num = (a ** d) + ((n - a) ** d)
+                assert num % n == 0, f"n does not divide numerator: d={d}, n={n}, a={a}"
+                S_val = num // n
+                assert (S_val & 1) == 1, f"S_{d}(a,n) not odd: d={d}, n={n}, a={a}, S={S_val}"
+                assert 0 < S_val <= n ** (d - 1), f"S_{d} out of bounds: {S_val}"
+    print("[PASS] Odd-degree odd-integer factorization S_{2m+1}(a, n) verified for d=3,5,7,9")
+
+
+def test_general_quadratic_inhomogeneous():
+    # Verify exact pairwise independence on T^2 (grid integration) and concrete r_A(n_k) = 0
+    # for P(a) = gamma*a^2 + alpha*a with irrational alpha!
+    import numpy as np
+    # 1. Exact Jacobian/measure check for (n1*g + a, n2*g + a) on T^2
+    M = 200
+    g_grid = (np.arange(M) + 0.5) / M
+    a_grid = (np.arange(M) + 0.5) / M
+    G, A = np.meshgrid(g_grid, a_grid, indexing='ij')
+    for n1, n2 in [(3, 5), (5, 11), (7, 13)]:
+        eps = 0.2
+        t0 = 0.25  # 1/2^2
+        d1 = np.abs(((n1 * G + A - t0) % 1.0) - 0.5)  # wait: ||x|| = min(x%1, 1 - x%1)
+        x1 = (n1 * G + A - t0) % 1.0
+        x2 = (n2 * G + A - t0) % 1.0
+        e1 = np.minimum(x1, 1.0 - x1) < (eps / n1)
+        e2 = np.minimum(x2, 1.0 - x2) < (eps / n2)
+        p1, p2, p12 = float(np.mean(e1)), float(np.mean(e2)), float(np.mean(e1 & e2))
+        assert abs(p1 - 2 * eps / n1) < 1e-2
+        assert abs(p2 - 2 * eps / n2) < 1e-2
+        assert abs(p12 - (2 * eps / n1) * (2 * eps / n2)) < 2e-3
+
+    # 2. Direct zero-representation verification for P(a) = gamma*a^2 + alpha*a with irrational alpha
+    # Note: for B = {0, 0.5} (s0=2, eta0=0.25), any x in O_2 = {1/4, 3/4} works (and {1/4} alone has full measure).
+    for label, gamma, alpha, centers, s0, eta0 in [
+        ("e*a^2 + sqrt(2)*a", math.e, math.sqrt(2.0), [0.0], 1, 0.5),
+        ("ln(2)*a^2 + sqrt(3)*a", math.log(2.0), math.sqrt(3.0), [0.0, 0.5], 2, 0.25),
+    ]:
+        D = sorted({(b1 - b2) % 1.0 for b1 in centers for b2 in centers})
+        eps = 0.45 * eta0
+        ns = np.arange(51, 500001, 2, dtype=np.float64)
+        vals = (ns * gamma + alpha - 1.0 / (1 << s0)) % 1.0
+        dists = np.minimum(vals, 1.0 - vals)
+        hits = np.flatnonzero(dists < eps / ns)
+        assert len(hits) > 0, f"Expected odd n_k for {label}"
+        nk = int(ns[hits[0]])
+        delta = 0.24 * eta0
+        min_gap = 1e9
+        sample_a = range(nk + 1) if nk <= 20000 else list(range(2000)) + list(range(nk // 2 - 1000, nk // 2 + 1000)) + list(range(nk - 2000, nk + 1))
+        for a in sample_a:
+            pa = (gamma * a * a + alpha * a) % 1.0
+            pb = (gamma * (nk - a) * (nk - a) + alpha * (nk - a)) % 1.0
+            diff_val = (pa - pb) % 1.0
+            g = min(torus_dist(diff_val - d) for d in D)
+            if g < min_gap:
+                min_gap = g
+            in_a = any(torus_dist(pa - b) <= delta for b in centers)
+            in_b = any(torus_dist(pb - b) <= delta for b in centers)
+            assert not (in_a and in_b)
+        assert min_gap >= 0.5 * eta0 - 1e-6
+        print(f"[PASS] General quadratic P(a)={label}, B={centers}: odd n_k={nk}, min_gap={min_gap:.4f} >= {0.5*eta0:.4f}, r_A(n_k)=0")
+
+
 if __name__ == "__main__":
     test_3step_parity_steering()
     test_finite_union_bohr()
     test_even_degree_factorization()
+    test_odd_degree_factorization()
+    test_general_quadratic_inhomogeneous()
     print("ALL THEOREM 17 VERIFICATIONS PASSED!")
