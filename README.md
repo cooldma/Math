@@ -27,7 +27,7 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   $`(3+o(1))\sqrt{c\log N}`$ resolutions in $`\mathbb{F}_{q_0^r}^2`$, $`O((\log N)^{2/3})`$ in all prime $`\mathbb{F}_p^2`$,
   $`O((\log N)^{2/3}(\log\log N)^{1/3})`$ in cyclic $`\mathbb{Z}/(L_1 L_3 p^2)\mathbb{Z}`$, $`O((\log P)^{3/4}(\log\log P)^{1/4})`$ in all prime $`\mathbb{Z}/P\mathbb{Z}`$,
   global sharp $`\limsup = c`$ and dual global sharp $`\liminf = c`$ + quantitative density-$`1`$ constructions in $`\mathbb{N}`$,
-  unconditional $`\Gamma \ge 1.0208 > 1`$ beating Erdős–Sárközy/Horváth, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
+  unconditional $`\Gamma \ge 1.0450 > 1`$ beating Erdős–Sárközy/Horváth via closed-form Cayley–Szegő Parseval, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
   a sharp nonnegative dip phase diagram down to $`\sqrt{c\log N}`$ vs. a strictly real $`O(\sqrt{c\log n})`$ dyadic chirp, full-measure
   polynomial/quadratic Bohr obstructions, and impossibilities for arbitrary block-stratified/hypergeometric random sets and all
   Hermitian Determinantal Point Processes with infinite-range repulsion.

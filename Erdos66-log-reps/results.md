@@ -1016,22 +1016,22 @@ Applying reverse Fatou along the infinite sequence of scales $`M_0`$ yields $`\l
 
 ## Theorem 9 (Unconditional Strict $`L^2`$ and $`L^\infty`$ Improvement over Erdős–Sárközy / Horváth and Exact Wick-Threshold Negative Covariance)
 
-Using the shifted-Euler radial Leibniz identity $`2 F(z) \cdot \big(z F'(z) - \frac{N}{4} F(z)\big) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))`$, the exact scale-invariant second-difference identity for $`\Phi(\tau) := \tau G_2(\tau)`$, and a circle-Parseval subtraction bound with the boundary-canceling holomorphic prefactor $`(1 - N\frac{w-z}{z})^{1/4}`$, we strictly break the classical Parseval / Erdős–Sárközy (1985) / Horváth (2002) constant $`1`$ **unconditionally in both $`L^2`$ mean-square and $`L^\infty`$** — completely without inverse structure theorems. At the shifted-Euler point $`t = \frac{1}{4}`$, $`F(r e^{i\theta})`$ and $`G_{1/4}(r e^{i\theta}) := r e^{i\theta} F'(r e^{i\theta}) - \frac{N}{4} F(r e^{i\theta})`$ are exactly orthogonal, raising the flat-spectrum mismatch ceiling from $`\frac{3}{2}`$ all the way to the exact random-set Wick threshold $`2`$ and forcing strictly negative spectral-derivative covariance for **every** set $`A \subseteq \mathbb{N}`$ beating Erdős's 1956 random $`L^2`$ constant $`\Gamma = 2`$.
+Using the shifted-Euler radial Leibniz identity $`2 F(z) \cdot \big(z F'(z) - \frac{N}{4} F(z)\big) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))`$, the exact scale-invariant second-difference identity for $`\Phi(\tau) := \tau G_2(\tau)`$, and a closed-form Cayley–Szegő circle-Parseval bound with the exact outer factor $`\psi(w) = (1 - \frac{4}{5} w)^{-1/2}`$ on $`\zeta(w) = \frac{1 + \frac{4}{5} w}{1 - \frac{4}{5} w}`$ (requiring zero numerical integrals), we strictly break the classical Parseval / Erdős–Sárközy (1985) / Horváth (2002) constant $`1`$ **unconditionally in both $`L^2`$ mean-square and $`L^\infty`$** — completely without inverse structure theorems. At the shifted-Euler point $`t = \frac{1}{4}`$, $`F(r e^{i\theta})`$ and $`G_{1/4}(r e^{i\theta}) := r e^{i\theta} F'(r e^{i\theta}) - \frac{N}{4} F(r e^{i\theta})`$ are exactly orthogonal, raising the flat-spectrum mismatch ceiling from $`\frac{3}{2}`$ all the way to the exact random-set Wick threshold $`2`$ and forcing strictly negative spectral-derivative covariance for **every** set $`A \subseteq \mathbb{N}`$ beating Erdős's 1956 random $`L^2`$ constant $`\Gamma = 2`$.
 
 **Theorem 9.** For **every** subset $`A \subseteq \mathbb{N}`$ and **every** real constant $`c > 0`$, setting $`e(n) := (1_A * 1_A)(n) - c \log n`$ for $`n \ge 1`$ and $`e(0) := 1_A(0)`$,
 
 ```math
-\Gamma := \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} e(n)^2 e^{-2n / N}}{\frac{c}{2} N \log N} \;\ge\; 1.0208 \;>\; 1,
+\Gamma := \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} e(n)^2 e^{-2n / N}}{\frac{c}{2} N \log N} \;\ge\; 1.0450 \;>\; 1,
 ```
 
 and consequently
 
 ```math
-\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^{X} \big((1_A * 1_A)(n) - c \log n\big)^2 \;\ge\; 1.0208 \;>\; 1,
+\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^{X} \big((1_A * 1_A)(n) - c \log n\big)^2 \;\ge\; 1.0450 \;>\; 1,
 ```
 
 ```math
-\limsup_{n \to \infty} \frac{\big|(1_A * 1_A)(n) - c \log n\big|}{\sqrt{c \log n}} \;\ge\; 1.01034 \;>\; 1.
+\limsup_{n \to \infty} \frac{\big|(1_A * 1_A)(n) - c \log n\big|}{\sqrt{c \log n}} \;\ge\; \sqrt{1.0450} \;>\; 1.02225 \;>\; 1.
 ```
 
 Moreover, if $`\Gamma < 2`$, then there exists a sequence $`N_k \to \infty`$ (with $`r_k := e^{-1/N_k}`$ and $`J_0^{(k)} := \{\theta \in [-\pi, \pi] : |\theta| \ge 2(\log N_k)^3 / N_k\}`$) along which the spectral density $`g_k(\theta) := |F(r_k e^{i\theta})|^2`$ and shifted derivative $`h_k(\theta) := |r_k e^{i\theta} F'(r_k e^{i\theta}) - \frac{N_k}{4} F(r_k e^{i\theta})|^2`$ have strictly negative covariance:
@@ -1046,7 +1046,7 @@ Moreover, if $`\Gamma < 2`$, then there exists a sequence $`N_k \to \infty`$ (wi
 
 Define $`G_2(\tau) := \sum_{n=0}^{\infty} e(n)^2 e^{-n \tau}`$ for $`\tau > 0`$, $`\sigma(\tau) := \sqrt{\frac{c}{\tau} \log\frac{1}{\tau}}`$, $`\Gamma(\tau) := G_2(\tau)/\sigma(\tau)^2`$, and $`\Gamma := \limsup_{\tau \to 0^+} \Gamma(\tau)`$. Note that $`\tau = 2/N`$ gives $`\sigma(2/N)^2 = (1 + o(1)) \frac{c}{2} N \log N`$. If $`\Gamma = \infty`$, all inequalities hold trivially; assume $`\Gamma < \infty`$.
 
-**1. Deduction of the Cesàro and $`L^\infty`$ bounds from $`\Gamma`$:** If $`\sum_{n=1}^X e(n)^2 \le L c X \log X`$ for all $`X \ge X_0`$, then Abel summation gives $`G_2(\tau) = e(0)^2 + \tau \int_0^\infty (\sum_{n \le x} e(n)^2) e^{-x\tau} dx \le (L + o(1)) \frac{c}{\tau}\log\frac{1}{\tau}`$ as $`\tau \to 0^+`$, so $`\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^X e(n)^2 \ge \Gamma`$ and hence $`\limsup_{n\to\infty} |e(n)| / \sqrt{c\log n} \ge \sqrt{\Gamma}`$. It therefore suffices to prove $`\Gamma \ge 1.0208`$ and the covariance bound for $`\Gamma < 2`$.
+**1. Deduction of the Cesàro and $`L^\infty`$ bounds from $`\Gamma`$:** If $`\sum_{n=1}^X e(n)^2 \le L c X \log X`$ for all $`X \ge X_0`$, then Abel summation gives $`G_2(\tau) = e(0)^2 + \tau \int_0^\infty (\sum_{n \le x} e(n)^2) e^{-x\tau} dx \le (L + o(1)) \frac{c}{\tau}\log\frac{1}{\tau}`$ as $`\tau \to 0^+`$, so $`\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^X e(n)^2 \ge \Gamma`$ and hence $`\limsup_{n\to\infty} |e(n)| / \sqrt{c\log n} \ge \sqrt{\Gamma}`$. It therefore suffices to prove $`\Gamma \ge 1.0450`$ and the covariance bound for $`\Gamma < 2`$.
 
 **2. Automatic Tauberian asymptotics and $`\liminf \ge 1`$:** Let $`F(z) := \sum_{a \in A} z^a`$, $`M(z) := \sum_{n=1}^\infty (c \log n) z^n`$, and $`E(z) := F(z)^2 - M(z) = \sum_{n=0}^\infty e(n) z^n`$ ($`|z| < 1`$). By Cauchy–Schwarz, for $`r = e^{-1/N}`$, $`|E(r)| \le G_2(1/N)^{1/2} (1 - r)^{-1/2} = O(N \sqrt{\log N}) = o(N \log N)`$, while $`M(r) = (1 + o(1)) c N \log N`$. Thus $`F(e^{-s}) = (1 + o(1))\sqrt{\frac{c}{s}\log\frac{1}{s}}`$ as $`s \to 0^+`$. Since $`1_A \ge 0`$, Karamata's Tauberian theorem yields $`A(x) := |A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}`$. Integrating by parts with $`r = e^{-1/N}`$ and $`\Sigma(r) := \sigma(2/N) = (1 + o(1)) F(r^2)`$ gives
 
@@ -1086,9 +1086,9 @@ Letting $`\beta \to 1^-`$ gives $`\liminf_{\tau \to 0^+} (R(\tau) - \Gamma(\tau)
 \sum_{n=0}^{\infty} \left(n - \frac{N_k}{2}\right)^2 e(n)^2 r_k^{2n} = R(\tau_k)\frac{c}{\tau_k^3}\log\frac{1}{\tau_k} \;\le\; \left(\frac{1}{4}\Gamma(\tau_k) + o(1)\right) N_k^2 \Sigma(r_k)^2.
 ```
 
-**4. Minor-arc cutoff, shifted-Euler Leibniz identity, and boundary-canceling circle-Parseval bound:** Suppress the subscript $`k`$ ($`N = N_k, r = r_k`$), fix $`\alpha := \frac{19}{20} = 0.95`$, and set $`\rho := \alpha / N`$, $`\eta_0 := (\log N)^3 / N`$, and $`J_0 := \{\theta \in [-\pi, \pi] : |\theta| \ge 2\eta_0\}`$. Define $`g(z) := |F(z)|^2`$, $`g(\theta) := g(r e^{i\theta})`$, $`G_{1/4}(z) := z F'(z) - \frac{N}{4} F(z)`$, and $`h(\theta) := |G_{1/4}(r e^{i\theta})|^2`$.
+**4. Minor-arc cutoff, shifted-Euler Leibniz identity, and exact closed-form Cayley–Szegő circle-Parseval bound:** Suppress the subscript $`k`$ ($`N = N_k, r = r_k = e^{-1/N}`$), fix the Pythagorean Cayley parameter $`t := \frac{4}{5}`$, and set $`\eta_0 := (\log N)^3 / N`$ and $`J_0 := \{\theta \in [-\pi, \pi] : |\theta| \ge 2\eta_0\}`$. Define $`g(z) := |F(z)|^2`$, $`g(\theta) := g(r e^{i\theta})`$, $`G_{1/4}(z) := z F'(z) - \frac{N}{4} F(z)`$, and $`h(\theta) := |G_{1/4}(r e^{i\theta})|^2`$.
 
-— Writing $`b_n := n\log n - (n-1)\log(n-1)`$ ($`n \ge 2`$, $`b_1 := 0`$), we have $`b_n - b_{n-1} = O(n^{-1})`$ ($`n \ge 3`$), so $`|(1-z)^2 z M'(z)| = O(\log N)`$ on $`|z| = r`$, whence $`|z M'(r e^{i\theta})| \ll \frac{\log N}{\theta^2}`$ and $`\frac{1}{2\pi}\int_{J_0} |z M'(r e^{i\theta})|^2 d\theta \ll \frac{(\log N)^2}{\eta_0^3} = \frac{N^3}{(\log N)^7} = o(N^2 \Sigma(r)^2)`$. Likewise $`\frac{1}{2\pi}\int_{J_0} |\frac{N}{2} M(r e^{i\theta})|^2 d\theta \ll N^2 \frac{(\log N)^2}{\eta_0} = \frac{N^3}{\log N} = o(N^2 \Sigma(r)^2)`$, and uniformly for all $`s \in [r - \rho, r + \rho]`$, $`\frac{1}{2\pi}\int_{|\phi| \ge \eta_0} |M(s e^{i\phi})|^2 d\phi \ll \frac{(\log N)^2}{\eta_0} = \frac{N}{\log N} = o(\Sigma(s)^2)`$.
+— Writing $`b_n := n\log n - (n-1)\log(n-1)`$ ($`n \ge 2`$, $`b_1 := 0`$), we have $`b_n - b_{n-1} = O(n^{-1})`$ ($`n \ge 3`$), so $`|(1-z)^2 z M'(z)| = O(\log N)`$ on $`|z| = r`$, whence $`|z M'(r e^{i\theta})| \ll \frac{\log N}{\theta^2}`$ and $`\frac{1}{2\pi}\int_{J_0} |z M'(r e^{i\theta})|^2 d\theta \ll \frac{(\log N)^2}{\eta_0^3} = \frac{N^3}{(\log N)^7} = o(N^2 \Sigma(r)^2)`$. Likewise $`\frac{1}{2\pi}\int_{J_0} |\frac{N}{2} M(r e^{i\theta})|^2 d\theta \ll N^2 \frac{(\log N)^2}{\eta_0} = \frac{N^3}{\log N} = o(N^2 \Sigma(r)^2)`$, and uniformly for all $`s \in [e^{-9/N}, e^{-1/(9N)}]`$, $`\frac{1}{2\pi}\int_{|\phi| \ge \eta_0} |M(s e^{i\phi})|^2 d\phi \ll \frac{(\log N)^2}{\eta_0} = \frac{N}{\log N} = o(\Sigma(s)^2)`$.
 
 — Removing $`|\theta| < 2\eta_0`$ removes at most $`2\eta_0 F(r)^2 = O((\log N)^4) = o(\Sigma(r))`$ from $`\frac{1}{2\pi}\int g`$ and at most $`2\eta_0 (2(\sum a r^a)^2 + \frac{N^2}{8} F(r)^2) = O(N^2 (\log N)^4) = o(N^2 \Sigma(r))`$ from $`\frac{1}{2\pi}\int h`$, leaving $`\frac{1}{2\pi}\int_{J_0} g = (1 + o(1))\Sigma(r)`$ and $`\frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)`$.
 
@@ -1100,45 +1100,73 @@ Letting $`\beta \to 1^-`$ gives $`\liminf_{\tau \to 0^+} (R(\tau) - \Gamma(\tau)
 
 Dividing by $`4`$ and subtracting $`\Sigma(r) \cdot \frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)^2`$ immediately establishes the stated negative covariance bound $`\mathrm{Cov}_{J_0}(g, h) \le -(\frac{2 - \Gamma}{16} - o(1)) N^2 \Sigma(r)^2 < 0`$ whenever $`\Gamma < 2`$.
 
-— Uniformly for all $`s \in [r - \rho, r + \rho]`$, Minkowski's inequality on $`|F(s e^{i\phi})|^2 = |M(s e^{i\phi}) + E(s e^{i\phi})|`$ gives $`\|g(s e^{i\cdot})\|_{L^2(|\phi| \ge \eta_0)} \le (\sqrt{\Gamma} + o(1))\Sigma(s)`$, whence (putting $`\eta := \sqrt{\Gamma - 1}`$)
+— Uniformly for all $`s \in [e^{-9/N}, e^{-1/(9N)}]`$ (so $`-2\log s \in [\frac{2}{9N}, \frac{18}{N}] \to 0^+`$ uniformly), Minkowski's inequality on $`|F(s e^{i\phi})|^2 = |M(s e^{i\phi}) + E(s e^{i\phi})|`$ gives $`\|g(s e^{i\cdot})\|_{L^2(|\phi| \ge \eta_0)} \le (\sqrt{\Gamma} + o(1))\Sigma(s)`$, whence (putting $`\eta := \sqrt{\Gamma - 1}`$)
 
 ```math
 \frac{1}{2\pi} \int_{|\phi| \ge \eta_0} \big(g(s e^{i\phi}) - \Sigma(s)\big)^2 \, d\phi \;\le\; \big(\eta^2 + o(1)\big) \Sigma(s)^2.
 ```
 
-— For each $`\theta \in J_0`$, set $`z := r e^{i\theta}`$ and define on the closed disk $`|w - z| \le \rho`$ the function $`\widetilde{F}(w) := \big(1 - N\frac{w - z}{z}\big)^{1/4} F(w)`$ (principal branch). For $`N \ge 100`$, $`|N\frac{w - z}{z}| \le \frac{\alpha}{r} = \frac{19}{20} e^{1/N} < 0.96 < 1`$ and $`|w| \le r + \rho = 1 - \frac{1 - \alpha}{N} + O(N^{-2}) < 1`$, so $`\widetilde{F}`$ is holomorphic on a neighborhood of $`|w - z| \le \rho`$ with $`\widetilde{F}(z) = F(z)`$ and $`z \widetilde{F}'(z) = z F'(z) - \frac{N}{4} F(z) = G_{1/4}(z)`$. Parseval on the circle $`w = z + \rho e^{i(\theta + u)} = e^{i\theta}(r + \rho e^{iu})`$ ($`u \in [0, 2\pi]`$) yields
+— Consider the Cayley map $`\zeta(w) := \frac{1 + t w}{1 - t w}`$ and Szegő outer prefactor $`\psi(w) := (1 - t w)^{-1/2}`$ (principal branch, holomorphic on a neighborhood of $`|w| \le 1`$ since $`t = \frac{4}{5} < 1`$). On the unit circle $`w = e^{iu}`$,
 
 ```math
-0 \le h(\theta) \le \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} g\big(e^{i\theta}(r + \rho e^{iu})\big)\, du - g(r e^{i\theta})\right).
+\operatorname{Re}\zeta(e^{iu}) = \frac{1 - t^2}{|1 - t e^{iu}|^2} = \frac{9/25}{|1 - \frac{4}{5} e^{iu}|^2} \in \left[\frac{1}{9},\, 9\right], \qquad \big|\operatorname{Im}\zeta(e^{iu})\big| \le \frac{2 t}{1 - t^2} = \frac{40}{9} < 5,
 ```
 
-Set $`s(u) := |r + \rho e^{iu}|`$; then $`-2\log s(u) = \frac{2(1 - \alpha\cos u)}{N} + O(N^{-2})`$, $`\Sigma(s(u)) = \frac{1 + o(1)}{\sqrt{1 - \alpha\cos u}} \Sigma(r)`$, and $`|1 - \frac{\alpha}{r} e^{iu}|^{1/2} = (1 + O(N^{-1}))|1 - \alpha e^{iu}|^{1/2}`$ uniformly in $`u \in [0, 2\pi]`$. Since $`|\arg(r + \rho e^{iu})| = O(N^{-1}) < \eta_0`$, for each fixed $`u`$ the shifted arc $`\{\theta + \arg(r + \rho e^{iu}) : \theta \in J_0\}`$ lies inside $`\{|\phi| \ge \eta_0\}`$. Writing $`g(e^{i\theta}(r + \rho e^{iu})) = \Sigma(s(u)) + \Delta_u(\theta)`$ and $`g(r e^{i\theta}) = \Sigma(r) + \Delta_0(\theta)`$, we have $`\|\Delta_u\|_{L^2(J_0)} \le \frac{\eta + o(1)}{\sqrt{1 - \alpha\cos u}}\Sigma(r)`$ and
+so the exact Szegő cancellation identity holds pointwise for **every** $`u \in [0, 2\pi]`$:
 
 ```math
-h(\theta) \;\le\; (1 + o(1)) c_\alpha N^2 \Sigma(r) \;+\; \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} \Delta_u(\theta)\, du - \Delta_0(\theta)\right),
+\frac{|\psi(e^{iu})|^2}{\sqrt{\operatorname{Re}\zeta(e^{iu})}} \;=\; \frac{1}{|1 - t e^{iu}|} \cdot \frac{|1 - t e^{iu}|}{\sqrt{1 - t^2}} \;\equiv\; \frac{1}{\sqrt{1 - t^2}} \;=\; \frac{5}{3}.
 ```
 
-where $`I_\alpha := \frac{1}{2\pi}\int_0^{2\pi} \frac{|1 - \alpha e^{iu}|^{1/2}}{\sqrt{1 - \alpha\cos u}}\, du = \frac{1}{\pi}\int_0^\pi \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}\, du`$ and $`c_\alpha := (I_\alpha - 1)/\alpha^2`$.
-
-**5. Coupled $`\Delta_0^-`$ Leibniz contradiction:** Decompose $`\Delta_0 = \Delta_0^+ - \Delta_0^-`$ ($`\Delta_0^\pm \ge 0`$), set $`q_k := \|\Delta_0\|_{L^2(J_0)} / \Sigma(r) \le \eta + o(1)`$, and put $`p_k := \|\Delta_0^-\|_{L^2(J_0)} / (q_k \Sigma(r)) \in [0, 1]`$ if $`q_k > 0`$ (else $`p_k := 0`$). Then $`\|\Delta_0^-\|_{L^2(J_0)} \le p_k(\eta + o(1))\Sigma(r)`$ and $`\|\Delta_0^+\|_{L^2(J_0)} \le \sqrt{1 - p_k^2}(\eta + o(1))\Sigma(r)`$. Letting $`A_k := \frac{1}{2\pi}|\{\theta \in J_0 : \Delta_0(\theta) < 0\}| \in [0, 1]`$, Cauchy–Schwarz on $`\{\Delta_0 < 0\}`$ and $`\{\Delta_0 \ge 0\}`$ together with $`\frac{1}{2\pi}\int_{J_0}(\Delta_0^+ - \Delta_0^-) = o(\Sigma(r))`$ yields
+For each $`\theta \in J_0`$, set $`z_{\mathrm{disk}}(w) := e^{i\theta} \exp(-\zeta(w)/N)`$ and $`V(w) := \psi(w)\, F(z_{\mathrm{disk}}(w))`$. Since $`\operatorname{Re}\zeta(w) \ge \frac{1}{9} > 0`$ on $`|w| \le 1`$, $`z_{\mathrm{disk}}`$ maps a neighborhood of $`|w| \le 1`$ strictly inside the open unit disk $`\mathbb{D}`$, with $`z_{\mathrm{disk}}(0) = r e^{i\theta} = z`$, $`\zeta'(0) = 2t = \frac{8}{5}`$, and $`\psi'(0) = \frac{t}{2} = \frac{\zeta'(0)}{4}`$. Consequently $`V(0) = F(z)`$ and $`V'(0) = \psi'(0) F(z) - \frac{\zeta'(0)}{N} z F'(z) = -\frac{2t}{N} G_{1/4}(z) = -\frac{8}{5 N} G_{1/4}(z)`$ **exactly**. Parseval on $`|w| = 1`$ gives $`|V(0)|^2 + |V'(0)|^2 \le \frac{1}{2\pi}\int_0^{2\pi} |V(e^{iu})|^2\, du`$, i.e.,
 
 ```math
-\frac{1}{2\pi}\int_{J_0} \Delta_0^-(\theta)\, d\theta \;\le\; \Big(\min\big(\sqrt{A_k}\, p_k,\; \sqrt{1 - A_k}\sqrt{1 - p_k^2}\big) + o(1)\Big) \eta \Sigma(r) \;\le\; \big(p_k \sqrt{1 - p_k^2} + o(1)\big) \eta \Sigma(r).
+0 \;\le\; h(\theta) \;\le\; \frac{N^2}{4 t^2} \left(\frac{1}{2\pi}\int_0^{2\pi} |\psi(e^{iu})|^2\, g\big(z_{\mathrm{disk}}(e^{iu})\big)\, du - g(r e^{i\theta})\right).
 ```
 
-Since $`h(\theta) \ge 0`$ and $`\Delta_0^-(\theta)(-\Delta_0(\theta)) = \Delta_0^-(\theta)^2`$, dropping $`\int_{J_0} \Delta_0^+ h \ge 0`$ and applying Minkowski's integral inequality to $`\frac{1}{2\pi}\int_0^{2\pi} |1 - \frac{\alpha}{r} e^{iu}|^{1/2} \Delta_u(\theta)\, du`$ gives
+Put $`s(u) := |z_{\mathrm{disk}}(e^{iu})| = \exp(-\operatorname{Re}\zeta(e^{iu})/N) \in [e^{-9/N}, e^{-1/(9N)}]`$; then $`\Sigma(s(u)) = \frac{1 + o(1)}{\sqrt{\operatorname{Re}\zeta(e^{iu})}} \Sigma(r)`$ uniformly in $`u \in [0, 2\pi]`$. Since $`|\arg z_{\mathrm{disk}}(e^{iu}) - \theta| = \frac{|\operatorname{Im}\zeta(e^{iu})|}{N} \le \frac{5}{N} < \eta_0`$, the shifted arc lies inside $`\{|\phi| \ge \eta_0\}`$ for every $`u`$. Writing $`g(z_{\mathrm{disk}}(e^{iu})) = \Sigma(s(u)) + \Delta_u(\theta)`$, $`g(r e^{i\theta}) = \Sigma(r) + \Delta_0(\theta)`$, and $`B(\theta) := \frac{1}{2\pi}\int_0^{2\pi} |\psi(e^{iu})|^2 \Delta_u(\theta)\, du`$, the exact pointwise identity $`|\psi(e^{iu})|^2 / \sqrt{\operatorname{Re}\zeta(e^{iu})} \equiv \frac{5}{3}`$ yields, without any numerical integration,
 
 ```math
-\frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta \ge \Sigma(r)\frac{1}{2\pi}\int_{J_0} h - \frac{1}{2\pi}\int_{J_0} \Delta_0^- h \ge \left(\frac{1}{8} - c_\alpha p_k \sqrt{1 - p_k^2}\, \eta - \frac{p_k I_\alpha + p_k^2}{\alpha^2} \eta^2 - o(1)\right) N^2 \Sigma(r)^2.
+h(\theta) \;\le\; \left(\frac{25}{96} + o(1)\right) N^2 \Sigma(r) \;+\; \frac{25}{64} N^2 \big(B(\theta) - \Delta_0(\theta)\big),
 ```
 
-Combining with $`4 \cdot \frac{1}{2\pi}\int_{J_0} g h \le (\frac{1}{4}\Gamma + o(1)) N^2 \Sigma(r)^2`$ and passing to a convergent subsequence $`p_k \to p \in [0, 1]`$ gives
+where $`\frac{1}{4 t^2}(\frac{5}{3} - 1) = \frac{25}{64}\cdot\frac{2}{3} = \frac{25}{96}`$, $`\|B\|_{L^2(J_0)} \le \frac{1}{2\pi}\int_0^{2\pi} |\psi(e^{iu})|^2 \|\Delta_u\|_{L^2(J_0)}\, du \le (\frac{5}{3}\eta + o(1))\Sigma(r)`$, and by Fubini $`\frac{1}{2\pi}\int_{J_0} B(\theta)\, d\theta = \frac{1}{2\pi}\int_0^{2\pi} |\psi(e^{iu})|^2 (\frac{1}{2\pi}\int_{J_0} \Delta_u(\theta)\, d\theta)\, du = o(\Sigma(r))`$.
+
+**5. Coupled $`\Delta_0^-`$ mean-subtraction Leibniz contradiction (pure integer proof):** Decompose $`\Delta_0 = \Delta_0^+ - \Delta_0^-`$ ($`\Delta_0^\pm \ge 0`$), set $`q_k := \|\Delta_0\|_{L^2(J_0)} / \Sigma(r) \le \eta + o(1)`$, $`p_k := \|\Delta_0^-\|_{L^2(J_0)} / (q_k \Sigma(r)) \in [0, 1]`$ (if $`q_k > 0`$, else $`p_k := 0`$), and $`m_k := \frac{1}{2\pi}\int_{J_0} \Delta_0^-(\theta)\, d\theta =: \mu_k q_k \Sigma(r)`$. Letting $`A_k := \frac{1}{2\pi}|\{\theta \in J_0 : \Delta_0(\theta) < 0\}| \in [0, 1]`$, Cauchy–Schwarz on $`\{\Delta_0 < 0\}`$ and $`\{\Delta_0 \ge 0\}`$ together with $`\frac{1}{2\pi}\int_{J_0}(\Delta_0^+ - \Delta_0^-) = o(\Sigma(r))`$ yields
 
 ```math
-\frac{1}{2} - \frac{1}{4}\Gamma \;\le\; 4 \sup_{p \in [0, 1]} \left(c_\alpha p \sqrt{1 - p^2}\, \sqrt{\Gamma - 1} + \frac{p I_\alpha + p^2}{\alpha^2} (\Gamma - 1)\right).
+0 \;\le\; \mu_k \;\le\; \min\big(\sqrt{A_k}\, p_k,\; \sqrt{1 - A_k}\sqrt{1 - p_k^2}\big) + o(1) \;\le\; p_k \sqrt{1 - p_k^2} + o(1).
 ```
 
-Setting $`f(u) := \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}`$ on $`[0, \pi]`$, writing $`t = \cos u`$, logarithmic differentiation gives $`\frac{d}{dt}\log\!\left(\frac{(1+\alpha^2-2\alpha t)^{1/4}}{(1-\alpha t)^{1/2}}\right) = \frac{\alpha^2(\alpha - t)}{2(1+\alpha^2-2\alpha t)(1-\alpha t)}`$, so $`f`$ is strictly increasing on $`[0, \arccos\alpha]`$ and strictly decreasing on $`[\arccos\alpha, \pi]`$. At $`\alpha = 19/20`$, the resulting certified monotone Riemann upper bound gives $`1.258439 \le I_{19/20} \le 1.258448 < 1.2585`$ (verified in `verify_theorem9_sharp.py`), and at $`\Gamma = 1.0208`$ the certified interval upper bound over all $`p \in [0, 1]`$ yields $`\mathrm{LHS} = 0.244800 > 0.244369 \ge \mathrm{RHS}`$, a contradiction. Hence $`\Gamma \ge 1.0208`$ and $`\sqrt{\Gamma} \ge 1.01034`$. $`\blacksquare`$
+Because $`\frac{1}{2\pi}\int_{J_0} B(\theta)\, d\theta = o(\Sigma(r))`$ and $`\frac{|J_0|}{2\pi} = 1 - o(1)`$, subtracting the constant $`m_k`$ from $`\Delta_0^-`$ before applying Cauchy–Schwarz gives
+
+```math
+\frac{1}{2\pi}\int_{J_0} \Delta_0^-(\theta)\, B(\theta)\, d\theta = \frac{1}{2\pi}\int_{J_0} \big(\Delta_0^-(\theta) - m_k\big) B(\theta)\, d\theta + o(\Sigma(r)^2) \;\le\; \left(\frac{5}{3}\sqrt{p_k^2 - \mu_k^2} + o(1)\right) \eta^2 \Sigma(r)^2.
+```
+
+Since $`h(\theta) \ge 0`$ and $`\Delta_0^-(\theta)(-\Delta_0(\theta)) = \Delta_0^-(\theta)^2`$, dropping $`\int_{J_0} \Delta_0^+ h \ge 0`$ yields
+
+```math
+\frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta \;\ge\; \Sigma(r)\frac{1}{2\pi}\int_{J_0} h - \frac{1}{2\pi}\int_{J_0} \Delta_0^- h \;\ge\; \left(\frac{1}{8} - \frac{25}{96}\mu_k \eta - \left(\frac{125}{192}\sqrt{p_k^2 - \mu_k^2} + \frac{25}{64} p_k^2\right) \eta^2 - o(1)\right) N^2 \Sigma(r)^2.
+```
+
+Combining with $`4 \cdot \frac{1}{2\pi}\int_{J_0} g h \le (\frac{1}{4}\Gamma + o(1)) N^2 \Sigma(r)^2`$ and passing to a convergent subsequence $`(p_k, \mu_k) \to (p, \mu)`$ with $`0 \le p \le 1`$ and $`0 \le \mu \le p\sqrt{1 - p^2}`$ gives
+
+```math
+\frac{1}{2} - \frac{1}{4}\Gamma \;\le\; A \mu + B \sqrt{p^2 - \mu^2} + C p^2, \qquad A := \frac{25}{24}\eta,\quad B := \frac{125}{48}\eta^2,\quad C := \frac{25}{16}\eta^2.
+```
+
+Write $`\mu = p\sin\phi`$ and $`\sqrt{p^2 - \mu^2} = p\cos\phi`$ with $`\phi \in [0, \arccos p]`$, and put $`\phi_* := \arctan(A/B)`$, $`p_* := \cos\phi_* = B/\sqrt{A^2 + B^2}`$. Assume for contradiction that $`\Gamma \le 1.0450`$, so $`\eta^2 \le \frac{9}{200}`$, $`A^2 \le \frac{625}{576}\cdot\frac{9}{200} = \frac{25}{512}`$, and $`B + C = \frac{25}{6}\eta^2 \le \frac{3}{16}`$, while $`\mathrm{LHS} \ge \frac{1}{2} - \frac{1.0450}{4} = \frac{191}{800}`$:
+
+— If $`p \in [0, p_*]`$, then $`p(A\sin\phi + B\cos\phi) + C p^2 \le p_* \sqrt{A^2 + B^2} + C p_*^2 = B + C p_*^2 \le B + C \le \frac{3}{16} = \frac{150}{800} < \frac{191}{800}`$.
+
+— If $`p \in [p_*, 1]`$, then $`[0, \arccos p] \subseteq [0, \phi_*]`$ on which $`A\sin\phi + B\cos\phi`$ is increasing, attaining its maximum at $`\phi = \arccos p`$ ($`\sin\phi = \sqrt{1 - p^2}`$, $`\cos\phi = p`$). Writing $`p = \cos\theta`$ ($`\theta \in [0, \pi/2]`$) gives the exact closed-form bound
+
+```math
+A p \sqrt{1 - p^2} + (B + C) p^2 \;\le\; \frac{B + C + \sqrt{A^2 + (B + C)^2}}{2} \;\le\; \frac{\frac{3}{16} + \sqrt{\frac{25}{512} + \frac{9}{256}}}{2} \;=\; \frac{\frac{3}{16} + \sqrt{\frac{43}{512}}}{2}.
+```
+
+Since $`43 \times 10{,}000 = 430{,}000 < 430{,}592 = 512 \times 29^2`$, we have $`\sqrt{\frac{43}{512}} < \frac{29}{100}`$, whence the right-hand side is strictly less than $`\frac{3/16 + 29/100}{2} = \frac{191}{800} \le \mathrm{LHS}`$, a contradiction. Thus $`\Gamma \ge 1.0450`$ and $`\sqrt{\Gamma} > 1.02225`$ (independently verified in `verify_theorem9_sharp.py`). $`\blacksquare`$
 
 ---
 
@@ -1299,7 +1327,7 @@ with exact termwise bounds $`|(\rho * \rho)(n) - c \log n| = O_c(1)`$, $`|2(\rho
 **4. (Uniformly flat spectrum and optimal $`O(\sqrt{\log n})`$ $`L^2`$ error):**
 
 ```math
-\sup_{\theta \in [-\pi, \pi]} \big|G(r e^{i\theta})\big| \;=\; O_c\!\left(\sqrt{\Sigma(r)}\right), \qquad 1.0208 \;\le\; \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} |e(n)|^2 e^{-2n/N}}{\frac{c}{2} N \log N} \;<\; \infty.
+\sup_{\theta \in [-\pi, \pi]} \big|G(r e^{i\theta})\big| \;=\; O_c\!\left(\sqrt{\Sigma(r)}\right), \qquad 1.0450 \;\le\; \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} |e(n)|^2 e^{-2n/N}}{\frac{c}{2} N \log N} \;<\; \infty.
 ```
 
 *(Numerical verification in `verify_theorem12_chirp.py` up to $`N = 524{,}288`$ gives $`\sup_\theta |G| / \sqrt{\Sigma} \approx 1.59`$, $`|g * g| / \sqrt{c\log n} \le 1.61`$, $`|f * f - c\log n| / (c\log n)^{3/4} \le 2.38`$, and Abelian $`\Gamma(g * g) \approx 1.36`$, $`\Gamma(f) \approx 1.51 < 2`$, strictly below Erdős's 1956 random set constant $`2`$. A 3-term high-pass variant $`g_{\mathrm{hp}}(a) = \sqrt{\frac{2}{3}}(g_1(a) - \frac{1}{2}g_1(a-1) - \frac{1}{2}g_1(a+1))`$ with $`g_1(a) = \sqrt{\rho_a} e^{2\pi i a \log a}`$ further cancels the cross-term resonance down to $`O(\sqrt{c\log n})`$ everywhere with $`\sum |f|^2 r^{2a} / \Sigma(r) = 1 + O(10^{-4})`$.)*
@@ -1344,7 +1372,7 @@ and since $`\frac{1}{\pi}\sum_{a=2}^{n-2}\frac{1}{\sqrt{a(n-a)}} = 1 + O(n^{-1/2
 \sum_{n=0}^{\infty} |2(\rho * g)(n)|^2 r^{2n} = \frac{4}{2\pi}\int_{-\pi}^{\pi} |\Phi(r e^{i\theta})|^2 |G(r e^{i\theta})|^2\, d\theta \le 4\left(\sup_\theta |G(r e^{i\theta})|^2\right) \sum_{a=2}^{\infty} \rho_a^2 r^{2a} = O_c\!\left(\Sigma(r)(\log N)^2\right) = o\big(\Sigma(r)^2\big),
 ```
 
-and $`\sum_{n=0}^\infty |(g * g)(n)|^2 r^{2n} = \frac{1}{2\pi}\int_{-\pi}^\pi |G(r e^{i\theta})|^4\, d\theta \le (\sup_\theta |G|^2) \sum_{a=2}^\infty \rho_a r^{2a} = O_c(\Sigma(r)^2)`$. Thus $`\sum_{n=0}^\infty |e(n)|^2 r^{2n} = O_c(\Sigma(r)^2)`$. For the lower bound $`\ge 1.0208`$, note that $`|F(r e^{i\theta})| \le |\Phi(r e^{i\theta})| + |G(r e^{i\theta})| \ll \sqrt{N\log N}`$ and $`|z F'(r e^{i\theta})| \le |z\Phi'(r e^{i\theta})| + |z G'(r e^{i\theta})| \ll N^{3/2}\sqrt{\log N}`$ (applying van der Corput on dyadic blocks to $`z G'(r e^{i\theta}) = \sum a\sqrt{\rho_a} r^a e^{i\phi_\theta(a)} \ll N^{5/4}(\log N)^{1/4}`$), so every step of Theorem 9 applies verbatim to $`F(z)`$, yielding $`\limsup_{N\to\infty} \sum_{n=0}^\infty |e(n)|^2 e^{-2n/N} / (\frac{c}{2} N\log N) \ge 1.0208`$. $`\blacksquare`$
+and $`\sum_{n=0}^\infty |(g * g)(n)|^2 r^{2n} = \frac{1}{2\pi}\int_{-\pi}^\pi |G(r e^{i\theta})|^4\, d\theta \le (\sup_\theta |G|^2) \sum_{a=2}^\infty \rho_a r^{2a} = O_c(\Sigma(r)^2)`$. Thus $`\sum_{n=0}^\infty |e(n)|^2 r^{2n} = O_c(\Sigma(r)^2)`$. For the lower bound $`\ge 1.0450`$, note that $`|F(r e^{i\theta})| \le |\Phi(r e^{i\theta})| + |G(r e^{i\theta})| \ll \sqrt{N\log N}`$ and $`|z F'(r e^{i\theta})| \le |z\Phi'(r e^{i\theta})| + |z G'(r e^{i\theta})| \ll N^{3/2}\sqrt{\log N}`$ (applying van der Corput on dyadic blocks to $`z G'(r e^{i\theta}) = \sum a\sqrt{\rho_a} r^a e^{i\phi_\theta(a)} \ll N^{5/4}(\log N)^{1/4}`$), so every step of Theorem 9 applies verbatim to $`F(z)`$, yielding $`\limsup_{N\to\infty} \sum_{n=0}^\infty |e(n)|^2 e^{-2n/N} / (\frac{c}{2} N\log N) \ge 1.0450`$. $`\blacksquare`$
 
 ---
 
@@ -1420,7 +1448,7 @@ Sharpening Theorems 12 and 12B all the way down to the **exact optimal Parseval 
 \big|(f_{\mathbb{R}}^* * f_{\mathbb{R}}^*)(n) - c \log n\big| \;\le\; C\sqrt{c \log n} + O_c(1),
 ```
 
-with vanishing cross-term $`|(\rho * g_{\mathbb{R}}^*)(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, vanishing difference-phase subterm $`|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, and finite Abelian Parseval ratio $`1.0208 \le \Gamma(f_{\mathbb{R}}^*) < \infty`$. (The complex variant $`f_{\mathbb{C}}^*(a) := \rho_a + (-1)^a \sqrt{\rho_a} e^{i\frac{\pi}{4}(a - 2^k)^2 / 2^k}`$ satisfies the same bounds with $`|g_{\mathbb{C}}^*(a)|^2 \equiv \rho_a`$ identically.)
+with vanishing cross-term $`|(\rho * g_{\mathbb{R}}^*)(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, vanishing difference-phase subterm $`|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, and finite Abelian Parseval ratio $`1.0450 \le \Gamma(f_{\mathbb{R}}^*) < \infty`$. (The complex variant $`f_{\mathbb{C}}^*(a) := \rho_a + (-1)^a \sqrt{\rho_a} e^{i\frac{\pi}{4}(a - 2^k)^2 / 2^k}`$ satisfies the same bounds with $`|g_{\mathbb{C}}^*(a)|^2 \equiv \rho_a`$ identically.)
 
 ### Proof
 
@@ -1442,7 +1470,7 @@ On each dyadic block $`I_k = [2^k, 2^{k+1})`$, $`\phi_k'(a) = \frac{\pi}{4} + \f
 \big|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_+(n)\big| \;\ll\; \sqrt{c} \sum_{k=1}^{K-1} \left(\frac{2^k}{n}\right)^{1/4} k^{1/4}(\log n)^{1/4} \;\ll\; \sqrt{c \log n}.
 ```
 
-Finally, $`|e(n)| \le C\sqrt{c\log n} + O_c(1)`$ immediately implies $`\Gamma(f_{\mathbb{R}}^*) \le 2 C^2 < \infty`$ (and $`\ge 1.0208`$ by Theorem 9, which holds for every sequence with $`\sum f \sim \sum |f|^2`$). Verified up to $`N = 524{,}288`$ in `verify_theorem12c_sharp_real.py` (`|sum(f^2 - rho - rho^2)| = 1.725`, `max|sum g| = 3.43`, flat `max|e|/sqrt(c log n) <= 7.75`, `RMS/sqrt(c log n) = 1.954`, `Gamma = 3.264`). $`\blacksquare`$
+Finally, $`|e(n)| \le C\sqrt{c\log n} + O_c(1)`$ immediately implies $`\Gamma(f_{\mathbb{R}}^*) \le 2 C^2 < \infty`$ (and $`\ge 1.0450`$ by Theorem 9, which holds for every sequence with $`\sum f \sim \sum |f|^2`$). Verified up to $`N = 524{,}288`$ in `verify_theorem12c_sharp_real.py` (`|sum(f^2 - rho - rho^2)| = 1.725`, `max|sum g| = 3.43`, flat `max|e|/sqrt(c log n) <= 7.75`, `RMS/sqrt(c log n) = 1.954`, `Gamma = 3.264`). $`\blacksquare`$
 
 ---
 
@@ -1965,7 +1993,7 @@ whose first term lies in $`\mathcal{O}_{s_0}`$ and second term has magnitude $`<
 
 ## Theorem 18 (Sharp Lag-$`d`$ Finite-Difference Uncertainty Principle, Binary Run-Length / Shift-Discrepancy Law, and Drift-Invariant Spread Bound in $`\mathbb{N}`$)
 
-Using the exact Poisson-kernel Lagrange optimizer on $`[-\pi, \pi]`$, the binary integrality identity $`|1_A(a + d) - 1_A(a)|^2 = |1_A(a + d) - 1_A(a)|`$ ($`1_A \in \{0, 1\}`$), and Theorem 9's shifted-Euler bound under arbitrary $`O(\sqrt{\log n})`$ drifts, we establish three sharp structural laws obeyed by **every** hypothetical solution $`A \subseteq \mathbb{N}`$ to Erdős Problem #66: (1) an exact uncertainty principle tying the variance ratio $`\Gamma(r)`$ to every lag-$`d`$ autocorrelation and finite-difference energy $`J_d(r)`$ (proving in particular that $`\limsup |r_A(n) - r_A(n - d)| = +\infty`$ unconditionally for every $`d \ge 1`$ — and the faster $`r_A(n)/(c\log n) \to 1`$, the more violently consecutive values must jump); (2) a sharp binary shift-discrepancy / run-length ceiling $`\Gamma(r) \ge \frac{2}{3}\lfloor \delta_d(r)^{-1}\rfloor`$ (forbidding $`\Omega(\log N)`$ average run lengths or $`d`$-shift near-invariance); and (3) a drift-invariant global spread bound $`\limsup \frac{e(n)}{\sqrt{c\log n}} - \liminf \frac{e(n)}{\sqrt{c\log n}} \ge 2\sqrt{1.0208} = 2.02069 > 2`$ plus local window oscillation $`\ge 2\sqrt{c\log n}`$.
+Using the exact Poisson-kernel Lagrange optimizer on $`[-\pi, \pi]`$, the binary integrality identity $`|1_A(a + d) - 1_A(a)|^2 = |1_A(a + d) - 1_A(a)|`$ ($`1_A \in \{0, 1\}`$), and Theorem 9's shifted-Euler bound under arbitrary $`O(\sqrt{\log n})`$ drifts, we establish three sharp structural laws obeyed by **every** hypothetical solution $`A \subseteq \mathbb{N}`$ to Erdős Problem #66: (1) an exact uncertainty principle tying the variance ratio $`\Gamma(r)`$ to every lag-$`d`$ autocorrelation and finite-difference energy $`J_d(r)`$ (proving in particular that $`\limsup |r_A(n) - r_A(n - d)| = +\infty`$ unconditionally for every $`d \ge 1`$ — and the faster $`r_A(n)/(c\log n) \to 1`$, the more violently consecutive values must jump); (2) a sharp binary shift-discrepancy / run-length ceiling $`\Gamma(r) \ge \frac{2}{3}\lfloor \delta_d(r)^{-1}\rfloor`$ (forbidding $`\Omega(\log N)`$ average run lengths or $`d`$-shift near-invariance); and (3) a drift-invariant global spread bound $`\limsup \frac{e(n)}{\sqrt{c\log n}} - \liminf \frac{e(n)}{\sqrt{c\log n}} \ge 2\sqrt{1.0450} > 2.04450 > 2`$ plus local window oscillation $`\ge 2\sqrt{c\log n}`$.
 
 **Theorem 18.** Let $`A \subseteq \mathbb{N}`$ satisfy $`r_A(n) = c \log n + e(n)`$ ($`c > 0`$, $`e(n) = o(\log n)`$, setting $`r_A(m) = e(m) = 0`$ for $`m < 0`$). For $`r := e^{-1/N}`$, let $`\Sigma(r) := F(r^2) = (1 + o(1))\sqrt{\frac{c}{2} N\log N}`$, $`\Gamma(r) := \Sigma(r)^{-2}\sum_{n=0}^{\infty} e(n)^2 r^{2n}`$, and for every integer $`d \ge 1`$ define
 
@@ -2008,7 +2036,7 @@ In particular, the weighted average run length $`\bar{\ell}(r) := \delta_1(r)^{-
 — *(Global spread):* Unconditionally (for every $`A \subseteq \mathbb{N}`$ and $`c > 0`$),
 
 ```math
-\limsup_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} - \liminf_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} \;\ge\; 2\sqrt{1.0208} \;=\; 2.02069 \;>\; 2.
+\limsup_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} - \liminf_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} \;\ge\; 2\sqrt{1.0450} \;>\; 2.04450 \;>\; 2.
 ```
 
 — *(Local window oscillation):* For any window length $`H = H(N) \to \infty`$ satisfying $`\Gamma(r) = o(H)`$ and $`H = o(N / (\log N)^2)`$ (in particular $`H = \lfloor (\log N)^2 \rfloor`$ unconditionally under full Erdős #66, and **every** $`H(N) \to \infty`$ with $`H = o(N / (\log N)^2)`$ under $`\Gamma < \infty`$), writing $`\operatorname{osc}_H(r_A; n) := \max_{0 \le j < H} r_A(n - j) - \min_{0 \le j < H} r_A(n - j)`$,
@@ -2089,7 +2117,7 @@ Since $`\Gamma(r) = o(\log N)`$ and $`N / (d\log N) \gg \log N`$, this forces $`
 \Gamma(r) + o(1) \;\ge\; 1 + 2\sum_{h=1}^{H_d}\left(1 - \frac{h}{H_d}\right)^2 - o(1) \;=\; \frac{2}{3} H_d + \frac{1}{3 H_d} - o(1).
 ```
 
-**3. Part (3):** For the global spread bound, assume $`A_+ := \limsup_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ and $`-A_- := \liminf_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ are both finite (otherwise $`A_+ + A_- = +\infty`$ trivially). Put $`\mu := \frac{A_+ - A_-}{2} \in \mathbb{R}`$ and $`\tilde{e}(n) := r_A(n) - g_\mu(n)`$ where $`g_\mu(n) := c\log n + \mu\sqrt{c\log n}`$ ($`n \ge 2`$). Then $`M_\mu(z) := \sum_{n=2}^{\infty} g_\mu(n) z^n`$ satisfies the exact same asymptotics $`M_\mu(r) = (1 + o(1)) c N\log N`$ and minor-arc bounds $`|M_\mu(r e^{i\theta})| \ll \frac{\log N}{|\theta|}`$, $`|M_\mu'(r e^{i\theta})| \ll \frac{\log N}{|\theta|^2}`$ on $`J_0^{(k)}`$ as $`M(z)`$ (by summation by parts, since $`\mu\sqrt{c\log n}`$ is monotone and $`o(\log n)`$). Therefore Theorem 9's proof applies verbatim to $`\tilde{e}(n)`$, giving $`\limsup_{n\to\infty} \frac{|e(n) - \mu\sqrt{c\log n}|}{\sqrt{c\log n}} \ge \sqrt{1.0208}`$, i.e. $`\frac{A_+ + A_-}{2} \ge \sqrt{1.0208}`$, hence $`A_+ + A_- \ge 2\sqrt{1.0208} = 2.02069 > 2`$.
+**3. Part (3):** For the global spread bound, assume $`A_+ := \limsup_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ and $`-A_- := \liminf_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ are both finite (otherwise $`A_+ + A_- = +\infty`$ trivially). Put $`\mu := \frac{A_+ - A_-}{2} \in \mathbb{R}`$ and $`\tilde{e}(n) := r_A(n) - g_\mu(n)`$ where $`g_\mu(n) := c\log n + \mu\sqrt{c\log n}`$ ($`n \ge 2`$). Then $`M_\mu(z) := \sum_{n=2}^{\infty} g_\mu(n) z^n`$ satisfies the exact same asymptotics $`M_\mu(r) = (1 + o(1)) c N\log N`$ and minor-arc bounds $`|M_\mu(r e^{i\theta})| \ll \frac{\log N}{|\theta|}`$, $`|M_\mu'(r e^{i\theta})| \ll \frac{\log N}{|\theta|^2}`$ on $`J_0^{(k)}`$ as $`M(z)`$ (by summation by parts, since $`\mu\sqrt{c\log n}`$ is monotone and $`o(\log n)`$). Therefore Theorem 9's proof applies verbatim to $`\tilde{e}(n)`$, giving $`\limsup_{n\to\infty} \frac{|e(n) - \mu\sqrt{c\log n}|}{\sqrt{c\log n}} \ge \sqrt{1.0450}`$, i.e. $`\frac{A_+ + A_-}{2} \ge \sqrt{1.0450}`$, hence $`A_+ + A_- \ge 2\sqrt{1.0450} > 2.04450 > 2`$.
 
 For the local window oscillation bound, let $`v_H(n) := \frac{1}{H}\sum_{j=0}^{H-1} (r_A(n - j) - \bar{r}_{n, H})^2 \le \frac{1}{4}\operatorname{osc}_H(r_A; n)^2`$ (by Popoviciu's inequality) and $`v_H^{(e)}(n) := \frac{1}{H}\sum_{j=0}^{H-1} (e(n - j) - \bar{e}_{n, H})^2`$. Since $`\sum_{n \ge H-1} v_H(m; n) r^{2n} \ll H(\log H)^2 = o(\Sigma(r)^2 / \Gamma(r))`$ (as $`H = o(N/(\log N)^2)`$), Minkowski's inequality gives $`\sum_{n \ge H-1} v_H(n) r^{2n} = \sum_{n=0}^{\infty} v_H^{(e)}(n) r^{2n} + o(\Sigma(r)^2)`$. By the algebraic identity $`\frac{1}{2H^2}\sum_{j,k=0}^{H-1}|z_j - z_k|^2 = \frac{1}{H}\sum_j |z_j|^2 - |\frac{1}{H}\sum_j z_j|^2`$ and Parseval,
 
