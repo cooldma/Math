@@ -8,7 +8,7 @@
 
 exists for some real constant $`c \neq 0`$, where $`r_A(n) = (1_A * 1_A)(n) = |\{(a, b) \in A \times A : a + b = n\}|`$.
 
-**Status:** Full Erdős Problem #66 over $`\mathbb{N}`$ (and the intermediate $`\sqrt{\log n}`$-window problem $`|r_A(n) - c \log n| \le K \sqrt{c \log n}`$ over $`\mathbb{N}`$ and prime $`\mathbb{Z}/P\mathbb{Z}`$) remains **open**. This directory presents **29 rigorously proved, line-by-line audited theorems** (plus Corollary 11A and 3 structural obstruction propositions) with **20 independent computational verification scripts**, establishing:
+**Status:** Full Erdős Problem #66 over $`\mathbb{N}`$ (and the intermediate $`\sqrt{\log n}`$-window problem $`|r_A(n) - c \log n| \le K \sqrt{c \log n}`$ over $`\mathbb{N}`$ and prime $`\mathbb{Z}/P\mathbb{Z}`$) remains **open**. This directory presents **30 rigorously proved, line-by-line audited theorems** (plus Corollary 11A, Lemmas 1.1, 6.1, 20.1, 20.2, and 3 structural obstruction propositions) with **21 independent computational verification scripts**, establishing:
 - affirmative resolutions in all finite settings ($`\mathbb{F}_q^2`$ down to the exact optimal Parseval floor $`(3 + o(1))\sqrt{c \log N}`$, all finite cyclic groups $`\mathbb{Z}/N\mathbb{Z}`$ including all primes $`P`$, almost-power-width integer intervals $`[X \exp(-\frac{\log X}{\omega(X)}), X]`$, global sharp upper bound $`\limsup r_A/\log = c`$, global sharp lower bound $`\liminf r_S/\log = c`$ with quantitative full natural density $`1`$, exact zero-exception bipartite $`1_A * 1_B`$, and strictly real-valued analytic chirps reaching the exact $`O(\sqrt{c \log n})`$ floor everywhere in $`\mathbb{N}`$);
 - unconditional analytic, probabilistic, Diophantine, and structural obstructions on every hypothetical solution $`A \subseteq \mathbb{N}`$ (improving the Erdős–Sárközy / Horváth constant $`1`$ to $`\Gamma \ge 1.0208 > 1`$ via the shifted-Euler operator $`G_{1/4}`$, quantitative Beurling–Selberg short-interval / max-gap / counting-function / Weyl-sum / AP / Bohr-discrepancy bounds, sharp $`(\log n)^{2/3}`$ nonnegative perturbation barriers, and full-measure obstructions ruling out degree-$`1`$, single-window degree-$`2`$, and arbitrary finite-union degree-$`2`$ Bohr sets);
 - the **Four-Filter Vise**, proving precisely why 14 standard disproof toolkits fail and what exact combination of properties ($`1_A \in \{0, 1\}`$ plus $`\mathbb{N}`$ causality/multi-scale geometry) any genuine disproof must fuse.
@@ -48,6 +48,7 @@ Full proofs are in [`results.md`](results.md), and the chronological research lo
 | **Theorem 16** | Nonnegativity Parseval / AM–GM + Sidon continuum | Sharp exponent jump $`1/2 \to 2/3`$ for $`f \ge \rho`$ ($`(4c^2)^{1/3}(\log n)^{2/3}`$ in $`\mathbb{N}`$, $`(3-o(1))c^{2/3}(\log N)^{2/3}`$ in $`\mathbb{Z}/N\mathbb{Z}`$), below-$`\rho`$ deficit laws, and **complete exact nonnegative dip phase diagram** in $`\mathbb{Z}/N\mathbb{Z}`$: $`\Theta(\alpha^{-2})`$ for $`f \ge (1-\alpha)\rho`$, reaching $`(8+o(1))\sqrt{c\log P}`$ in every prime $`\mathbb{Z}/P\mathbb{Z}`$ and exact $`(1+o(1))\sqrt{c\log N}`$ ($`\Gamma \to 1`$) on Bose–Chowla/Singer moduli | [`verify/verify_theorem15_16.py`](verify/verify_theorem15_16.py), [`verify/verify_theorem16_phase_diagram.py`](verify/verify_theorem16_phase_diagram.py) |
 | **Theorem 18** | Exact Poisson Lagrange optimizer + binary $`\ell^1`$ telescoping + Popoviciu / Thm 9 | Sharp lag-$`d`$ autocorrelation bound $`\lvert C_e(d) \rvert/(\Gamma\Sigma^2) \le \sqrt{1 - \Gamma^{-2}}`$, finite-difference uncertainty $`J_d \ge 2(\Gamma - \sqrt{\Gamma^2 - 1}) \ge \Gamma^{-1}`$ (forcing $`\limsup \lvert r_A(n) - r_A(n - d) \rvert = +\infty`$ for every $`d \ge 1`$ under full #66), binary run-length ceiling $`\Gamma \ge \frac{2}{3}\lfloor \delta_d^{-1} \rfloor`$, and drift-invariant global spread $`\ge 2\sqrt{1.0208} = 2.02069 > 2`$ | [`verify/verify_theorem18_uncertainty.py`](verify/verify_theorem18_uncertainty.py) |
 | **Theorem 19** | Upper-tail Negative Association + Rolle/Leibniz real-rootedness + Esscher tilt | Rules out **all** block-stratified and block-hypergeometric random sets with unbounded dependence range up to dyadic blocks $`[2^j, 2^{j+1})`$ (incl. $`1`$-per-block sets with $`O(1)`$ counting error and dyadic-block uniform subsets): $`\limsup r_A(n)/\log n \ge c(1 + \min(\frac{\delta^2}{20e}, \frac{\delta}{20\sqrt{ce^3}})) > c`$ a.s. | [`verify/verify_theorem19_stratified.py`](verify/verify_theorem19_stratified.py) |
+| **Theorem 20** | Frobenius determinant bound + exact path transfer matrix + tilted Paley–Zygmund | Rules out **all** Hermitian Determinantal Point Processes ($`0 \preceq K \preceq I`$) with infinite-range repulsion (incl. hyperuniform warped sine-kernel & projection DPPs) under $`\sum_{a \le N} p_a^2 = o(\sqrt{N/\log N})`$: $`\mathbb{P}(\lim r_A/\log = c) = 0`$, and exact Erdős–Rényi overshoot $`\limsup r_A(n)/\log n \ge \alpha_+^*(c)\cdot c > c`$ a.s. | [`verify/verify_theorem20_dpp.py`](verify/verify_theorem20_dpp.py) |
 
 ## Running Verifications
 
@@ -73,12 +74,13 @@ python verify/verify_theorem16_phase_diagram.py
 python verify/verify_theorem17_union_bohr.py
 python verify/verify_theorem18_uncertainty.py
 python verify/verify_theorem19_stratified.py
+python verify/verify_theorem20_dpp.py
 ```
 
 ## Directory Layout
 
-- [`results.md`](results.md): Complete line-by-line audited proofs of all 25 theorems, Corollary 11A, and Propositions 5A–5C.
+- [`results.md`](results.md): Complete line-by-line audited proofs of all 30 theorems, Corollary 11A, Lemmas 1.1/6.1/20.1/20.2, and Propositions 5A–5C.
 - [`notes.md`](notes.md): Chronological research log, Four-Filter Vise, dead ends, and diagnostic measurements.
-- [`verify/`](verify/): 15 standalone Python verification scripts certifying identities, bounds, and explicit constructions.
+- [`verify/`](verify/): 21 standalone Python verification scripts certifying identities, bounds, and explicit constructions.
 - [`experiments/`](experiments/): C++ simulated-annealing / multiscale diagnostics (`diag_zn.cpp`, `opt_zp_prefix.cpp`, `exp_multiscale_diag.cpp`) and exploratory Python scripts (`test_*.py`).
 - [`references/`](references/): Parallel-run handoff documents (`HANDOFF_from_parallel_run.md`, `SIR_analysis.md`) referenced and audited in `notes.md` and `results.md`.

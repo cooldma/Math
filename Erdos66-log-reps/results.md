@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the twenty-nine rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the thirty rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, and 19 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, 19, and 20 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`, `verify_theorem20_dpp.py`).
 
 ---
 
@@ -2177,3 +2177,164 @@ where $`\theta := \frac{40 e^3 c \varepsilon^2}{\delta^2} \le \frac{1}{8}`$.
 ```
 
 Hence $`\mathbb{P}(\exists\, n \in [M_0, 4\Lambda M_0 + 2) : U(n) \ge (1 + 2\varepsilon)\mu_n) \ge \frac{\delta}{8} - o(1) \ge \frac{\delta}{16}`$ for all large $`M_0`$. Applying reverse Fatou along $`M_0 = (8\Lambda)^r`$ and Kolmogorov's 0–1 law gives $`\limsup R(n)/\log n \ge (1 + 2\varepsilon) c = c\big(1 + \min(\frac{\delta^2}{20 e}, \frac{\delta}{20\sqrt{c e^3}})\big) > c`$ almost surely, contradicting $`R(n)/\log n \to c`$ a.s. (Real-rootedness, Esscher tilt inequalities, and empirical upper-tail overshoots for $`1`$-per-block stratified and dyadic-block hypergeometric sets are verified in `verify_theorem19_stratified.py`.) $`\blacksquare`$
+
+
+---
+
+## Theorem 20 (Impossibility of Determinantal Point Processes with Infinite-Range Repulsion and Exact Erdős–Rényi Poisson Overshoot)
+
+Theorem 19 ruled out block-independent stratified and hypergeometric random models. A natural stronger probabilistic candidate is an **infinite-range hyperuniform repulsive point process**—specifically, a **Determinantal Point Process (DPP)** on $`\mathbb{N}`$ (such as a discrete warped sine-kernel, orthogonal-polynomial, or arbitrary Hermitian projection ensemble), where counting fluctuations $`\mathrm{Var}(|A \cap I|) \ll \mathbb{E}[|A \cap I|]`$ are suppressed across all scales simultaneously. Theorem 20 proves via a completely self-contained determinant-perturbation and tilted-second-moment argument that **no** Hermitian DPP with sub-logarithmic $`L^2`$-marginal energy can solve Erdős Problem #66—even with positive probability—and that every smooth DPP exhibits the **exact** independent-Bernoulli Erdős–Rényi upper-tail overshoot constant $`\alpha_+^*(c) \cdot c > c`$ almost surely.
+
+**Theorem 20.** Let $`A \subseteq \mathbb{N}`$ be a Determinantal Point Process on $`\mathbb{N}`$ governed by a Hermitian kernel $`K : \mathbb{N} \times \mathbb{N} \to \mathbb{C}`$ satisfying $`0 \preceq K \preceq I`$ on $`\ell^2(\mathbb{N})`$ (so $`\mathbb{P}(S \subseteq A) = \det(K_{S, S})`$ for every finite $`S \subset \mathbb{N}`$, and every finite principal submatrix $`K_{B, B}`$ is Hermitian with eigenvalues in $`[0, 1]`$). Put $`p_a := K(a, a) \in [0, 1]`$, and assume the sub-logarithmic $`L^2`$-marginal condition
+
+```math
+\sum_{a=1}^{N} p_a^2 \;=\; o\!\left(\sqrt{\frac{N}{\log N}}\right) \qquad (N \to \infty)
+```
+
+(which holds automatically whenever $`p_a = o(1/\log a)`$ with $`\sum_{a \le N} p_a = O(\sqrt{N\log N})`$, and even permits an arbitrary deterministic core $`A_0`$ of size $`|A_0 \cap [1, N]| = o(\sqrt{N/\log N})`$ where $`p_a = 1`$). Then:
+
+**1. (Zero-Probability Impossibility):** For every real constant $`c > 0`$,
+
+```math
+\mathbb{P}\!\left(\lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c\right) \;=\; 0.
+```
+
+**2. (Sharp Erdős–Rényi Poisson Overshoot):** Let $`\alpha_+^*(c) > 1`$ be the unique root exceeding $`1`$ of $`\alpha \log \alpha - \alpha + 1 = \frac{2}{c}`$ (e.g., $`\alpha_+^*(1) \approx 4.3111`$, $`\alpha_+^*(2) = e \approx 2.7183`$). If the marginals satisfy $`\sum_{a=1}^N p_a = (\frac{2}{\sqrt{\pi}} + o(1))\sqrt{c N \log N}`$ and $`\sum_{1 \le a < n/2} p_a p_{n-a} = (\frac{1}{2} + o(1)) c \log n`$ for $`(1 - o(1))\frac{N}{2}`$ integers $`n \in [N/2, N]`$ (in particular, whenever $`p_a \sim \sqrt{\frac{c \log a}{\pi a}}`$), then **almost surely**,
+
+```math
+\limsup_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} \;\ge\; \alpha_+^*(c) \cdot c \;>\; c.
+```
+
+### Proof
+
+Write $`X_a := 1_A(a)`$, $`r_A(n) := (1_A * 1_A)(n)`$, $`U_A(n) := \sum_{1 \le a < n/2} X_a X_{n-a}`$ (so $`r_A(n) \ge 2 U_A(n)`$), and $`I(\alpha) := \alpha \log \alpha - \alpha + 1`$ ($`\alpha > 0`$). We first establish two self-contained elementary lemmas.
+
+**Lemma 20.1 (Frobenius Determinant Lower Bound).** *For every $`m \times m`$ Hermitian positive semidefinite matrix $`M = I + E \succeq 0`$ with $`\mathrm{diag}(E) = 0`$, we have $`\det(I + E) \ge 1 - 4\|E\|_F^2`$ (where $`\|E\|_F^2 = \sum_{s \neq t} |E_{s, t}|^2`$), alongside Hadamard's upper bound $`\det(I + E) \le 1`$*.
+
+*Proof of Lemma 20.1.* If $`\|E\|_F > \frac{1}{2}`$, then $`1 - 4\|E\|_F^2 < 0 \le \det(I + E)`$. If $`\|E\|_F \le \frac{1}{2}`$, let $`\delta_1, \dots, \delta_m \in \mathbb{R}`$ be the eigenvalues of $`E`$; then $`\sum_j \delta_j = \mathrm{Tr}(E) = 0`$, $`\sum_j \delta_j^2 = \|E\|_F^2`$, and $`|\delta_j| \le \|E\|_F \le \frac{1}{2}`$ for all $`j`$. The function $`g(x) := \log(1 + x) - x + x^2`$ satisfies $`g(0) = 0`$ and $`g'(x) = \frac{x(2x + 1)}{1 + x}`$, so $`g(x) \ge 0`$ for all $`x \ge -\frac{1}{2}`$. Summing over $`j`$ gives $`\log \det(I + E) = \sum_j \log(1 + \delta_j) \ge \sum_j (\delta_j - \delta_j^2) = -\|E\|_F^2`$, whence $`\det(I + E) \ge e^{-\|E\|_F^2} \ge 1 - \|E\|_F^2 \ge 1 - 4\|E\|_F^2`$. Hadamard's bound follows from AM–GM: $`\det(I + E) = \prod_j (1 + \delta_j) \le (\frac{1}{m}\sum_j (1 + \delta_j))^m = 1`$.
+
+**Lemma 20.2 (Independent Path Transfer-Matrix MGF Bound).** *Let $`v_1, \dots, v_L`$ be vertices of a simple path with independent $`\mathrm{Bernoulli}(p_{v_i})`$ indicators $`Y_{v_i}`$, where $`p_{v_i} \le \eta`$ for all $`i`$. For every $`\lambda > 0`$ with $`\lambda \eta < 1`$,*
+
+```math
+\mathbb{E}\!\left[(1 + \lambda)^{\sum_{i=1}^{L-1} Y_{v_i} Y_{v_{i+1}}}\right] \;\le\; \exp\!\left(\frac{\lambda}{1 - \lambda \eta} \sum_{i=1}^{L-1} p_{v_i} p_{v_{i+1}}\right).
+```
+
+*Proof of Lemma 20.2.* Put $`Z_m := \mathbb{E}[\prod_{i=1}^{m-1} (1 + \lambda Y_{v_i} Y_{v_{i+1}})]`$ and $`Z_m^{(1)} := \mathbb{E}[Y_{v_m}\prod_{i=1}^{m-1} (1 + \lambda Y_{v_i} Y_{v_{i+1}})]`$ ($`Z_1 = 1`$, $`Z_1^{(1)} = p_{v_1}`$). Conditioning on $`Y_{v_{m+1}}`$ yields the exact recurrences $`Z_{m+1} = Z_m + \lambda p_{v_{m+1}} Z_m^{(1)}`$ and $`Z_{m+1}^{(1)} = p_{v_{m+1}}(Z_m + \lambda Z_m^{(1)})`$. We verify $`Z_m^{(1)} \le \frac{p_{v_m}}{1 - \lambda\eta} Z_m`$ by induction on $`m`$: it holds for $`m = 1`$, and if it holds at $`m`$, then
+
+```math
+\frac{Z_{m+1}^{(1)}}{Z_{m+1}} \;=\; p_{v_{m+1}} \frac{Z_m + \lambda Z_m^{(1)}}{Z_m + \lambda p_{v_{m+1}} Z_m^{(1)}} \;\le\; p_{v_{m+1}}\!\left(1 + \lambda \frac{Z_m^{(1)}}{Z_m}\right) \;\le\; p_{v_{m+1}}\!\left(1 + \frac{\lambda \eta}{1 - \lambda \eta}\right) \;=\; \frac{p_{v_{m+1}}}{1 - \lambda \eta}.
+```
+
+Substituting into $`Z_{m+1} = Z_m + \lambda p_{v_{m+1}} Z_m^{(1)}`$ gives $`Z_{m+1} \le Z_m \big(1 + \frac{\lambda p_{v_m} p_{v_{m+1}}}{1 - \lambda\eta}\big) \le Z_m \exp\big(\frac{\lambda p_{v_m} p_{v_{m+1}}}{1 - \lambda\eta}\big)`$, and telescoping from $`m = 1`$ to $`L - 1`$ proves the lemma.
+
+---
+
+Now assume for contradiction in Part (1) that $`\mathbb{P}(\mathcal{E}) = \eta_0 > 0`$, where $`\mathcal{E} := \{\lim_{n \to \infty} r_A(n)/\log n = c\}`$. Fix any $`\alpha \in (1, \alpha_+^*(c))`$, set $`\lambda := \alpha - 1 > 0`$, and choose $`\varepsilon \in (0, \frac{1}{100})`$ small enough that $`\alpha(1 - 2\varepsilon) > 1`$ and $`\frac{1 + \sqrt{\varepsilon}}{2} c I(\alpha) \le 1 - \delta`$ for some $`\delta > 0`$.
+
+**Step 1 (Automatic marginal asymptotics from $`\mathbb{P}(\mathcal{E}) > 0`$):** For every $`\omega \in \mathcal{E}`$, Theorem 6 (Karamata's Tauberian theorem) implies $`|A(\omega) \cap [1, X]| = (\frac{2}{\sqrt{\pi}} + o_\omega(1))\sqrt{c X \log X}`$. Setting $`\mathcal{E}_m := \{\forall n \ge m,\, |r_A(n) - c\log n| \le \frac{\varepsilon}{8} c\log n \text{ and } \forall X \ge m,\, ||A \cap [1, X]| - \frac{2}{\sqrt{\pi}}\sqrt{c X \log X}| \le \varepsilon\sqrt{c X \log X}\}`$, we have $`\mathcal{E} \subseteq \bigcup_{m=1}^\infty \mathcal{E}_m`$, so there exists a deterministic $`m_0`$ with $`\mathbb{P}(\mathcal{E}_{m_0}) \ge \eta_0 / 2`$. Put $`M(X) := \mathbb{E}[|A \cap [1, X]|] = \sum_{a=1}^X p_a`$. By the $`2 \times 2`$ determinantal formula,
+
+```math
+\mathrm{Var}\big(|A \cap [1, X]|\big) \;=\; \sum_{a=1}^{X} p_a(1 - p_a) - \sum_{\substack{1 \le a, b \le X \\ a \neq b}} |K(a, b)|^2 \;\le\; M(X).
+```
+
+Hence $`M(X) \to \infty`$ (otherwise Markov bounds $`|A \cap [1, X]|`$ with probability $`> 1 - \eta_0/4`$, contradicting $`\mathcal{E}_{m_0}`$), and Chebyshev's inequality implies $`|A \cap [1, X]| = (1 + o_{\mathbb{P}}(1)) M(X)`$. Intersecting with $`\mathcal{E}_{m_0}`$ forces $`M(X) = (\frac{2}{\sqrt{\pi}} + o(1))\sqrt{c X \log X}`$ as $`X \to \infty`$, and by subtraction $`\sum_{a \in [\beta_1 N, \beta_2 N]} p_a = (\frac{2}{\sqrt{\pi}}(\sqrt{\beta_2} - \sqrt{\beta_1}) + o(1))\sqrt{c N \log N}`$ for every fixed $`0 \le \beta_1 < \beta_2 \le 1`$.
+
+**Step 2 (High-marginal atom excision and truncated pair sum):** Put $`\bar{p}_2(N) := \frac{1}{M(N)} \sum_{a=1}^N p_a^2`$; by hypothesis and Step 1, $`\bar{p}_2(N) = o(1/\log N)`$. Set
+
+```math
+\eta_N := \sqrt{\frac{\bar{p}_2(N)}{\log N}} \;=\; o\!\left(\frac{1}{\log N}\right), \qquad S_0(N) := \{a \in [1, N] : p_a > \eta_N\}.
+```
+
+By Markov's inequality, $`\sum_{a \in S_0(N)} p_a \le \frac{1}{\eta_N}\sum_{a=1}^N p_a^2 = \sqrt{\bar{p}_2(N)\log N}\, M(N) = o(M(N))`$. Choose $`\delta_0 \in (0, \frac{1}{100})`$ with $`\sqrt{\delta_0} := \frac{\varepsilon^2 \eta_0}{2000}`$. For each $`n \in [N/2, N]`$, define the safe index set
+
+```math
+J_n := \big\{a \in \mathbb{Z} : \delta_0 n \le a < \lfloor n/2 \rfloor,\; a \notin S_0(N),\; n - a \notin S_0(N),\; p_a > 0,\; p_{n-a} > 0\big\},
+```
+
+and set $`\widetilde{U}_A(n) := \sum_{a \in J_n} X_a X_{n-a}`$, $`\widetilde{\mu}_n := \sum_{a \in J_n} p_a p_{n-a}`$, and $`R_A(n) := U_A(n) - \widetilde{U}_A(n)`$. Every pair $`\{a, n - a\}`$ with $`a \in J_n`$ has $`0 < p_a, p_{n-a} \le \eta_N`$, and $`r_A(n) \ge 2 U_A(n) \ge 2 \widetilde{U}_A(n)`$. Moreover, summing $`\mathbb{E}[R_A(n)] \le \sum_{a < \delta_0 n \text{ or } \{a, n-a\} \cap S_0(N) \neq \emptyset} p_a p_{n-a}`$ over $`n \in [N/2, N]`$ gives
+
+```math
+\sum_{n = N/2}^{N} \mathbb{E}[R_A(n)] \;\le\; \Big(\sum_{a < \delta_0 N} p_a + 2 \sum_{a \in S_0(N)} p_a\Big) M(N) \;\le\; \Big(\frac{4}{\pi}\sqrt{\delta_0} + o(1)\Big) c N \log N.
+```
+
+**Step 3 (Pinning $`\widetilde{\mu}_n`$ on a dense set):** For any $`n \in [N/2, N]`$ and $`t > 0`$, expanding $`(1 + t)^{\widetilde{U}_A(n)} = \sum_{k=0}^\infty \frac{t^k}{k!} (\widetilde{U}_A(n))_k`$ and applying Hadamard's bound $`\det(K_{S, S}) \le \prod_{s \in S} p_s`$ to every $`2k`$-element union $`S = \bigcup_{i=1}^k \{a_i, n - a_i\}`$ ($`a_1, \dots, a_k \in J_n`$ pairwise distinct) yields the universal Poisson MGF dominance
+
+```math
+\mathbb{E}\big[(1 + t)^{\widetilde{U}_A(n)}\big] \;\le\; \sum_{k=0}^{\infty} \frac{t^k}{k!} \widetilde{\mu}_n^k \;=\; e^{t \widetilde{\mu}_n} \qquad \forall\, t > 0.
+```
+
+By Markov on $`\sum_{n=N/2}^N \mathbb{E}[R_A(n)]`$, the bad set $`B_R := \{n \in [N/2, N] : \mathbb{E}[R_A(n)] > \frac{\varepsilon\eta_0}{32} c\log N\}`$ has $`|B_R| \le \frac{\varepsilon}{10} \cdot \frac{N}{2}`$ for large $`N`$. For every $`n \in [N/2, N] \setminus B_R`$, we have $`\mathbb{P}(R_A(n) \ge \frac{\varepsilon}{8} c\log N) \le \frac{\eta_0}{4}`$, so on $`\mathcal{E}_{m_0} \cap \{R_A(n) < \frac{\varepsilon}{8} c\log N\}`$ (probability $`\ge \frac{\eta_0}{4}`$) we have $`\widetilde{U}_A(n) \ge M_0 := \frac{1 - \varepsilon/2}{2} c\log N`$. On the other hand, if $`\widetilde{\mu}_n < \frac{1 - \varepsilon}{2} c\log N`$, then optimizing $`1 + t = M_0 / \widetilde{\mu}_n`$ in $`\mathbb{P}(\widetilde{U}_A(n) \ge M_0) \le (1 + t)^{-M_0} e^{t\widetilde{\mu}_n} = \exp(-\widetilde{\mu}_n I(M_0 / \widetilde{\mu}_n))`$ (noting $`\frac{d}{dx}(M_0 \log(M_0/x) - M_0 + x) = 1 - \frac{M_0}{x} < 0`$ for $`x < M_0`$) gives $`\mathbb{P}(\widetilde{U}_A(n) \ge M_0) \le \exp(-\frac{\varepsilon^2}{16} c\log N) < \frac{\eta_0}{4}`$ for large $`N`$, a contradiction. Thus $`\widetilde{\mu}_n \ge \frac{1 - \varepsilon}{2} c\log N`$ for all $`n \in [N/2, N] \setminus B_R`$.
+
+For the upper bound, partitioning $`[0, N]`$ into $`L = \lceil 100/\varepsilon \rceil`$ equal subintervals $`B_j`$ and using $`\sum_{a \in B_j} p_a = (1 + o(1)) \int_{B_j} \sqrt{\frac{c\log N}{\pi x}}\, dx`$ (Step 1) yields the Riemann upper sum $`\sum_{n=N/2}^N \widetilde{\mu}_n \le (\frac{1}{4} + \varepsilon) c N \log N`$ for large $`N`$. Hence $`\sum_{n \in [N/2, N] \setminus B_R} (\widetilde{\mu}_n - \frac{1-\varepsilon}{2} c\log N)_+ \le \frac{3\varepsilon}{2} c N \log N`$, so Markov gives at most $`3\sqrt{\varepsilon}\cdot \frac{N}{2}`$ integers in $`[N/2, N] \setminus B_R`$ with $`\widetilde{\mu}_n > \frac{1 + \sqrt{\varepsilon}}{2} c\log N`$.
+
+**Step 4 (Exact factorial-moment MGF lower bound via Lemma 20.1):** Fix $`n \in [N/2, N]`$ and $`k \ge 1`$. For any pairwise distinct $`a_1, \dots, a_k \in J_n`$, the set $`S = \{a_1, b_1, \dots, a_k, b_k\}`$ ($`b_i := n - a_i`$) has $`|S| = 2k`$ distinct elements with $`p_s > 0`$. Writing $`K_{S, S} = D^{1/2}(I + E_S)D^{1/2}`$ with $`D = \mathrm{diag}(p_s : s \in S)`$ and $`(E_S)_{s, t} = K(s, t)/\sqrt{p_s p_t}`$ ($`s \neq t`$), Lemma 20.1 gives $`\det(K_{S, S}) \ge (\prod_{s \in S} p_s)(1 - 4\|E_S\|_F^2)`$. Note that dropping collisions ($`a_i = a_j`$) loses at most $`\binom{k}{2}(\sum_{a \in J_n} p_a^2 p_{n-a}^2)\widetilde{\mu}_n^{k-2} \le \frac{k^2 \eta_N^2}{2\widetilde{\mu}_n}\widetilde{\mu}_n^k`$, while summing $`\|E_S\|_F^2 = 2\sum_{i=1}^k \frac{|K(a_i, b_i)|^2}{p_{a_i} p_{b_i}} + \sum_{i \neq j} \sum_{s \in \{a_i, b_i\},\, t \in \{a_j, b_j\}} \frac{|K(s, t)|^2}{p_s p_t}`$ weighted by $`\prod_{r=1}^k (p_{a_r} p_{b_r})`$ yields
+
+```math
+\mathbb{E}\big[(\widetilde{U}_A(n))_k\big] \;\ge\; \widetilde{\mu}_n^k \left(1 - \frac{k^2 \eta_N^2}{2\widetilde{\mu}_n} - \frac{8 k A_1(n)}{\widetilde{\mu}_n} - \frac{4 k^2 A_2(n)}{\widetilde{\mu}_n^2}\right),
+```
+
+where $`A_1(n) := \sum_{a \in J_n} |K(a, n - a)|^2`$ and $`A_2(n) := \sum_{a, a' \in J_n} \big(p_{n-a} p_{n-a'} |K(a, a')|^2 + 2 p_{n-a} p_{a'} |K(a, n-a')|^2 + p_a p_{a'} |K(n-a, n-a')|^2\big)`$. Multiplying by $`\lambda^k / k!`$ and summing over all $`k \ge 0`$ via $`\sum_{k \ge 1} k \frac{x^k}{k!} = x e^x`$ and $`\sum_{k \ge 1} k^2 \frac{x^k}{k!} = (x^2 + x) e^x`$ produces, without any series truncation,
+
+```math
+\mathbb{E}\big[(1 + \lambda)^{\widetilde{U}_A(n)}\big] \;\ge\; e^{\lambda \widetilde{\mu}_n} \left(1 - \frac{\lambda^2 \widetilde{\mu}_n + \lambda}{2}\eta_N^2 - 8\lambda A_1(n) - 4\Big(\lambda^2 + \frac{\lambda}{\widetilde{\mu}_n}\Big) A_2(n)\right).
+```
+
+Now average $`A_1(n)`$ and $`A_2(n)`$ over $`n \in [N/2, N]`$ using the contraction trace bound $`\sum_{u, v \le N} |K(u, v)|^2 = \mathrm{Tr}(K_{[1, N]}^2) \le \mathrm{Tr}(K_{[1, N]}) = M(N)`$:
+
+— $`\sum_{n=N/2}^N A_1(n) \le \sum_{u, v \le N} |K(u, v)|^2 \le M(N) = O(\sqrt{N\log N})`$, so the average of $`A_1(n)`$ is $`O(\sqrt{\frac{\log N}{N}}) \to 0`$.
+
+— Swapping sums in each of the four terms of $`A_2(n)`$ and applying Cauchy–Schwarz to $`\sum_{n=N/2}^N p_{n - u} p_{n - v} \le \sum_{b \le N} p_b^2 = \bar{p}_2(N) M(N)`$ gives
+
+```math
+\sum_{n = N/2}^{N} A_2(n) \;\le\; 4 \Big(\sum_{b \le N} p_b^2\Big) \sum_{u, v \le N} |K(u, v)|^2 \;\le\; 4 \bar{p}_2(N) M(N)^2 \;=\; O\big(\bar{p}_2(N)\, N \log N\big),
+```
+
+so the average of $`A_2(n)`$ is $`O(\bar{p}_2(N)\log N) \to 0`$. Discarding at most $`\frac{\varepsilon}{10}\cdot \frac{N}{2}`$ integers $`n`$ by Markov leaves a good set $`\mathcal{G} \subseteq [N/2, N]`$ of size $`|\mathcal{G}| \ge (1 - 4\sqrt{\varepsilon})\frac{N}{2} \ge \frac{N}{4}`$ on which $`\frac{1-\varepsilon}{2} c\log N \le \widetilde{\mu}_n \le \frac{1+\sqrt{\varepsilon}}{2} c\log N`$ and $`\mathbb{E}[(1 + \lambda)^{\widetilde{U}_A(n)}] \ge (1 - o(1)) e^{\lambda \widetilde{\mu}_n}`$ uniformly as $`N \to \infty`$.
+
+**Step 5 (Truncated tilted second moment and Paley–Zygmund):** Put $`C := (\log N)^{1/4}`$, $`a_n := \lfloor \alpha \widetilde{\mu}_n - C\sqrt{\widetilde{\mu}_n} \rfloor`$, $`b_n := \lceil \alpha \widetilde{\mu}_n + C\sqrt{\widetilde{\mu}_n} \rceil`$, and define
+
+```math
+\widetilde{W}_n := e^{-\lambda \widetilde{\mu}_n} (1 + \lambda)^{\widetilde{U}_A(n)} \mathbf{1}_{\widetilde{U}_A(n) \in [a_n, b_n]}, \qquad Z_N := \sum_{n \in \mathcal{G}} \widetilde{W}_n.
+```
+
+— *First moment:* Set $`\theta := \frac{C}{2\sqrt{\widetilde{\mu}_n}} \to 0`$, $`t_\pm := \lambda \pm \theta`$. Using the universal upper bound $`\mathbb{E}[(1 + t_\pm)^{\widetilde{U}_A(n)}] \le e^{t_\pm \widetilde{\mu}_n}`$ (Step 3), together with $`\log(1 + u) \ge u - \frac{u^2}{2}`$ ($`u > 0`$) and $`-\log(1 - u) \le u + u^2`$ ($`0 < u \le \frac{1}{2}`$), gives
+
+```math
+e^{-\lambda \widetilde{\mu}_n} \mathbb{E}\big[(1 + \lambda)^{\widetilde{U}_A(n)} \mathbf{1}_{\widetilde{U}_A(n) > b_n}\big] \;\le\; \exp\!\left(-b_n \log\!\left(1 + \frac{\theta}{\alpha}\right) + \theta \widetilde{\mu}_n\right) \;\le\; \exp\!\left(-\frac{3 C^2}{8\alpha} + o(1)\right) \;\to\; 0,
+```
+
+```math
+e^{-\lambda \widetilde{\mu}_n} \mathbb{E}\big[(1 + \lambda)^{\widetilde{U}_A(n)} \mathbf{1}_{\widetilde{U}_A(n) < a_n}\big] \;\le\; \exp\!\left(-a_n \log\!\left(1 - \frac{\theta}{\alpha}\right) - \theta \widetilde{\mu}_n\right) \;\le\; \exp\!\left(-\frac{C^2}{4\alpha}\right) \;\to\; 0.
+```
+
+Subtracting both tails from Step 4 yields $`\mathbb{E}[\widetilde{W}_n] \ge 1 - o(1)`$ uniformly for all $`n \in \mathcal{G}`$.
+
+— *Off-diagonal second moment ($`n_1 \neq n_2 \in \mathcal{G}`$):* Since $`(1 + \lambda)^{\widetilde{U}_A(n_1) + \widetilde{U}_A(n_2)}`$ expands as a polynomial with nonnegative coefficients in the monomials $`\prod_{s \in S} X_s`$, Hadamard's inequality $`\det(K_{S, S}) \le \prod_{s \in S} p_s`$ implies
+
+```math
+\mathbb{E}[\widetilde{W}_{n_1} \widetilde{W}_{n_2}] \;\le\; e^{-\lambda(\widetilde{\mu}_{n_1} + \widetilde{\mu}_{n_2})} \mathbb{E}_{\mathrm{ind}}\!\left[(1 + \lambda)^{\widetilde{U}_{A_{\mathrm{ind}}}(n_1) + \widetilde{U}_{A_{\mathrm{ind}}}(n_2)}\right],
+```
+
+where $`A_{\mathrm{ind}}`$ is the independent Bernoulli random set with the same marginals $`p_a`$. Consider the simple graph $`G(n_1, n_2)`$ whose red edges are $`\{a, n_1 - a\}`$ ($`a \in J_{n_1}`$) and blue edges are $`\{a, n_2 - a\}`$ ($`a \in J_{n_2}`$). Because $`n_1 \neq n_2`$, red and blue edges cannot coincide, every vertex has degree $`\le 2`$, and any alternating walk advances by $`v \mapsto v + (n_2 - n_1)`$ every two steps, so $`G(n_1, n_2)`$ is acyclic—a vertex-disjoint union of finite simple paths whose incident vertices all satisfy $`p_v \le \eta_N`$. Factoring over connected components and applying Lemma 20.2 to every path yields
+
+```math
+\mathbb{E}[\widetilde{W}_{n_1} \widetilde{W}_{n_2}] \;\le\; \exp\!\left(\frac{\lambda^2 \eta_N}{1 - \lambda \eta_N} (\widetilde{\mu}_{n_1} + \widetilde{\mu}_{n_2})\right) \;=\; 1 + o(1)
+```
+
+uniformly over all $`n_1 \neq n_2 \in \mathcal{G}`$ (since $`\eta_N \log N \to 0`$).
+
+— *Diagonal second moment ($`n \in \mathcal{G}`$):* Since $`\widetilde{W}_n \le e^{-\lambda \widetilde{\mu}_n} \alpha^{b_n} (1 + \lambda)^{\widetilde{U}_A(n)}`$ pointwise, Step 3 gives
+
+```math
+\mathbb{E}[\widetilde{W}_n^2] \;\le\; e^{-\lambda \widetilde{\mu}_n} \alpha^{b_n} \;=\; \exp\!\left(I(\alpha) \widetilde{\mu}_n + O(C\sqrt{\log N})\right) \;\le\; N^{\frac{1+\sqrt{\varepsilon}}{2} c I(\alpha) + o(1)} \;\le\; N^{1 - \delta/2}.
+```
+
+Therefore, by Paley–Zygmund,
+
+```math
+\mathbb{P}(Z_N > 0) \;\ge\; \frac{(\mathbb{E}[Z_N])^2}{\sum_{n \in \mathcal{G}} \mathbb{E}[\widetilde{W}_n^2] + \sum_{n_1 \neq n_2 \in \mathcal{G}} \mathbb{E}[\widetilde{W}_{n_1} \widetilde{W}_{n_2}]} \;\ge\; \frac{(1 - o(1))^2}{O(N^{-\delta/2}) + (1 + o(1))} \;\to\; 1 \qquad (N \to \infty).
+```
+
+On the event $`\{Z_N > 0\}`$, some $`n \in \mathcal{G} \subseteq [N/2, N]`$ satisfies $`r_A(n) \ge 2 \widetilde{U}_A(n) \ge 2 a_n \ge \alpha(1 - 2\varepsilon) c \log n`$. Hence for every $`M \ge 1`$, $`\mathbb{P}(\exists\, n \ge M : r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c) \ge \limsup_{N \to \infty} \mathbb{P}(Z_N > 0) = 1`$. Intersecting over $`M \ge 1`$ yields $`\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c > c`$ almost surely, contradicting $`\mathbb{P}(\mathcal{E}) = \eta_0 > 0`$ and proving Part (1).
+
+**Part (2):** Under the stated marginal hypotheses, Steps 2, 4, and 5 apply directly without assuming $`\mathcal{E}`$ (taking $`\delta_0 = \varepsilon^2 / 100`$, since the hypotheses already give $`\widetilde{\mu}_n = (\frac{1}{2} + O(\sqrt{\delta_0}) + o(1)) c \log N`$ on $`(1 - o(1))\frac{N}{2}`$ integers $`n \in [N/2, N]`$), yielding $`\mathbb{P}(\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c) = 1`$ for every rational $`\alpha \in (1, \alpha_+^*(c))`$ and rational $`\varepsilon > 0`$. Intersecting these countably many probability-$`1`$ events gives $`\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha_+^*(c) \cdot c > c`$ almost surely. (Lemma 20.1, Lemma 20.2, and exact HKPV sampling of a hyperuniform warped sine-kernel projection DPP with $`\mathrm{Var}(|A \cap I|)/\mathbb{E}[|A \cap I|] = 0.0036`$ yet $`\max r_A(n)/(c\log n) = 2.281`$ are verified in `verify_theorem20_dpp.py`.) $`\blacksquare`$
