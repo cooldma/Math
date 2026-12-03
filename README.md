@@ -38,3 +38,7 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   independent KL engines. **B.4.7 is true.** An exhaustive search of all 997 million genus-0, d = 13 pairs in S₁₂ shows μ ≤ 4,
   so μ(x,w) − μ(xs,ws) ≤ 4, and the bound is sharp (μ = 4 against 0).
 * [`SpectralCorpus-2611.03879/`](SpectralCorpus-2611.03879/): three exactly verified counterexamples to automatically generated inequalities marked open in the Duhamel-Cazenave corpus (IDs 1128, 1053896, 1055221), on 60, 11, and 21 vertices, with elementary proofs, explicit edge lists, source provenance, and two independent Python verifiers.
+* [`SpectralCorpus-SecondAdjacency/`](SpectralCorpus-SecondAdjacency/) contains proofs, edge lists, and an exact Python verifier for three Duhamel–Cazenave conjectures on finite simple connected graphs with at least two vertices. Let $A$ be the adjacency matrix, $L$ the Laplacian, $\lambda_1\ge\lambda_2$ the two largest adjacency eigenvalues counted with multiplicity, and $R$ the Randić index. The logarithm is natural.
+  * **#121071** asserts $\lambda_2\le\mathrm{tr}(L)/R$. A 60-vertex graph made from two cliques joined by a path refutes it.
+  * **#722460** asserts $\lambda_2\le(\mathrm{rank}(A)+\lambda_1)/2$. A 32-vertex graph made from two copies of $K_{8,8}$ joined by an edge refutes it.
+  * **#1053551** asserts $\lambda_2\le R\sqrt{\log(\mathrm{diam}(G))}$. A 24-vertex graph made from two cliques joined by a perfect matching refutes it.
