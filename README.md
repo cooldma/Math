@@ -37,3 +37,4 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   P_{x,w} = 1+11q+38q²+56q³+33q⁴+4q⁵, so μ = 4 > 1. It is the smallest possible counterexample, and it is confirmed by two
   independent KL engines. **B.4.7 is true.** An exhaustive search of all 997 million genus-0, d = 13 pairs in S₁₂ shows μ ≤ 4,
   so μ(x,w) − μ(xs,ws) ≤ 4, and the bound is sharp (μ = 4 against 0).
+* [`SpectralCorpus-2611.03879/`](SpectralCorpus-2611.03879/): three exactly verified counterexamples to automatically generated inequalities marked open in the Duhamel-Cazenave corpus (IDs 1128, 1053896, 1055221), on 60, 11, and 21 vertices, with elementary proofs, explicit edge lists, source provenance, and two independent Python verifiers.
