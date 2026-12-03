@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the twenty-seven rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the twenty-eight rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, and 17 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, and 18 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`).
 
 ---
 
@@ -1926,3 +1926,141 @@ Because $`M_{2m}(a, n_k) p_k`$ is odd, the first term lies in $`\mathcal{O}_{s_0
 ```
 
 Hence $`\operatorname{dist}_{\mathbb{T}}(\gamma a^{2m} - \gamma(n_k - a)^{2m},\; K - K) \ge \frac{1}{2}\eta_0(K)`$ for all $`a \in \{0, 1, \dots, n_k\}`$. If $`a, b \in A`$ satisfy $`a + b = n_k`$, picking $`\beta_a, \beta_b \in K`$ with $`\|\gamma a^{2m} - \beta_a\| \le \delta_a`$ and $`\|\gamma b^{2m} - \beta_b\| \le \delta_b`$ forces $`\frac{1}{2}\eta_0(K) \le \|(\gamma a^{2m} - \gamma b^{2m}) - (\beta_a - \beta_b)\| \le \delta_a + \delta_b`$, impossible for $`a, b \ge a_0`$ (where $`\delta_x < \frac{1}{4}\eta_0(K)`$ for $`x \ge a_0`$). Hence $`r_A(n_k) \le 2 a_0`$ for all $`k`$, and $`r_A(n_k) = 0`$ identically whenever $`\sup_{a \ge 1} \delta_a < \frac{1}{4}\eta_0(K)`$. *(Remark: When all centers $`\beta_1, \dots, \beta_R`$ are rational with common denominator $`Q \ge 1`$, $`\operatorname{dist}_{\mathbb{T}}(\gamma a^2, K) \le \delta_a`$ implies $`\|(Q\gamma) a^2\| \le Q\delta_a \to 0`$, so Theorem 13(2) immediately rules out all $`\gamma`$ with $`Q\gamma \notin \mathcal{E}_{\mathrm{dyad}}`$ — including **every** badly approximable / quadratic irrational $`\gamma \in \mathbf{Bad}`$, since $`Q\cdot\mathbf{Bad} = \mathbf{Bad}`$.)* (All $`3`$-step steering states, cylinder ratios, finite-union tests on $`\pi, e, \ln 2`$, and $`M_{2m}`$ factorizations are verified directly in `verify_theorem17_union_bohr.py`.) $`\blacksquare`$
+
+---
+
+## Theorem 18 (Sharp Lag-$`d`$ Finite-Difference Uncertainty Principle, Binary Run-Length / Shift-Discrepancy Law, and Drift-Invariant Spread Bound in $`\mathbb{N}`$)
+
+Using the exact Poisson-kernel Lagrange optimizer on $`[-\pi, \pi]`$, the binary integrality identity $`|1_A(a + d) - 1_A(a)|^2 = |1_A(a + d) - 1_A(a)|`$ ($`1_A \in \{0, 1\}`$), and Theorem 9's shifted-Euler bound under arbitrary $`O(\sqrt{\log n})`$ drifts, we establish three sharp structural laws obeyed by **every** hypothetical solution $`A \subseteq \mathbb{N}`$ to Erdős Problem #66: (1) an exact uncertainty principle tying the variance ratio $`\Gamma(r)`$ to every lag-$`d`$ autocorrelation and finite-difference energy $`J_d(r)`$ (proving in particular that $`\limsup |r_A(n) - r_A(n - d)| = +\infty`$ unconditionally for every $`d \ge 1`$ — and the faster $`r_A(n)/(c\log n) \to 1`$, the more violently consecutive values must jump); (2) a sharp binary shift-discrepancy / run-length ceiling $`\Gamma(r) \ge \frac{2}{3}\lfloor \delta_d(r)^{-1}\rfloor`$ (forbidding $`\Omega(\log N)`$ average run lengths or $`d`$-shift near-invariance); and (3) a drift-invariant global spread bound $`\limsup \frac{e(n)}{\sqrt{c\log n}} - \liminf \frac{e(n)}{\sqrt{c\log n}} \ge 2\sqrt{1.0208} = 2.02069 > 2`$ plus local window oscillation $`\ge 2\sqrt{c\log n}`$.
+
+**Theorem 18.** Let $`A \subseteq \mathbb{N}`$ satisfy $`r_A(n) = c \log n + e(n)`$ ($`c > 0`$, $`e(n) = o(\log n)`$, setting $`r_A(m) = e(m) = 0`$ for $`m < 0`$). For $`r := e^{-1/N}`$, let $`\Sigma(r) := F(r^2) = (1 + o(1))\sqrt{\frac{c}{2} N\log N}`$, $`\Gamma(r) := \Sigma(r)^{-2}\sum_{n=0}^{\infty} e(n)^2 r^{2n}`$, and for every integer $`d \ge 1`$ define
+
+```math
+C_e(d) := \sum_{m=0}^{\infty} e(m + d) e(m) r^{2m + d}, \qquad J_d(r) := \frac{1}{\Sigma(r)^2}\sum_{n=0}^{\infty} \big(r_A(n) - r_A(n - d)\big)^2 r^{2n}, \qquad \delta_d(r) := 1 - \frac{D_r(d)}{\Sigma(r)} \in [0, 1],
+```
+
+where $`D_r(d) := \sum_{a=0}^{\infty} 1_A(a) 1_A(a + d) r^{2a + d}`$. Then as $`N \to \infty`$:
+
+**1. (Sharp Lag-$`d`$ Autocorrelation & Finite-Difference Uncertainty Principle):** Uniformly over all integers $`1 \le d = o(N / (\log N)^2)`$,
+
+```math
+\left|\frac{C_e(d)}{\Gamma(r)\,\Sigma(r)^2}\right| \;\le\; \sqrt{1 - \frac{1}{\Gamma(r)^2}} + o(1), \qquad J_d(r) \;\ge\; 2\Big(\Gamma(r) - \sqrt{\Gamma(r)^2 - 1}\Big) - o(1) \;=\; \frac{2}{\Gamma(r) + \sqrt{\Gamma(r)^2 - 1}} - o(1) \;\ge\; \frac{1}{\Gamma(r)} - o(1),
+```
+
+where the Poisson density $`p_\mu(\theta) = \frac{\sqrt{\mu(\mu+2)}}{\mu + 1 - \cos(d\theta)}`$ attains exact equality at every $`\Gamma > 1`$. Consequently:
+
+— *(Unconditional divergence of every lag-$`d`$ jump under full Erdős #66):* Setting $`\varepsilon_N := \sup_{n \le N(\log N)^2} \frac{|e(n)|}{c\log n} \to 0`$, for every $`1 \le d = o(N/(\log N)^2)`$,
+
+```math
+\frac{2}{N}\sum_{n=0}^{\infty} \big(r_A(n) - r_A(n - d)\big)^2 e^{-2n/N} \;\ge\; \frac{1 - o(1)}{2\,\varepsilon_N^2} \;\to\; +\infty, \qquad \limsup_{n \to \infty} \big|r_A(n) - r_A(n - d)\big| \;=\; +\infty.
+```
+
+— *(Exact $`\sqrt{c\log n}`$ single-step jumps under $`\Gamma < \infty`$):* If $`\Gamma := \limsup_{N\to\infty} \Gamma(r) < \infty`$ (including Handoff §7b), then for **every** fixed $`d \ge 1`$,
+
+```math
+\limsup_{n \to \infty} \frac{\big|r_A(n) - r_A(n - d)\big|}{\sqrt{c\log n}} \;\ge\; \sqrt{\frac{2}{\Gamma + \sqrt{\Gamma^2 - 1}}} \;\ge\; \frac{1}{\sqrt{\Gamma}}, \qquad \limsup_{n \to \infty} \frac{\big|e(n) + e(n - d)\big|}{\sqrt{c\log n}} \;\ge\; \sqrt{\frac{2}{\Gamma + \sqrt{\Gamma^2 - 1}}}.
+```
+
+**2. (Sharp Binary Run-Length / Shift-Discrepancy Ceiling — Uses $`1_A \in \{0, 1\}`$ Directly):** Uniformly over all integers $`1 \le d = o(N / (\log N)^2)`$, putting $`H_d := \lfloor \delta_d(r)^{-1} \rfloor`$,
+
+```math
+\Gamma(r) \;\ge\; \frac{2}{3} H_d + \frac{1}{3 H_d} - o(1) \;\ge\; \frac{2}{3}\,\delta_d(r)^{-1} - \frac{2}{3} - o(1).
+```
+
+In particular, the weighted average run length $`\bar{\ell}(r) := \delta_1(r)^{-1}`$ satisfies $`\bar{\ell}(r) \le (\frac{3}{2} + o(1))\Gamma(r) + 1 = o(\log N)`$ unconditionally (and $`\bar{\ell}(r) \le \frac{3}{2}\Gamma + 1 = O(1)`$ whenever $`\Gamma < \infty`$), with sharp leading constant $`\frac{2}{3}`$ matched by random block sets $`A_0 + \{0, \dots, B - 1\}`$.
+
+**3. (Drift-Invariant Global Spread Bound $`> 2\sqrt{c\log n}`$ and Local Window Oscillation):**
+
+— *(Global spread):* Unconditionally (for every $`A \subseteq \mathbb{N}`$ and $`c > 0`$),
+
+```math
+\limsup_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} - \liminf_{n \to \infty} \frac{e(n)}{\sqrt{c\log n}} \;\ge\; 2\sqrt{1.0208} \;=\; 2.02069 \;>\; 2.
+```
+
+— *(Local window oscillation):* For any window length $`H = H(N) \to \infty`$ satisfying $`\Gamma(r) = o(H)`$ and $`H = o(N / (\log N)^2)`$ (in particular $`H = \lfloor (\log N)^2 \rfloor`$ unconditionally under full Erdős #66, and **every** $`H(N) \to \infty`$ with $`H = o(N / (\log N)^2)`$ under $`\Gamma < \infty`$), writing $`\operatorname{osc}_H(r_A; n) := \max_{0 \le j < H} r_A(n - j) - \min_{0 \le j < H} r_A(n - j)`$,
+
+```math
+\liminf_{N \to \infty} \frac{\sum_{n=H-1}^{\infty} \frac{1}{4}\operatorname{osc}_H(r_A; n)^2 e^{-2n/N}}{\frac{c}{2} N \log N} \;\ge\; 1, \qquad \limsup_{n \to \infty} \frac{\operatorname{osc}_H(r_A; n)}{\sqrt{c\log n}} \;\ge\; 2.
+```
+
+### Proof
+
+Set $`J_0 := \{\theta \in [-\pi, \pi] : |\theta| \ge N^{-1/2}\}`$. Since $`e(n) = o(\log n)`$, we have $`\Gamma(r) = o(\log N)`$ (in fact $`\Gamma(r) \le (2 + o(1)) c \varepsilon_N^2 \log N`$, as the tail $`n > N(\log N)^2`$ contributes $`O_c(N e^{-(\log N)^2}) = o(1)`$). On $`|\theta| < N^{-1/2}`$, $`|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}`$ and Cauchy–Schwarz give
+
+```math
+M_0(r) := \frac{1}{2\pi}\int_{|\theta| < N^{-1/2}} |F(r e^{i\theta})|^2 d\theta \;\le\; \frac{1}{2\pi}\int_{|\theta| < N^{-1/2}} \big(|M| + |E|\big)\, d\theta \;\ll\; (\log N)^2 + N^{-1/4}\sqrt{\Gamma(r)}\,\Sigma(r) \;=\; o(\Sigma(r)),
+```
+
+so $`\frac{1}{2\pi}\int_{J_0} |F(r e^{i\theta})|^2 d\theta = (1 - o(1))\Sigma(r)`$. Meanwhile, on $`J_0`$, $`\frac{1}{2\pi}\int_{J_0} |M(r e^{i\theta})|^2 d\theta \ll \sqrt{N}(\log N)^2 = O(N^{-1/2}\log N)\Sigma(r)^2`$.
+
+**1. Part (1):** Fix $`1 \le d = o(N / (\log N)^2)`$ and any $`\mu \in (0, N^{1/8}]`$, and consider the nonnegative weight $`w_\pm(\theta) := \mu + 1 \pm \cos(d\theta) \le \mu + 2`$. Because $`\theta \mapsto d\theta \pmod{2\pi}`$ is measure-preserving on $`\mathbb{T}`$, the exact Poisson-kernel integral gives
+
+```math
+\frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{d\theta}{\mu + 1 \pm \cos(d\theta)} \;=\; \frac{1}{\sqrt{\mu(\mu + 2)}}.
+```
+
+By Cauchy–Schwarz on $`J_0`$,
+
+```math
+(1 - o(1))\Sigma(r)^2 \;=\; \left(\frac{1}{2\pi}\int_{J_0} |F(r e^{i\theta})|^2 d\theta\right)^2 \;\le\; \left(\frac{1}{2\pi}\int_{J_0} |F(r e^{i\theta})|^4 w_\pm(\theta)\, d\theta\right) \frac{1}{\sqrt{\mu(\mu + 2)}}.
+```
+
+By Minkowski's inequality in $`L^2(J_0, w_\pm\,d\theta)`$ and $`F^2 = E + M`$, using $`\frac{1}{2\pi}\int_{J_0} |M|^2 w_\pm\,d\theta \ll (\mu + 2)\sqrt{N}(\log N)^2 = O(N^{-3/8}\log N)\Sigma(r)^2`$,
+
+```math
+\frac{1}{2\pi}\int_{J_0} |F|^4 w_\pm\, d\theta \;\le\; \left(\left(\frac{1}{2\pi}\int_{-\pi}^{\pi} |E(r e^{i\theta})|^2 w_\pm(\theta)\, d\theta\right)^{1/2} + O\big(N^{-3/16}(\log N)^{1/2}\big)\Sigma(r)\right)^2.
+```
+
+By Parseval, $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |E(r e^{i\theta})|^2 \big(\mu + 1 \pm \cos(d\theta)\big)\, d\theta = (\mu + 1)\Gamma(r)\Sigma(r)^2 \pm C_e(d)`$. Dividing by $`\Sigma(r)^2`$ yields for every $`\mu \in (0, N^{1/8}]`$:
+
+```math
+(\mu + 1)\Gamma(r) \pm \frac{C_e(d)}{\Sigma(r)^2} \;\ge\; \sqrt{\mu(\mu + 2)} - o(1) \quad \Longleftrightarrow \quad \Gamma(r) \pm \frac{C_e(d)}{\Sigma(r)^2} \;\ge\; \sqrt{\mu(\mu + 2)} - \mu\,\Gamma(r) - o(1).
+```
+
+If $`\Gamma(r) \ge 1 + N^{-1/4}`$, the unique maximizer $`\mu_* := \frac{\Gamma(r)}{\sqrt{\Gamma(r)^2 - 1}} - 1 \in (0, N^{1/8}]`$ gives $`\sqrt{\mu_*(\mu_* + 2)} - \mu_*\Gamma(r) = \Gamma(r) - \sqrt{\Gamma(r)^2 - 1}`$; if $`\Gamma(r) < 1 + N^{-1/4}`$, setting $`\mu = N^{1/8}`$ already gives $`1 - O(N^{-1/8}) = \Gamma(r) - \sqrt{\max(0, \Gamma(r)^2 - 1)} - o(1)`$. In all cases,
+
+```math
+\Gamma(r) \pm \frac{C_e(d)}{\Sigma(r)^2} \;\ge\; \Gamma(r) - \sqrt{\max(0, \Gamma(r)^2 - 1)} - o(1) \;\implies\; \left|\frac{C_e(d)}{\Gamma(r)\Sigma(r)^2}\right| \;\le\; \sqrt{1 - \frac{1}{\Gamma(r)^2}} + o(1).
+```
+
+Next, $`\sum_{n=0}^{\infty} (e(n) - e(n - d))^2 r^{2n} = \frac{1}{2\pi}\int_{-\pi}^{\pi} |E(r e^{i\theta})|^2 |1 - r^d e^{id\theta}|^2 d\theta \ge 2 r^d \big(\Gamma(r)\Sigma(r)^2 - C_e(d)\big)`$ with $`r^d = 1 - O(d/N) = 1 - o(1)`$. Replacing $`e(n) - e(n - d)`$ by $`r_A(n) - r_A(n - d)`$ shifts the $`\ell^2(r^{2n})`$ norm by $`\|\Delta_d m\|_2 \ll c\sqrt{d}\log(2d) = o(\Sigma(r)/\sqrt{\Gamma(r)})`$ (since $`d = o(N/(\log N)^2)`$), yielding $`J_d(r) \ge 2(\Gamma(r) - \sqrt{\Gamma(r)^2 - 1}) - o(1) \ge \Gamma(r)^{-1} - o(1)`$. The divergence corollary follows directly from $`\frac{2}{N}\sum (r_A(n) - r_A(n-d))^2 r^{2n} = (c\log N) J_d(r) \ge \frac{c\log N}{\Gamma(r)} - o(\log N) \ge \frac{1 - o(1)}{2\varepsilon_N^2} \to +\infty`$, and the $`\Gamma < \infty`$ bounds follow identically from the $`+`$ and $`-`$ signs of $`\Gamma(r) \pm C_e(d)/\Sigma(r)^2`$.
+
+**2. Part (2):** Because $`1_A \in \{0, 1\}`$, we have $`(1_A(a) - 1_A(a + k))^2 = |1_A(a) - 1_A(a + k)|`$ identically for every $`a \ge 0`$ and $`k \ge 1`$. Expanding the squares gives
+
+```math
+2\big(\Sigma(r) - D_r(k)\big) - r^{-k} A(k) \;\le\; \sum_{a=0}^{\infty} |1_A(a) - 1_A(a + k)| r^{2a + k} \;\le\; 2\cosh\!\left(\frac{k}{N}\right)\Sigma(r) - 2 D_r(k).
+```
+
+By the $`\ell^1`$ triangle inequality $`|1_A(a) - 1_A(a + h d)| \le \sum_{j=0}^{h-1} |1_A(a + j d) - 1_A(a + (j + 1) d)|`$, multiplying by $`r^{2a + h d}`$ and shifting $`b = a + j d`$ yields
+
+```math
+\sum_{a=0}^{\infty} |1_A(a) - 1_A(a + h d)| r^{2a + h d} \;\le\; r^{-h d} \cdot h \sum_{b=0}^{\infty} |1_A(b) - 1_A(b + d)| r^{2b + d},
+```
+
+whence for every $`h \ge 1`$ with $`h d = o(N)`$ (using $`A(h d)/\Sigma(r) \ll \sqrt{h d / N}`$),
+
+```math
+\frac{D_r(h d)}{\Sigma(r)} \;\ge\; 1 - e^{h d / N}\, h\,\delta_d(r) - O\!\left(\sqrt{\frac{h d}{N}}\right).
+```
+
+First, apply the Fejér kernel $`K_H(d\theta) := \left|\frac{1}{H}\sum_{j=0}^{H-1} e^{i j d \theta}\right|^2 \in [0, 1]`$ with $`H := \min(\lfloor \delta_d(r)^{-1} \rfloor, \lfloor N / (d\log N) \rfloor)`$. Since $`\frac{1}{2\pi}\int_{-\pi}^{\pi} K_H(d\theta)\,d\theta = \frac{1}{H}`$ and $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |M(r e^{i\theta})| K_H(d\theta)\,d\theta \ll (\log N)^2 = o(\Sigma(r))`$ (summing $`|M(\frac{2\pi m}{d})| \ll \frac{d\log N}{m}`$ against period integral $`\frac{1}{d H}`$ over $`1 \le m \le d/2`$ plus $`|\theta| \le \frac{\pi}{d}`$), Cauchy–Schwarz gives
+
+```math
+\Gamma(r) \;\ge\; \frac{1}{\Sigma(r)^2}\cdot\frac{1}{2\pi}\int_{-\pi}^{\pi} |E|^2 K_H(d\theta)\,d\theta \;\ge\; H\left(\frac{1}{H}\left(1 + 2\sum_{h=1}^{H-1}\left(1 - \frac{h}{H}\right)\left(1 - \frac{h}{H}\right)\right) - o(1)\right)^2 \;=\; \left(\frac{4}{9} - o(1)\right) H.
+```
+
+Since $`\Gamma(r) = o(\log N)`$ and $`N / (d\log N) \gg \log N`$, this forces $`\delta_d(r)^{-1} \ll \Gamma(r) = o(\log N)`$, so $`H_d := \lfloor \delta_d(r)^{-1} \rfloor = o(\log N)`$ and $`H_d d = o(N / \log N)`$. Now apply Bessel's inequality on $`L^2([-\pi, \pi])`$ to $`g(\theta) := |F(r e^{i\theta})|^2 \mathbf{1}_{J_0}(\theta)`$ against the orthonormal family $`\{1, \sqrt{2}\cos(d\theta), \dots, \sqrt{2}\cos(H_d d\theta)\}`$: since $`\|g\|_2^2 \le (\Gamma(r) + o(1))\Sigma(r)^2`$, $`|\widehat{g}(h d) - D_r(h d)| \le M_0(r)`$, and $`H_d (M_0(r)/\Sigma(r))^2 \ll (\log N) N^{-1/2}(\log N) = o(1)`$,
+
+```math
+\Gamma(r) + o(1) \;\ge\; 1 + 2\sum_{h=1}^{H_d}\left(1 - \frac{h}{H_d}\right)^2 - o(1) \;=\; \frac{2}{3} H_d + \frac{1}{3 H_d} - o(1).
+```
+
+**3. Part (3):** For the global spread bound, assume $`A_+ := \limsup_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ and $`-A_- := \liminf_{n\to\infty} \frac{e(n)}{\sqrt{c\log n}}`$ are both finite (otherwise $`A_+ + A_- = +\infty`$ trivially). Put $`\mu := \frac{A_+ - A_-}{2} \in \mathbb{R}`$ and $`\tilde{e}(n) := r_A(n) - g_\mu(n)`$ where $`g_\mu(n) := c\log n + \mu\sqrt{c\log n}`$ ($`n \ge 2`$). Then $`M_\mu(z) := \sum_{n=2}^{\infty} g_\mu(n) z^n`$ satisfies the exact same asymptotics $`M_\mu(r) = (1 + o(1)) c N\log N`$ and minor-arc bounds $`|M_\mu(r e^{i\theta})| \ll \frac{\log N}{|\theta|}`$, $`|M_\mu'(r e^{i\theta})| \ll \frac{\log N}{|\theta|^2}`$ on $`J_0^{(k)}`$ as $`M(z)`$ (by summation by parts, since $`\mu\sqrt{c\log n}`$ is monotone and $`o(\log n)`$). Therefore Theorem 9's proof applies verbatim to $`\tilde{e}(n)`$, giving $`\limsup_{n\to\infty} \frac{|e(n) - \mu\sqrt{c\log n}|}{\sqrt{c\log n}} \ge \sqrt{1.0208}`$, i.e. $`\frac{A_+ + A_-}{2} \ge \sqrt{1.0208}`$, hence $`A_+ + A_- \ge 2\sqrt{1.0208} = 2.02069 > 2`$.
+
+For the local window oscillation bound, let $`v_H(n) := \frac{1}{H}\sum_{j=0}^{H-1} (r_A(n - j) - \bar{r}_{n, H})^2 \le \frac{1}{4}\operatorname{osc}_H(r_A; n)^2`$ (by Popoviciu's inequality) and $`v_H^{(e)}(n) := \frac{1}{H}\sum_{j=0}^{H-1} (e(n - j) - \bar{e}_{n, H})^2`$. Since $`\sum_{n \ge H-1} v_H(m; n) r^{2n} \ll H(\log H)^2 = o(\Sigma(r)^2 / \Gamma(r))`$ (as $`H = o(N/(\log N)^2)`$), Minkowski's inequality gives $`\sum_{n \ge H-1} v_H(n) r^{2n} = \sum_{n=0}^{\infty} v_H^{(e)}(n) r^{2n} + o(\Sigma(r)^2)`$. By the algebraic identity $`\frac{1}{2H^2}\sum_{j,k=0}^{H-1}|z_j - z_k|^2 = \frac{1}{H}\sum_j |z_j|^2 - |\frac{1}{H}\sum_j z_j|^2`$ and Parseval,
+
+```math
+\sum_{n=0}^{\infty} v_H^{(e)}(n) r^{2n} \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} |E(r e^{i\theta})|^2 \left(\frac{1}{H}\sum_{j=0}^{H-1} r^{2j} - \left|\frac{1}{H}\sum_{j=0}^{H-1} r^j e^{ij\theta}\right|^2\right) d\theta.
+```
+
+On $`J_H := \{\theta \in [-\pi, \pi] : |\theta| \ge H^{-1/2}\}`$, the parenthetical weight equals $`1 - O(H/N + H^{-1}) = 1 - o(1)`$ uniformly, while $`\frac{1}{2\pi}\int_{|\theta| < H^{-1/2}} |F|^2 \ll (\log N)^2 + H^{-1/4}\sqrt{\Gamma(r)}\,\Sigma(r) = o(\Sigma(r))`$ (since $`\Gamma(r) = o(H)`$). Hence Cauchy–Schwarz on $`J_H`$ yields $`\sum_{n=0}^{\infty} v_H^{(e)}(n) r^{2n} \ge (1 - o(1))\Sigma(r)^2`$, giving $`\sum_{n \ge H-1} \frac{1}{4}\operatorname{osc}_H(r_A; n)^2 r^{2n} \ge (1 - o(1))\frac{c}{2} N\log N`$ and $`\limsup_{n\to\infty} \operatorname{osc}_H(r_A; n)/\sqrt{c\log n} \ge 2`$. (All analytic identities, Poisson sharpness, binary block-random bounds, and Popoviciu drift invariance are verified in `verify_theorem18_uncertainty.py`.) $`\blacksquare`$
