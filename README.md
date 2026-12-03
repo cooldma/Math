@@ -23,11 +23,11 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   m = 197 · 222087470150943658753, found by a structured m = k·P search that factors F_k ± t. An exhaustive sieve shows there is no
   counterexample below 10¹³.
 * [`Erdos66-log-reps/`](Erdos66-log-reps/): 25 audited theorems and 15 verification scripts on Erdős Problem #66
-  (whether $(1_A * 1_A)(n)/\log n \to c \neq 0$ for some $A \subseteq \mathbb{N}$, which remains open), including optimal
-  $(3+o(1))\sqrt{c\log N}$ resolutions in $\mathbb{F}_{q_0^r}^2$, $O((\log P)^{3/4}(\log\log P)^{1/4})$ in all prime $\mathbb{Z}/P\mathbb{Z}$,
-  global sharp $\limsup = c$ and dual global sharp $\liminf = c$ + quantitative density-$1$ constructions in $\mathbb{N}$,
-  unconditional $\Gamma \ge 1.0208 > 1$ beating Erdős–Sárközy/Horváth, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
-  a sharp $(\log n)^{2/3}$ nonnegative perturbation barrier vs. a strictly real $O(\sqrt{c\log n})$ dyadic chirp, and full-measure
+  (whether $`(1_A * 1_A)(n)/\log n \to c \neq 0`$ for some $`A \subseteq \mathbb{N}`$, which remains open), including optimal
+  $`(3+o(1))\sqrt{c\log N}`$ resolutions in $`\mathbb{F}_{q_0^r}^2`$, $`O((\log P)^{3/4}(\log\log P)^{1/4})`$ in all prime $`\mathbb{Z}/P\mathbb{Z}`$,
+  global sharp $`\limsup = c`$ and dual global sharp $`\liminf = c`$ + quantitative density-$`1`$ constructions in $`\mathbb{N}`$,
+  unconditional $`\Gamma \ge 1.0208 > 1`$ beating Erdős–Sárközy/Horváth, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
+  a sharp $`(\log n)^{2/3}`$ nonnegative perturbation barrier vs. a strictly real $`O(\sqrt{c\log n})`$ dyadic chirp, and full-measure
   finite-union quadratic Bohr obstructions.
 * [`PatternMinerKL-2611.33966/`](PatternMinerKL-2611.33966/): settles both open Kazhdan–Lusztig conjectures of arXiv:2611.33966
   (PatternMiner, App. B.6.2). **B.6.1 is false.** The S₁₀ pair x = (4,3,2,1,9,8,7,6,10,5), w = (7,8,9,2,10,3,4,5,6,1) has genus

@@ -1,976 +1,1776 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
 This document collects the twenty-five rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
-$$\exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.$$
+
+```math
+\exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
+```
 
 All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 2, 2A, 2A-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, and 17 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`).
 
 ---
 
-## Theorem 1 (Affirmative Resolution in $\mathbb{F}_q^2$ for All Odd Prime Powers $q$)
+## Theorem 1 (Affirmative Resolution in $`\mathbb{F}_q^2`$ for All Odd Prime Powers $`q`$)
 
-**Theorem 1.** Let $q = p^r$ be an odd prime power ($q \ge 100$) and set $N := |\mathbb{F}_q^2| = q^2$. For every integer $k$ satisfying $1 \le k \le \frac{1}{4} q^{1/6}$, there exists a subset $A \subseteq \mathbb{F}_q^2$ such that for **every** $g \in \mathbb{F}_q^2$,
-$$\left| (1_A * 1_A)(g) - k^2 \right| \le 3 k^{3/2} + 2 k + 14.$$
-In particular, for every $c > 0$ and all sufficiently large odd prime powers $q$, taking $k = \lfloor \sqrt{c \log N} \rfloor$ yields $A \subseteq \mathbb{F}_q^2$ with
-$$\max_{g \in \mathbb{F}_q^2} \left| (1_A * 1_A)(g) - c \log N \right| \le (3 + o(1)) c^{3/4} (\log N)^{3/4} = o(\log N).$$
+**Theorem 1.** Let $`q = p^r`$ be an odd prime power ($`q \ge 100`$) and set $`N := |\mathbb{F}_q^2| = q^2`$. For every integer $`k`$ satisfying $`1 \le k \le \frac{1}{4} q^{1/6}`$, there exists a subset $`A \subseteq \mathbb{F}_q^2`$ such that for **every** $`g \in \mathbb{F}_q^2`$,
+
+```math
+\left| (1_A * 1_A)(g) - k^2 \right| \le 3 k^{3/2} + 2 k + 14.
+```
+
+In particular, for every $`c > 0`$ and all sufficiently large odd prime powers $`q`$, taking $`k = \lfloor \sqrt{c \log N} \rfloor`$ yields $`A \subseteq \mathbb{F}_q^2`$ with
+
+```math
+\max_{g \in \mathbb{F}_q^2} \left| (1_A * 1_A)(g) - c \log N \right| \le (3 + o(1)) c^{3/4} (\log N)^{3/4} = o(\log N).
+```
 
 ### Proof
 
-Let $\chi : \mathbb{F}_q \to \{-1, 0, 1\}$ denote the quadratic character on $\mathbb{F}_q$ (with $\chi(0) = 0$).
+Let $`\chi : \mathbb{F}_q \to \{-1, 0, 1\}`$ denote the quadratic character on $`\mathbb{F}_q`$ (with $`\chi(0) = 0`$).
 
-**Step 1 (Small-doubling set $D_0 \subseteq \mathbb{F}_q$).** Let $m = \lfloor \log_p k \rfloor$. Since $k \le \frac{1}{4} q^{1/6} < q$, we have $p^m \le k < p^{m+1}$ and $m < r$. Write $k = s p^m + t$ with $1 \le s < p$ and $0 \le t < p^m$. Pick an $\mathbb{F}_p$-subspace $W_m \subseteq \mathbb{F}_q$ of dimension $m$ and $\omega \in \mathbb{F}_q \setminus W_m$. Choose any $k$-element subset $D_0 \subseteq \{ j\omega + w : 0 \le j \le s,\; w \in W_m \}$. Then $D_0 + D_0 \subseteq \{ j\omega + w : 0 \le j \le 2s,\; w \in W_m \}$, so $|D_0 + D_0| \le (2s + 1) p^m \le 3 s p^m \le 3k$.
+**Step 1 (Small-doubling set $`D_0 \subseteq \mathbb{F}_q`$).** Let $`m = \lfloor \log_p k \rfloor`$. Since $`k \le \frac{1}{4} q^{1/6} < q`$, we have $`p^m \le k < p^{m+1}`$ and $`m < r`$. Write $`k = s p^m + t`$ with $`1 \le s < p`$ and $`0 \le t < p^m`$. Pick an $`\mathbb{F}_p`$-subspace $`W_m \subseteq \mathbb{F}_q`$ of dimension $`m`$ and $`\omega \in \mathbb{F}_q \setminus W_m`$. Choose any $`k`$-element subset $`D_0 \subseteq \{ j\omega + w : 0 \le j \le s,\; w \in W_m \}`$. Then $`D_0 + D_0 \subseteq \{ j\omega + w : 0 \le j \le 2s,\; w \in W_m \}`$, so $`|D_0 + D_0| \le (2s + 1) p^m \le 3 s p^m \le 3k`$.
 
-**Step 2 (Shift selection via degree-4 Weil averaging).** For $a \in \mathbb{F}_q$ and $z \in D_0 + D_0$, define
-$$w_a(z) := \sum_{\substack{u, v \in D_0 \\ u + v = z}} \chi(a + u)\chi(a + v).$$
-Call $a \in \mathbb{F}_q$ *valid* if $0 \notin a + D_0$ and $0 \notin 2a + D_0 + D_0$; since $q$ is odd, at most $|D_0| + |D_0 + D_0| \le 4k$ elements $a$ are invalid. Expanding $\sum_{a \in \mathbb{F}_q} \|w_a\|_2^2$:
-$$\sum_{a \in \mathbb{F}_q} \|w_a\|_2^2 = \sum_{z \in D_0 + D_0} \sum_{\substack{u_1, v_1, u_2, v_2 \in D_0 \\ u_1 + v_1 = u_2 + v_2 = z}} \sum_{a \in \mathbb{F}_q} \chi\big((a + u_1)(a + v_1)(a + u_2)(a + v_2)\big).$$
-Since $q$ is odd, $2 u_1 = 2 u_2 \implies u_1 = u_2$, so $P(x) = (x+u_1)(x+v_1)(x+u_2)(x+v_2)$ is a square in $\overline{\mathbb{F}}_q[x]$ if and only if $\{u_1, v_1\} = \{u_2, v_2\}$ (at most $2k^2$ quadruples, each contributing $\le q$). For each of the remaining $\le k^3$ quadruples, Weil's theorem for complete character sums over $\mathbb{F}_q$ (Lidl–Niederreiter, Theorem 5.41) yields $|\sum_{a \in \mathbb{F}_q} \chi(P(a))| \le 3\sqrt{q}$. Hence
-$$\min_{a \text{ valid}} \|w_a\|_2^2 \le \frac{2 k^2 q + 3 k^3 \sqrt{q}}{q - 4k} \le 3 k^2 \qquad (q \ge 100,\; k \le \tfrac{1}{4} q^{1/6}).$$
-Fixing such a valid $a$, Cauchy–Schwarz gives $\|w_a\|_1 \le \sqrt{|D_0 + D_0|} \cdot \|w_a\|_2 \le 3 k^{3/2}$.
+**Step 2 (Shift selection via degree-4 Weil averaging).** For $`a \in \mathbb{F}_q`$ and $`z \in D_0 + D_0`$, define
 
-**Step 3 (Parabola union $A_0$).** Enumerate $a + D_0 = \{d_1, \dots, d_k\} \subseteq \mathbb{F}_q^\times$ and set $c_j := d_j^{-1} \in \mathbb{F}_q^\times$. Since $a$ is valid, $c_i + c_j = c_i c_j (d_i + d_j) \neq 0$ for all $i, j$, and $\chi(c_j) = \chi(d_j)$. Define pairwise disjoint sets $P_j^\times := \{(x, c_j x^2) : x \in \mathbb{F}_q^\times\}$ and $A_0 := \bigcup_{j=1}^k P_j^\times$ ($|A_0| = k(q - 1)$).
+```math
+w_a(z) := \sum_{\substack{u, v \in D_0 \\ u + v = z}} \chi(a + u)\chi(a + v).
+```
 
-For $(u, v) \in \mathbb{F}_q^2$, let $r^*(u, v) := \sum_{i, j=1}^k |\{(x_1, x_2) \in \mathbb{F}_q^2 : x_1 + x_2 = u,\; c_i x_1^2 + c_j x_2^2 = v\}|$. Substituting $x_2 = u - x_1$ gives $(c_i + c_j) x_1^2 - 2 c_j u x_1 + (c_j u^2 - v) = 0$ with discriminant $4((c_i + c_j) v - c_i c_j u^2)$, so $r^*(u, v) = k^2 + \sum_{i,j=1}^k \chi((c_i + c_j) v - c_i c_j u^2)$. Factoring $(c_i + c_j)v - c_i c_j u^2$:
-- For $u = 0, v \neq 0$: $r^*(0, v) - k^2 = \chi(v) \sum_{z \in D_0+D_0} w_a(z) \chi(2a + z)$, bounded by $\|w_a\|_1 \le 3 k^{3/2}$.
-- For $u \neq 0, v = 0$: $r^*(u, 0) - k^2 = \chi(-1) \sum_{z \in D_0+D_0} w_a(z)$, bounded by $\|w_a\|_1 \le 3 k^{3/2}$.
-- For $u \neq 0, v \neq 0$ (setting $s = u^2 v^{-1}$): $r^*(u, v) - k^2 = \chi(v) \sum_{z \in D_0+D_0} w_a(z) \chi(2a + z - s)$, bounded by $\|w_a\|_1 \le 3 k^{3/2}$.
+Call $`a \in \mathbb{F}_q`$ *valid* if $`0 \notin a + D_0`$ and $`0 \notin 2a + D_0 + D_0`$; since $`q`$ is odd, at most $`|D_0| + |D_0 + D_0| \le 4k`$ elements $`a`$ are invalid. Expanding $`\sum_{a \in \mathbb{F}_q} \|w_a\|_2^2`$:
 
-For $(u, v) \neq (0, 0)$, any solution with $x_1 = 0$ or $x_2 = 0$ requires $v = c_j u^2$ (at most one $j$, giving at most $k$ choices of the other index), so $0 \le r^*(u, v) - r_{A_0}(u, v) \le 2k$. At $(0,0)$, $(x_1, c_i x_1^2) + (-x_1, c_j x_1^2) = (0, (c_i + c_j) x_1^2) \neq (0,0)$, so $r_{A_0}(0,0) = 0$.
+```math
+\sum_{a \in \mathbb{F}_q} \|w_a\|_2^2 = \sum_{z \in D_0 + D_0} \sum_{\substack{u_1, v_1, u_2, v_2 \in D_0 \\ u_1 + v_1 = u_2 + v_2 = z}} \sum_{a \in \mathbb{F}_q} \chi\big((a + u_1)(a + v_1)(a + u_2)(a + v_2)\big).
+```
 
-**Step 4 (Origin patch $B$).** Let $M = \lfloor k^2 / 2 \rfloor$. If $k = 1$, $A = A_0$ suffices. For $k \ge 2$, choose $b_1, \dots, b_M \in \mathbb{F}_q^2$ independently and uniformly at random and set $B = \{\pm b_1, \dots, \pm b_M\}$, $A = A_0 \cup B$. The union bound over:
-- $E_1$: some $b_m \in A_0 \cup (-A_0) \cup \{(0,0)\}$ or $b_m = \pm b_{m'}$ ($m \neq m'$): $\mathbb{P}(E_1) \le \frac{k^3}{q} + \frac{k^4}{4 q^2}$;
-- $E_2$: a nontrivial 4-term collision $\epsilon_1 b_{m_1} + \epsilon_2 b_{m_2} = \epsilon_3 b_{m_3} + \epsilon_4 b_{m_4} \neq (0,0)$ with $\{\epsilon_1 b_{m_1}, \epsilon_2 b_{m_2}\} \neq \{\epsilon_3 b_{m_3}, \epsilon_4 b_{m_4}\}$ (note: even in characteristic $3$, merging indices gives $\sum \gamma_m b_m = 0$ with $0 < \sum |\gamma_m| \le 4$, which cannot have all $\gamma_m \equiv 0 \pmod 3$): $\mathbb{P}(E_2) \le \frac{k^8}{q^2}$;
-- $E_3$: some $(u, v) \in \mathbb{F}_q^2$ and $1 \le m_1 < m_2 < m_3 < m_4 \le M$ with $(u, v) \in (A_0 + b_{m_r}) \cup (A_0 - b_{m_r})$ for $r = 1, 2, 3, 4$: $\mathbb{P}(E_3) \le q^2 \binom{M}{4} (\frac{2|A_0|}{q^2})^4 \le \frac{k^{12}}{24 q^2}$;
+Since $`q`$ is odd, $`2 u_1 = 2 u_2 \implies u_1 = u_2`$, so $`P(x) = (x+u_1)(x+v_1)(x+u_2)(x+v_2)`$ is a square in $`\overline{\mathbb{F}}_q[x]`$ if and only if $`\{u_1, v_1\} = \{u_2, v_2\}`$ (at most $`2k^2`$ quadruples, each contributing $`\le q`$). For each of the remaining $`\le k^3`$ quadruples, Weil's theorem for complete character sums over $`\mathbb{F}_q`$ (Lidl–Niederreiter, Theorem 5.41) yields $`|\sum_{a \in \mathbb{F}_q} \chi(P(a))| \le 3\sqrt{q}`$. Hence
 
-satisfies $\mathbb{P}(E_1 \cup E_2 \cup E_3) < 1$ for $q \ge 100$ and $k \le \frac{1}{4} q^{1/6}$. Avoiding $E_1 \cup E_2 \cup E_3$ gives $r_A(0,0) = 2M \in \{k^2 - 1, k^2\}$, and for all $(u, v) \neq (0,0)$, $r_B(u, v) \le 2$ and $(1_{A_0} * 1_B)(u, v) \le 6$, hence $|r_A(g) - k^2| \le 3 k^{3/2} + 2k + 14$ for every $g \in \mathbb{F}_q^2$. $\blacksquare$
+```math
+\min_{a \text{ valid}} \|w_a\|_2^2 \le \frac{2 k^2 q + 3 k^3 \sqrt{q}}{q - 4k} \le 3 k^2 \qquad (q \ge 100,\; k \le \tfrac{1}{4} q^{1/6}).
+```
+
+Fixing such a valid $`a`$, Cauchy–Schwarz gives $`\|w_a\|_1 \le \sqrt{|D_0 + D_0|} \cdot \|w_a\|_2 \le 3 k^{3/2}`$.
+
+**Step 3 (Parabola union $`A_0`$).** Enumerate $`a + D_0 = \{d_1, \dots, d_k\} \subseteq \mathbb{F}_q^\times`$ and set $`c_j := d_j^{-1} \in \mathbb{F}_q^\times`$. Since $`a`$ is valid, $`c_i + c_j = c_i c_j (d_i + d_j) \neq 0`$ for all $`i, j`$, and $`\chi(c_j) = \chi(d_j)`$. Define pairwise disjoint sets $`P_j^\times := \{(x, c_j x^2) : x \in \mathbb{F}_q^\times\}`$ and $`A_0 := \bigcup_{j=1}^k P_j^\times`$ ($`|A_0| = k(q - 1)`$).
+
+For $`(u, v) \in \mathbb{F}_q^2`$, let $`r^*(u, v) := \sum_{i, j=1}^k |\{(x_1, x_2) \in \mathbb{F}_q^2 : x_1 + x_2 = u,\; c_i x_1^2 + c_j x_2^2 = v\}|`$. Substituting $`x_2 = u - x_1`$ gives $`(c_i + c_j) x_1^2 - 2 c_j u x_1 + (c_j u^2 - v) = 0`$ with discriminant $`4((c_i + c_j) v - c_i c_j u^2)`$, so $`r^*(u, v) = k^2 + \sum_{i,j=1}^k \chi((c_i + c_j) v - c_i c_j u^2)`$. Factoring $`(c_i + c_j)v - c_i c_j u^2`$:
+- For $`u = 0, v \neq 0`$: $`r^*(0, v) - k^2 = \chi(v) \sum_{z \in D_0+D_0} w_a(z) \chi(2a + z)`$, bounded by $`\|w_a\|_1 \le 3 k^{3/2}`$.
+- For $`u \neq 0, v = 0`$: $`r^*(u, 0) - k^2 = \chi(-1) \sum_{z \in D_0+D_0} w_a(z)`$, bounded by $`\|w_a\|_1 \le 3 k^{3/2}`$.
+- For $`u \neq 0, v \neq 0`$ (setting $`s = u^2 v^{-1}`$): $`r^*(u, v) - k^2 = \chi(v) \sum_{z \in D_0+D_0} w_a(z) \chi(2a + z - s)`$, bounded by $`\|w_a\|_1 \le 3 k^{3/2}`$.
+
+For $`(u, v) \neq (0, 0)`$, any solution with $`x_1 = 0`$ or $`x_2 = 0`$ requires $`v = c_j u^2`$ (at most one $`j`$, giving at most $`k`$ choices of the other index), so $`0 \le r^*(u, v) - r_{A_0}(u, v) \le 2k`$. At $`(0,0)`$, $`(x_1, c_i x_1^2) + (-x_1, c_j x_1^2) = (0, (c_i + c_j) x_1^2) \neq (0,0)`$, so $`r_{A_0}(0,0) = 0`$.
+
+**Step 4 (Origin patch $`B`$).** Let $`M = \lfloor k^2 / 2 \rfloor`$. If $`k = 1`$, $`A = A_0`$ suffices. For $`k \ge 2`$, choose $`b_1, \dots, b_M \in \mathbb{F}_q^2`$ independently and uniformly at random and set $`B = \{\pm b_1, \dots, \pm b_M\}`$, $`A = A_0 \cup B`$. The union bound over:
+- $`E_1`$: some $`b_m \in A_0 \cup (-A_0) \cup \{(0,0)\}`$ or $`b_m = \pm b_{m'}`$ ($`m \neq m'`$): $`\mathbb{P}(E_1) \le \frac{k^3}{q} + \frac{k^4}{4 q^2}`$;
+- $`E_2`$: a nontrivial 4-term collision $`\epsilon_1 b_{m_1} + \epsilon_2 b_{m_2} = \epsilon_3 b_{m_3} + \epsilon_4 b_{m_4} \neq (0,0)`$ with $`\{\epsilon_1 b_{m_1}, \epsilon_2 b_{m_2}\} \neq \{\epsilon_3 b_{m_3}, \epsilon_4 b_{m_4}\}`$ (note: even in characteristic $`3`$, merging indices gives $`\sum \gamma_m b_m = 0`$ with $`0 < \sum |\gamma_m| \le 4`$, which cannot have all $`\gamma_m \equiv 0 \pmod 3`$): $`\mathbb{P}(E_2) \le \frac{k^8}{q^2}`$;
+- $`E_3`$: some $`(u, v) \in \mathbb{F}_q^2`$ and $`1 \le m_1 < m_2 < m_3 < m_4 \le M`$ with $`(u, v) \in (A_0 + b_{m_r}) \cup (A_0 - b_{m_r})`$ for $`r = 1, 2, 3, 4`$: $`\mathbb{P}(E_3) \le q^2 \binom{M}{4} (\frac{2|A_0|}{q^2})^4 \le \frac{k^{12}}{24 q^2}`$;
+
+satisfies $`\mathbb{P}(E_1 \cup E_2 \cup E_3) < 1`$ for $`q \ge 100`$ and $`k \le \frac{1}{4} q^{1/6}`$. Avoiding $`E_1 \cup E_2 \cup E_3`$ gives $`r_A(0,0) = 2M \in \{k^2 - 1, k^2\}`$, and for all $`(u, v) \neq (0,0)`$, $`r_B(u, v) \le 2`$ and $`(1_{A_0} * 1_B)(u, v) \le 6`$, hence $`|r_A(g) - k^2| \le 3 k^{3/2} + 2k + 14`$ for every $`g \in \mathbb{F}_q^2`$. $`\blacksquare`$
 
 ---
 
-## Theorem 1-sharp (Optimal $O(\sqrt{\log N})$ Resolution in $\mathbb{F}_q^2$ via Paley Subfield Shifts)
+## Theorem 1-sharp (Optimal $`O(\sqrt{\log N})`$ Resolution in $`\mathbb{F}_q^2`$ via Paley Subfield Shifts)
 
-Motivated by the intermediate $\sqrt{\log n}$-window question (§7b of `HANDOFF_from_parallel_run.md`), this theorem sharpens Theorem 1 from $O((\log N)^{3/4})$ to the **exact optimal Parseval / Erdős–Sárközy / Horváth order** $\Theta(\sqrt{\log N})$ in finite field planes $\mathbb{F}_q^2$.
+Motivated by the intermediate $`\sqrt{\log n}`$-window question (§7b of `HANDOFF_from_parallel_run.md`), this theorem sharpens Theorem 1 from $`O((\log N)^{3/4})`$ to the **exact optimal Parseval / Erdős–Sárközy / Horváth order** $`\Theta(\sqrt{\log N})`$ in finite field planes $`\mathbb{F}_q^2`$.
 
-**Theorem 1-sharp.** Let $q_0 \ge 3$ be an odd prime power and let $q = q_0^r$ ($r \ge 2$) satisfy $q \ge 100$, $q_0 \le \frac{1}{4} q^{1/6}$, and $q_0 2^{q_0 - 1} \le \sqrt{q}$. Put $N := |\mathbb{F}_q^2| = q^2$. Then there exists a subset $A \subseteq \mathbb{F}_q^2$ such that for **every** $g \in \mathbb{F}_q^2$,
-$$\left| (1_A * 1_A)(g) - q_0^2 \right| \le 3 q_0 + 12.$$
-In particular, for **every** real constant $c > 0$ and every sufficiently large odd prime $p$, setting $r := \max\!\big(2, \lfloor \frac{p^2}{2 c \log p} \rfloor\big)$ and $q := p^r$ ($N = q^2 = p^{2r} \to \infty$) gives $p^2 = c \log N + O(c \log\log N)$ and $A \subseteq \mathbb{F}_q^2$ satisfying
-$$(1 - o(1)) \sqrt{c \log N} \;\le\; \mathrm{RMS}_{g \in \mathbb{F}_q^2}\big(r_A(g) - c \log N\big) \;\le\; \max_{g \in \mathbb{F}_q^2} \left| (1_A * 1_A)(g) - c \log N \right| \;\le\; (3 + o(1)) \sqrt{c \log N}.$$
+**Theorem 1-sharp.** Let $`q_0 \ge 3`$ be an odd prime power and let $`q = q_0^r`$ ($`r \ge 2`$) satisfy $`q \ge 100`$, $`q_0 \le \frac{1}{4} q^{1/6}`$, and $`q_0 2^{q_0 - 1} \le \sqrt{q}`$. Put $`N := |\mathbb{F}_q^2| = q^2`$. Then there exists a subset $`A \subseteq \mathbb{F}_q^2`$ such that for **every** $`g \in \mathbb{F}_q^2`$,
+
+```math
+\left| (1_A * 1_A)(g) - q_0^2 \right| \le 3 q_0 + 12.
+```
+
+In particular, for **every** real constant $`c > 0`$ and every sufficiently large odd prime $`p`$, setting $`r := \max\!\big(2, \lfloor \frac{p^2}{2 c \log p} \rfloor\big)`$ and $`q := p^r`$ ($`N = q^2 = p^{2r} \to \infty`$) gives $`p^2 = c \log N + O(c \log\log N)`$ and $`A \subseteq \mathbb{F}_q^2`$ satisfying
+
+```math
+(1 - o(1)) \sqrt{c \log N} \;\le\; \mathrm{RMS}_{g \in \mathbb{F}_q^2}\big(r_A(g) - c \log N\big) \;\le\; \max_{g \in \mathbb{F}_q^2} \left| (1_A * 1_A)(g) - c \log N \right| \;\le\; (3 + o(1)) \sqrt{c \log N}.
+```
 
 ### Proof
 
-Let $\chi_q : \mathbb{F}_q \to \{-1, 0, 1\}$ and $\chi_{q_0} : \mathbb{F}_{q_0} \to \{-1, 0, 1\}$ denote the quadratic characters on $\mathbb{F}_q$ and on its subfield $D_0 := \mathbb{F}_{q_0} \subsetneq \mathbb{F}_q$, respectively. Since $D_0$ is an additive subgroup of $\mathbb{F}_q$, we have $D_0 + D_0 = D_0$ ($|D_0| = |D_0 + D_0| = q_0$), and since $q$ is odd, every $a \in \mathbb{F}_q \setminus D_0$ is automatically valid ($0 \notin a + D_0$ and $0 \notin 2a + D_0$).
+Let $`\chi_q : \mathbb{F}_q \to \{-1, 0, 1\}`$ and $`\chi_{q_0} : \mathbb{F}_{q_0} \to \{-1, 0, 1\}`$ denote the quadratic characters on $`\mathbb{F}_q`$ and on its subfield $`D_0 := \mathbb{F}_{q_0} \subsetneq \mathbb{F}_q`$, respectively. Since $`D_0`$ is an additive subgroup of $`\mathbb{F}_q`$, we have $`D_0 + D_0 = D_0`$ ($`|D_0| = |D_0 + D_0| = q_0`$), and since $`q`$ is odd, every $`a \in \mathbb{F}_q \setminus D_0`$ is automatically valid ($`0 \notin a + D_0`$ and $`0 \notin 2a + D_0`$).
 
-1. **Paley sign vector realization via Weil's bound:** Define $\sigma : D_0 \to \{-1, +1\}$ by $\sigma(0) := 1$ and $\sigma(u) := \chi_{q_0}(u)$ for $u \in D_0^\times$. The number $N(\sigma)$ of elements $a \in \mathbb{F}_q \setminus D_0$ satisfying $\chi_q(a + u) = \sigma(u)$ for all $u \in D_0$ equals
-   $$N(\sigma) = \frac{1}{2^{q_0}} \sum_{a \in \mathbb{F}_q \setminus D_0} \prod_{u \in D_0} \big(1 + \sigma(u) \chi_q(a + u)\big).$$
-   Expanding over all subsets $S \subseteq D_0$, the $S = \emptyset$ term contributes $q - q_0$. For each nonempty $S \subseteq D_0$, the polynomial $P_S(x) := \prod_{u \in S} (x + u) \in \mathbb{F}_q[x]$ is monic and squarefree of degree $|S| \ge 1$, hence not a constant multiple of a square in $\overline{\mathbb{F}}_q[x]$. By Weil's character-sum theorem (Lidl–Niederreiter, Theorem 5.41), $|\sum_{a \in \mathbb{F}_q} \chi_q(P_S(a))| \le (|S| - 1)\sqrt{q}$, while the $a \in D_0$ terms contribute at most $q_0 - |S|$ (since $P_S(-u) = 0$ for $u \in S$). Summing over all nonempty $S \subseteq D_0$ gives
-   $$2^{q_0} N(\sigma) \ge (q - q_0) - \big((q_0 - 2) 2^{q_0 - 1} + 1\big)\sqrt{q} - q_0 (2^{q_0 - 1} - 1) = q - \big((q_0 - 2) 2^{q_0 - 1} + 1\big)\sqrt{q} - q_0 2^{q_0 - 1}.$$
-   Since $\sqrt{q} \ge q_0 2^{q_0 - 1}$ and $q_0 \ge 3$, we have $q \ge q_0 2^{q_0 - 1} \sqrt{q}$, hence $2^{q_0} N(\sigma) \ge (2^{q_0} - 1)\sqrt{q} - q_0 2^{q_0 - 1} \ge (2^{q_0} - 2)\sqrt{q} > 0$. Fix such an $a \in \mathbb{F}_q \setminus D_0$.
+**1. Paley sign vector realization via Weil's bound:** Define $`\sigma : D_0 \to \{-1, +1\}`$ by $`\sigma(0) := 1`$ and $`\sigma(u) := \chi_{q_0}(u)`$ for $`u \in D_0^\times`$. The number $`N(\sigma)`$ of elements $`a \in \mathbb{F}_q \setminus D_0`$ satisfying $`\chi_q(a + u) = \sigma(u)`$ for all $`u \in D_0`$ equals
 
-2. **Exact $O(q_0)$ self-convolution norm $\|w_a\|_1$:** Put $f(u) := \chi_q(a + u) = \sigma(u)$ on $D_0$. For $z \in D_0$, evaluate $w_a(z) = \sum_{u \in D_0} f(u) f(z - u)$:
-   - At $z = 0$: $w_a(0) = f(0)^2 + \sum_{u \in D_0^\times} \chi_{q_0}(u)\chi_{q_0}(-u) = 1 + \chi_{q_0}(-1)(q_0 - 1)$.
-   - At $z \in D_0^\times$: separating $u = 0$ and $u = z$ and substituting $u = z t$ ($t \in D_0 \setminus \{0, 1\}$, $s = t^{-1} - 1 \in D_0 \setminus \{0, -1\}$) yields
-     $$w_a(z) = 2 \chi_{q_0}(z) + \sum_{t \in D_0 \setminus \{0, 1\}} \chi_{q_0}\big(t(1 - t)\big) = 2 \chi_{q_0}(z) + \sum_{s \in D_0 \setminus \{0, -1\}} \chi_{q_0}(s) = 2 \chi_{q_0}(z) - \chi_{q_0}(-1).$$
-   Thus $|w_a(z)|$ takes values $1$ and $3$ equally often on $D_0^\times$, so $\|w_a\|_1 = |1 + \chi_{q_0}(-1)(q_0 - 1)| + 2(q_0 - 1) \le 3 q_0 - 2$ (and $3 q_0 - 4$ when $q_0 \equiv 3 \pmod 4$).
+```math
+N(\sigma) = \frac{1}{2^{q_0}} \sum_{a \in \mathbb{F}_q \setminus D_0} \prod_{u \in D_0} \big(1 + \sigma(u) \chi_q(a + u)\big).
+```
 
-3. **Exact boundary cancellation on the parabolas $v = c_j u^2$:** Form $A_0 := \bigcup_{u_j \in D_0} \{(x, c_j x^2) : x \in \mathbb{F}_q^\times\}$ with $c_j := (a + u_j)^{-1}$ exactly as in Theorem 1 Step 3. For every $(u, v) \in \mathbb{F}_q^2 \setminus \{(0, 0)\}$, Theorem 1 Step 3 gives $|r^*(u, v) - q_0^2| \le \|w_a\|_1 \le 3 q_0 - 2$.
-   - If $(u, v)$ does not lie on any parabola $v = c_j u^2$ ($u \neq 0$), then no solution of $(x_1, c_i x_1^2) + (x_2, c_{i'} x_2^2) = (u, v)$ has $x_1 = 0$ or $x_2 = 0$, so $r_{A_0}(u, v) = r^*(u, v)$ and $|r_{A_0}(u, v) - q_0^2| \le 3 q_0 - 2$.
-   - If $v = c_j u^2$ with $u \neq 0$, then $r_{A_0}(u, v) = r^*(u, v) - 2 q_0$ (exactly $q_0$ dropped pairs with $x_1 = 0, x_2 = u, i' = j$ and $q_0$ with $x_2 = 0, x_1 = u, i = j$). Moreover, $s := u^2 v^{-1} = c_j^{-1} = a + u_j$, so $2a + z - s = a + (z - u_j)$ and $\chi_q(v) = \chi_q(c_j) = f(u_j)$, giving the exact identity
-     $$r^*(u, c_j u^2) - q_0^2 = f(u_j) \sum_{z \in D_0} w_a(z) f(z - u_j).$$
-     For $u_j = 0$, this evaluates to $w_a(0) + \sum_{z \neq 0}(2\chi_{q_0}(z) - \chi_{q_0}(-1))\chi_{q_0}(z) = 1 + \chi_{q_0}(-1)(q_0 - 1) + 2(q_0 - 1)$, equal to $3 q_0 - 2$ ($q_0 \equiv 1 \pmod 4$) or $q_0$ ($q_0 \equiv 3 \pmod 4$). For $u_j \neq 0$, using $\sum_{z \neq 0, u_j} \chi_{q_0}(z(z - u_j)) = -1$ and $\sum_{z \neq 0, u_j} \chi_{q_0}(z - u_j) = -\chi_{q_0}(-u_j)$ gives
-     $$r^*(u, c_j u^2) - q_0^2 = q_0 + 2 + \chi_{q_0}(-1) - \big(2 + \chi_{q_0}(-1)\big)\chi_{q_0}(u_j) \in [q_0,\; q_0 + 6].$$
-     Subtracting $2 q_0$ yields $r_{A_0}(u, c_j u^2) - q_0^2 \in [-q_0,\; q_0 - 2]$, hence $|r_{A_0}(u, c_j u^2) - q_0^2| \le q_0 \le 3 q_0 - 2$.
+Expanding over all subsets $`S \subseteq D_0`$, the $`S = \emptyset`$ term contributes $`q - q_0`$. For each nonempty $`S \subseteq D_0`$, the polynomial $`P_S(x) := \prod_{u \in S} (x + u) \in \mathbb{F}_q[x]`$ is monic and squarefree of degree $`|S| \ge 1`$, hence not a constant multiple of a square in $`\overline{\mathbb{F}}_q[x]`$. By Weil's character-sum theorem (Lidl–Niederreiter, Theorem 5.41), $`|\sum_{a \in \mathbb{F}_q} \chi_q(P_S(a))| \le (|S| - 1)\sqrt{q}`$, while the $`a \in D_0`$ terms contribute at most $`q_0 - |S|`$ (since $`P_S(-u) = 0`$ for $`u \in S`$). Summing over all nonempty $`S \subseteq D_0`$ gives
 
-   Therefore $\max_{g \neq (0,0)} |r_{A_0}(g) - q_0^2| \le 3 q_0 - 2$ with zero parabola-boundary penalty.
+```math
+2^{q_0} N(\sigma) \ge (q - q_0) - \big((q_0 - 2) 2^{q_0 - 1} + 1\big)\sqrt{q} - q_0 (2^{q_0 - 1} - 1) = q - \big((q_0 - 2) 2^{q_0 - 1} + 1\big)\sqrt{q} - q_0 2^{q_0 - 1}.
+```
 
-4. **Origin patch $B$ and Parseval lower bound:** Applying Theorem 1 Step 4 (valid since $q \ge 100$ and $q_0 \le \frac{1}{4} q^{1/6}$) adds $B$ with $r_B(0,0) = 2\lfloor q_0^2/2 \rfloor \in \{q_0^2 - 1, q_0^2\}$ and $2(1_{A_0} * 1_B)(g) + r_B(g) \le 14$ for all $g \neq (0, 0)$, giving $|r_A(g) - q_0^2| \le 3 q_0 + 12$ for all $g \in \mathbb{F}_q^2$. For the $c \log N$ specialization, $p \log 2 + \log p < \frac{r}{2} \log p \sim \frac{p^2}{4c}$ holds for all sufficiently large primes $p$. Finally, Parseval on any finite abelian group $G$ of size $N$ gives $\frac{1}{N}\sum_g (r_A(g) - M)^2 \ge \frac{|A|^2}{N}(1 - \frac{|A|}{N})^2 = (1 - o(1))M$ whenever $M = c \log N = o(N)$ and $r_A(g) = (1 + o(1))M$. $\blacksquare$
+Since $`\sqrt{q} \ge q_0 2^{q_0 - 1}`$ and $`q_0 \ge 3`$, we have $`q \ge q_0 2^{q_0 - 1} \sqrt{q}`$, hence $`2^{q_0} N(\sigma) \ge (2^{q_0} - 1)\sqrt{q} - q_0 2^{q_0 - 1} \ge (2^{q_0} - 2)\sqrt{q} > 0`$. Fix such an $`a \in \mathbb{F}_q \setminus D_0`$.
+
+**2. Exact $`O(q_0)`$ self-convolution norm $`\|w_a\|_1`$:** Put $`f(u) := \chi_q(a + u) = \sigma(u)`$ on $`D_0`$. For $`z \in D_0`$, evaluate $`w_a(z) = \sum_{u \in D_0} f(u) f(z - u)`$:
+
+— At $`z = 0`$: $`w_a(0) = f(0)^2 + \sum_{u \in D_0^\times} \chi_{q_0}(u)\chi_{q_0}(-u) = 1 + \chi_{q_0}(-1)(q_0 - 1)`$.
+
+— At $`z \in D_0^\times`$: separating $`u = 0`$ and $`u = z`$ and substituting $`u = z t`$ ($`t \in D_0 \setminus \{0, 1\}`$, $`s = t^{-1} - 1 \in D_0 \setminus \{0, -1\}`$) yields
+
+```math
+w_a(z) = 2 \chi_{q_0}(z) + \sum_{t \in D_0 \setminus \{0, 1\}} \chi_{q_0}\big(t(1 - t)\big) = 2 \chi_{q_0}(z) + \sum_{s \in D_0 \setminus \{0, -1\}} \chi_{q_0}(s) = 2 \chi_{q_0}(z) - \chi_{q_0}(-1).
+```
+
+Thus $`|w_a(z)|`$ takes values $`1`$ and $`3`$ equally often on $`D_0^\times`$, so $`\|w_a\|_1 = |1 + \chi_{q_0}(-1)(q_0 - 1)| + 2(q_0 - 1) \le 3 q_0 - 2`$ (and $`3 q_0 - 4`$ when $`q_0 \equiv 3 \pmod 4`$).
+
+**3. Exact boundary cancellation on the parabolas $`v = c_j u^2`$:** Form $`A_0 := \bigcup_{u_j \in D_0} \{(x, c_j x^2) : x \in \mathbb{F}_q^\times\}`$ with $`c_j := (a + u_j)^{-1}`$ exactly as in Theorem 1 Step 3. For every $`(u, v) \in \mathbb{F}_q^2 \setminus \{(0, 0)\}`$, Theorem 1 Step 3 gives $`|r^*(u, v) - q_0^2| \le \|w_a\|_1 \le 3 q_0 - 2`$.
+
+— If $`(u, v)`$ does not lie on any parabola $`v = c_j u^2`$ ($`u \neq 0`$), then no solution of $`(x_1, c_i x_1^2) + (x_2, c_{i'} x_2^2) = (u, v)`$ has $`x_1 = 0`$ or $`x_2 = 0`$, so $`r_{A_0}(u, v) = r^*(u, v)`$ and $`|r_{A_0}(u, v) - q_0^2| \le 3 q_0 - 2`$.
+
+— If $`v = c_j u^2`$ with $`u \neq 0`$, then $`r_{A_0}(u, v) = r^*(u, v) - 2 q_0`$ (exactly $`q_0`$ dropped pairs with $`x_1 = 0, x_2 = u, i' = j`$ and $`q_0`$ with $`x_2 = 0, x_1 = u, i = j`$). Moreover, $`s := u^2 v^{-1} = c_j^{-1} = a + u_j`$, so $`2a + z - s = a + (z - u_j)`$ and $`\chi_q(v) = \chi_q(c_j) = f(u_j)`$, giving the exact identity
+
+```math
+r^*(u, c_j u^2) - q_0^2 = f(u_j) \sum_{z \in D_0} w_a(z) f(z - u_j).
+```
+
+For $`u_j = 0`$, this evaluates to $`w_a(0) + \sum_{z \neq 0}(2\chi_{q_0}(z) - \chi_{q_0}(-1))\chi_{q_0}(z) = 1 + \chi_{q_0}(-1)(q_0 - 1) + 2(q_0 - 1)`$, equal to $`3 q_0 - 2`$ ($`q_0 \equiv 1 \pmod 4`$) or $`q_0`$ ($`q_0 \equiv 3 \pmod 4`$). For $`u_j \neq 0`$, using $`\sum_{z \neq 0, u_j} \chi_{q_0}(z(z - u_j)) = -1`$ and $`\sum_{z \neq 0, u_j} \chi_{q_0}(z - u_j) = -\chi_{q_0}(-u_j)`$ gives
+
+```math
+r^*(u, c_j u^2) - q_0^2 = q_0 + 2 + \chi_{q_0}(-1) - \big(2 + \chi_{q_0}(-1)\big)\chi_{q_0}(u_j) \in [q_0,\; q_0 + 6].
+```
+
+Subtracting $`2 q_0`$ yields $`r_{A_0}(u, c_j u^2) - q_0^2 \in [-q_0,\; q_0 - 2]`$, hence $`|r_{A_0}(u, c_j u^2) - q_0^2| \le q_0 \le 3 q_0 - 2`$.
+
+Therefore $`\max_{g \neq (0,0)} |r_{A_0}(g) - q_0^2| \le 3 q_0 - 2`$ with zero parabola-boundary penalty.
+
+**4. Origin patch $`B`$ and Parseval lower bound:** Applying Theorem 1 Step 4 (valid since $`q \ge 100`$ and $`q_0 \le \frac{1}{4} q^{1/6}`$) adds $`B`$ with $`r_B(0,0) = 2\lfloor q_0^2/2 \rfloor \in \{q_0^2 - 1, q_0^2\}`$ and $`2(1_{A_0} * 1_B)(g) + r_B(g) \le 14`$ for all $`g \neq (0, 0)`$, giving $`|r_A(g) - q_0^2| \le 3 q_0 + 12`$ for all $`g \in \mathbb{F}_q^2`$. For the $`c \log N`$ specialization, $`p \log 2 + \log p < \frac{r}{2} \log p \sim \frac{p^2}{4c}`$ holds for all sufficiently large primes $`p`$. Finally, Parseval on any finite abelian group $`G`$ of size $`N`$ gives $`\frac{1}{N}\sum_g (r_A(g) - M)^2 \ge \frac{|A|^2}{N}(1 - \frac{|A|}{N})^2 = (1 - o(1))M`$ whenever $`M = c \log N = o(N)`$ and $`r_A(g) = (1 + o(1))M`$. $`\blacksquare`$
 
 ---
 
-## Theorem 2A (Complete Affirmative Resolution for ALL Finite Cyclic Groups $\mathbb{Z}/N\mathbb{Z}$)
+## Theorem 2A (Complete Affirmative Resolution for ALL Finite Cyclic Groups $`\mathbb{Z}/N\mathbb{Z}`$)
 
-**Theorem 2A.** There exist absolute constants $C, c_0 > 0$ such that for every sufficiently large integer $N$ (prime or composite) and every target $M$ satisfying $1 \le M \le c_0 N^{1/6}$, there exists a subset $A \subseteq \mathbb{Z}/N\mathbb{Z}$ with
-$$\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - M \right| \le C M^{5/6}.$$
-In particular, for every $c > 0$ and all sufficiently large $N \in \mathbb{N}$ (including every sufficiently large prime $P$), taking $M = c \log N$ gives $A \subseteq \mathbb{Z}/N\mathbb{Z}$ with
-$$\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - c \log N \right| \le C c^{5/6} (\log N)^{5/6} = o(\log N).$$
-Moreover, the result holds for arbitrarily slow sub-logarithmic growth $M = M(N) \to \infty$ (e.g., $M = \log\log N$).
+**Theorem 2A.** There exist absolute constants $`C, c_0 > 0`$ such that for every sufficiently large integer $`N`$ (prime or composite) and every target $`M`$ satisfying $`1 \le M \le c_0 N^{1/6}`$, there exists a subset $`A \subseteq \mathbb{Z}/N\mathbb{Z}`$ with
+
+```math
+\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - M \right| \le C M^{5/6}.
+```
+
+In particular, for every $`c > 0`$ and all sufficiently large $`N \in \mathbb{N}`$ (including every sufficiently large prime $`P`$), taking $`M = c \log N`$ gives $`A \subseteq \mathbb{Z}/N\mathbb{Z}`$ with
+
+```math
+\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - c \log N \right| \le C c^{5/6} (\log N)^{5/6} = o(\log N).
+```
+
+Moreover, the result holds for arbitrarily slow sub-logarithmic growth $`M = M(N) \to \infty`$ (e.g., $`M = \log\log N`$).
 
 ### Proof
 
-Set $L := \max(1, \lfloor M^{1/6} \rfloor)$ and $k := \max(1, \lfloor M^{1/3} \rfloor)$, so $L^2 k^2 = M (1 + O(M^{-1/6}))$. Let $p$ be the largest prime such that $M_0 := L^2 p^2 \le N$.
+Set $`L := \max(1, \lfloor M^{1/6} \rfloor)`$ and $`k := \max(1, \lfloor M^{1/3} \rfloor)`$, so $`L^2 k^2 = M (1 + O(M^{-1/6}))`$. Let $`p`$ be the largest prime such that $`M_0 := L^2 p^2 \le N`$.
 
-1. **Prime gap bound:** Since $L \le M^{1/6} \le c_0^{1/6} N^{1/36}$, we have $p \sim \sqrt{N}/L \ge N^{17/36}$. By Hoheisel/Ingham's prime gap theorem ($p_{m+1} - p_m \ll p_m^{5/8}$; for $M = c\log N$, the Prime Number Theorem with de la Vallée Poussin error suffices), setting $d := N - M_0 \ge 0$,
-   $$d \ll L^2 p \cdot p^{5/8} = L^{3/8} N^{13/16} \ll \frac{N}{L}.$$
-   Also $k \le M^{1/3} \le c_0^{1/3} N^{1/18} \le \frac{1}{4} p^{1/6}$ for small $c_0 > 0$ (since $1/18 < 17/216$).
+**1. Prime gap bound:** Since $`L \le M^{1/6} \le c_0^{1/6} N^{1/36}`$, we have $`p \sim \sqrt{N}/L \ge N^{17/36}`$. By Hoheisel/Ingham's prime gap theorem ($`p_{m+1} - p_m \ll p_m^{5/8}`$; for $`M = c\log N`$, the Prime Number Theorem with de la Vallée Poussin error suffices), setting $`d := N - M_0 \ge 0`$,
 
-2. **Mixed-radix $L \times L$ periodic lift of Theorem 1:** Apply Theorem 1 to $\mathbb{F}_p^2$ with parameter $k$ to obtain $A_0 \subseteq \{0, 1, \dots, p - 1\}^2$ satisfying $|r_{A_0, \mathbb{F}_p^2}(u, v) - k^2| \le \Delta_0 := 3 k^{3/2} + 2k + 14$ for all $(u, v) \in \mathbb{F}_p^2$. Define
-   $$A := \left\{ (x + j_1 p) + (y + j_2 p)(L p) \;:\; (x, y) \in A_0,\; 0 \le j_1, j_2 < L \right\} \subseteq \{0, 1, \dots, M_0 - 1\}.$$
-   The mixed-radix representation $(x, j_1, y, j_2) \in [0, p-1] \times [0, L-1] \times [0, p-1] \times [0, L-1]$ is a bijection onto $[0, M_0 - 1]$, so $|A| = L^2 |A_0|$.
+```math
+d \ll L^2 p \cdot p^{5/8} = L^{3/8} N^{13/16} \ll \frac{N}{L}.
+```
 
-3. **Exact integer self-convolution $(1_A *_{\mathbb{Z}} 1_A)(m)$:** Every $m \in [0, 2 M_0 - 1]$ has a unique mixed-radix expansion $m = u + m_1 p + v(L p) + m_2(L p^2)$ with $u, v \in [0, p-1]$, $m_1 \in [0, L-1]$, and $m_2 \in [0, 2L - 1]$. A pair of elements from $A$ sums to $m$ in $\mathbb{Z}$ if and only if the four carry-chained equations hold:
-   - $x_1 + x_2 = u + c_x p$ ($c_x \in \{0, 1\}$),
-   - $j_1 + j_1' + c_x = m_1 + c_{m_1} L$ ($c_{m_1} \in \{0, 1\}$, since $j_1 + j_1' + c_x \le 2L - 1 < 2L$),
-   - $y_1 + y_2 + c_{m_1} = v + c_y p$ ($c_y \in \{0, 1\}$, since $y_1 + y_2 + c_{m_1} \le 2p - 1 < 2p$),
-   - $j_2 + j_2' + c_y = m_2$ (exact equality in $\mathbb{Z}$).
+Also $`k \le M^{1/3} \le c_0^{1/3} N^{1/18} \le \frac{1}{4} p^{1/6}`$ for small $`c_0 > 0`$ (since $`1/18 < 17/216`$).
 
-   Let $W(t) := |\{(j_2, j_2') \in [0, L-1]^2 : j_2 + j_2' = t\}| = \max(0, L - |t - (L - 1)|)$ for $t \in \mathbb{Z}$. Note $|W(t - c_y) - W(t)| \le 1$ for every $t \in \mathbb{Z}$ and $c_y \in \{0, 1\}$. Similarly, for $j_1, j_1' \in [0, L-1]$:
-   - The number of pairs with $j_1 + j_1' + c_x = m_1$ ($c_{m_1} = 0$) is $W(m_1 - c_x) = m_1 + 1 - c_x \in \{m_1, m_1 + 1\}$.
-   - The number of pairs with $j_1 + j_1' + c_x = m_1 + L$ ($c_{m_1} = 1$) is $W(m_1 + L - c_x) = L - 1 - m_1 + c_x \in \{L - 1 - m_1, L - m_1\}$.
+**2. Mixed-radix $`L \times L`$ periodic lift of Theorem 1:** Apply Theorem 1 to $`\mathbb{F}_p^2`$ with parameter $`k`$ to obtain $`A_0 \subseteq \{0, 1, \dots, p - 1\}^2`$ satisfying $`|r_{A_0, \mathbb{F}_p^2}(u, v) - k^2| \le \Delta_0 := 3 k^{3/2} + 2k + 14`$ for all $`(u, v) \in \mathbb{F}_p^2`$. Define
 
-   Conditioning on $c_{m_1} \in \{0, 1\}$ and summing over $((x_1, y_1), (x_2, y_2)) \in A_0^2$ with $x_1 + x_2 \equiv u \pmod p$ and $y_1 + y_2 \equiv v - c_{m_1} \pmod p$ (there are exactly $r_{A_0, \mathbb{F}_p^2}(u, v - c_{m_1})$ such pairs), we obtain for **every** $m \in [0, 2 M_0 - 1]$:
-   $$r_{A, \mathbb{Z}}(m) = \big(W(m_2) + \theta_1\big) \Big(m_1 r_{A_0}(u, v) + (L - m_1) r_{A_0}(u, v - 1) + \theta_2 \big(r_{A_0}(u, v) + r_{A_0}(u, v - 1)\big)\Big)$$
-   with $|\theta_1|, |\theta_2| \le 1$. Since $m / M_0 = m_2 / L + O(1/L)$, we have $W(m_2)/L = \Lambda(m / M_0) + O(1/L)$, where $\Lambda(x) := \max(0, 1 - |x - 1|)$ on $[0, 2]$. Using $r_{A_0}(u, v), r_{A_0}(u, v - 1) = k^2 + O(k^{3/2})$ gives uniformly for all $m \in [0, 2 M_0 - 1]$:
-   $$r_{A, \mathbb{Z}}(m) = L^2 k^2 \left(\Lambda\!\left(\frac{m}{M_0}\right) + O\!\left(\frac{1}{L} + \frac{1}{\sqrt{k}}\right)\right).$$
-   For $m \ge 2 M_0$, $r_{A, \mathbb{Z}}(m) = 0$.
+```math
+A := \left\{ (x + j_1 p) + (y + j_2 p)(L p) \;:\; (x, y) \in A_0,\; 0 \le j_1, j_2 < L \right\} \subseteq \{0, 1, \dots, M_0 - 1\}.
+```
 
-4. **Folding into $\mathbb{Z}/N\mathbb{Z}$:** View $A \subseteq [0, M_0 - 1] \subseteq \mathbb{Z}/N\mathbb{Z}$. Since $A + A \subseteq [0, 2 M_0 - 2] \subseteq [0, 2 N - 2]$, for every $n \in \{0, 1, \dots, N - 1\}$,
-   $$r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = r_{A, \mathbb{Z}}(n) + r_{A, \mathbb{Z}}(n + N).$$
-   Recall $N = M_0 + d$ with $0 \le d \ll M_0 / L$:
-   - If $0 \le n < M_0 - d$: $\Lambda(n / M_0) + \Lambda((n + N) / M_0) = \frac{n}{M_0} + \left(2 - \frac{n + M_0 + d}{M_0}\right) = 1 - \frac{d}{M_0} = 1 - O(L^{-1})$.
-   - If $M_0 - d \le n < N$: $n + N \ge 2 M_0$ (so $r_{A, \mathbb{Z}}(n + N) = 0$) and $\Lambda(n / M_0) = 1 - O(d / M_0) = 1 - O(L^{-1})$.
+The mixed-radix representation $`(x, j_1, y, j_2) \in [0, p-1] \times [0, L-1] \times [0, p-1] \times [0, L-1]`$ is a bijection onto $`[0, M_0 - 1]`$, so $`|A| = L^2 |A_0|`$.
 
-   In both cases, $r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = L^2 k^2 (1 + O(L^{-1} + k^{-1/2})) = M + O(M^{5/6})$ for every $n \in \mathbb{Z}/N\mathbb{Z}$. $\blacksquare$
+**3. Exact integer self-convolution $`(1_A *_{\mathbb{Z}} 1_A)(m)`$:** Every $`m \in [0, 2 M_0 - 1]`$ has a unique mixed-radix expansion $`m = u + m_1 p + v(L p) + m_2(L p^2)`$ with $`u, v \in [0, p-1]`$, $`m_1 \in [0, L-1]`$, and $`m_2 \in [0, 2L - 1]`$. A pair of elements from $`A`$ sums to $`m`$ in $`\mathbb{Z}`$ if and only if the four carry-chained equations hold:
 
-### Remark (Sharper Exponent $O(M^{4/5})$ for Moduli $N = L p^2$)
-When $N = L p^2$ exactly (with $L = \lfloor M^{1/5} \rfloor$, $k = \lfloor M^{2/5} \rfloor$, $L k^2 \approx M$), taking only three digits $A = \{(x + j_1 p) + y(L p) : (x, y) \in A_0,\; 0 \le j_1 < L\} \subseteq \mathbb{Z}/(L p^2)\mathbb{Z}$ automatically absorbs any carry out of the $y$-digit modulo $L p^2$, improving the uniform error from $O(M^{5/6})$ to $O(M^{4/5}) = O((\log N)^{4/5})$. Using this three-digit $B_1 \subseteq \mathbb{Z}/(L_1 p^2)\mathbb{Z}$ inside Theorem 2C below likewise sharpens Theorem 2C's error from $O(\omega(X)^{-1/12}\log n)$ to $O(\omega(X)^{-1/10}\log n)$ (setting $L_1 = \lfloor \tilde{\omega}^{1/10} \rfloor$, $k = \lfloor \tilde{\omega}^{1/5} \rfloor$, $\mu_1 = L_1 k^2 \asymp \tilde{\omega}^{1/2}$).
+— $`x_1 + x_2 = u + c_x p`$ ($`c_x \in \{0, 1\}`$),
+
+— $`j_1 + j_1' + c_x = m_1 + c_{m_1} L`$ ($`c_{m_1} \in \{0, 1\}`$, since $`j_1 + j_1' + c_x \le 2L - 1 < 2L`$),
+
+— $`y_1 + y_2 + c_{m_1} = v + c_y p`$ ($`c_y \in \{0, 1\}`$, since $`y_1 + y_2 + c_{m_1} \le 2p - 1 < 2p`$),
+
+— $`j_2 + j_2' + c_y = m_2`$ (exact equality in $`\mathbb{Z}`$).
+
+Let $`W(t) := |\{(j_2, j_2') \in [0, L-1]^2 : j_2 + j_2' = t\}| = \max(0, L - |t - (L - 1)|)`$ for $`t \in \mathbb{Z}`$. Note $`|W(t - c_y) - W(t)| \le 1`$ for every $`t \in \mathbb{Z}`$ and $`c_y \in \{0, 1\}`$. Similarly, for $`j_1, j_1' \in [0, L-1]`$:
+
+— The number of pairs with $`j_1 + j_1' + c_x = m_1`$ ($`c_{m_1} = 0`$) is $`W(m_1 - c_x) = m_1 + 1 - c_x \in \{m_1, m_1 + 1\}`$.
+
+— The number of pairs with $`j_1 + j_1' + c_x = m_1 + L`$ ($`c_{m_1} = 1`$) is $`W(m_1 + L - c_x) = L - 1 - m_1 + c_x \in \{L - 1 - m_1, L - m_1\}`$.
+
+Conditioning on $`c_{m_1} \in \{0, 1\}`$ and summing over $`((x_1, y_1), (x_2, y_2)) \in A_0^2`$ with $`x_1 + x_2 \equiv u \pmod p`$ and $`y_1 + y_2 \equiv v - c_{m_1} \pmod p`$ (there are exactly $`r_{A_0, \mathbb{F}_p^2}(u, v - c_{m_1})`$ such pairs), we obtain for **every** $`m \in [0, 2 M_0 - 1]`$:
+
+```math
+r_{A, \mathbb{Z}}(m) = \big(W(m_2) + \theta_1\big) \Big(m_1 r_{A_0}(u, v) + (L - m_1) r_{A_0}(u, v - 1) + \theta_2 \big(r_{A_0}(u, v) + r_{A_0}(u, v - 1)\big)\Big)
+```
+
+with $`|\theta_1|, |\theta_2| \le 1`$. Since $`m / M_0 = m_2 / L + O(1/L)`$, we have $`W(m_2)/L = \Lambda(m / M_0) + O(1/L)`$, where $`\Lambda(x) := \max(0, 1 - |x - 1|)`$ on $`[0, 2]`$. Using $`r_{A_0}(u, v), r_{A_0}(u, v - 1) = k^2 + O(k^{3/2})`$ gives uniformly for all $`m \in [0, 2 M_0 - 1]`$:
+
+```math
+r_{A, \mathbb{Z}}(m) = L^2 k^2 \left(\Lambda\!\left(\frac{m}{M_0}\right) + O\!\left(\frac{1}{L} + \frac{1}{\sqrt{k}}\right)\right).
+```
+
+For $`m \ge 2 M_0`$, $`r_{A, \mathbb{Z}}(m) = 0`$.
+
+**4. Folding into $`\mathbb{Z}/N\mathbb{Z}`$:** View $`A \subseteq [0, M_0 - 1] \subseteq \mathbb{Z}/N\mathbb{Z}`$. Since $`A + A \subseteq [0, 2 M_0 - 2] \subseteq [0, 2 N - 2]`$, for every $`n \in \{0, 1, \dots, N - 1\}`$,
+
+```math
+r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = r_{A, \mathbb{Z}}(n) + r_{A, \mathbb{Z}}(n + N).
+```
+
+Recall $`N = M_0 + d`$ with $`0 \le d \ll M_0 / L`$:
+
+— If $`0 \le n < M_0 - d`$: $`\Lambda(n / M_0) + \Lambda((n + N) / M_0) = \frac{n}{M_0} + \left(2 - \frac{n + M_0 + d}{M_0}\right) = 1 - \frac{d}{M_0} = 1 - O(L^{-1})`$.
+
+— If $`M_0 - d \le n < N`$: $`n + N \ge 2 M_0`$ (so $`r_{A, \mathbb{Z}}(n + N) = 0`$) and $`\Lambda(n / M_0) = 1 - O(d / M_0) = 1 - O(L^{-1})`$.
+
+In both cases, $`r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = L^2 k^2 (1 + O(L^{-1} + k^{-1/2})) = M + O(M^{5/6})`$ for every $`n \in \mathbb{Z}/N\mathbb{Z}`$. $`\blacksquare`$
+
+### Remark (Sharper Exponent $`O(M^{4/5})`$ for Moduli $`N = L p^2`$)
+When $`N = L p^2`$ exactly (with $`L = \lfloor M^{1/5} \rfloor`$, $`k = \lfloor M^{2/5} \rfloor`$, $`L k^2 \approx M`$), taking only three digits $`A = \{(x + j_1 p) + y(L p) : (x, y) \in A_0,\; 0 \le j_1 < L\} \subseteq \mathbb{Z}/(L p^2)\mathbb{Z}`$ automatically absorbs any carry out of the $`y`$-digit modulo $`L p^2`$, improving the uniform error from $`O(M^{5/6})`$ to $`O(M^{4/5}) = O((\log N)^{4/5})`$. Using this three-digit $`B_1 \subseteq \mathbb{Z}/(L_1 p^2)\mathbb{Z}`$ inside Theorem 2C below likewise sharpens Theorem 2C's error from $`O(\omega(X)^{-1/12}\log n)`$ to $`O(\omega(X)^{-1/10}\log n)`$ (setting $`L_1 = \lfloor \tilde{\omega}^{1/10} \rfloor`$, $`k = \lfloor \tilde{\omega}^{1/5} \rfloor`$, $`\mu_1 = L_1 k^2 \asymp \tilde{\omega}^{1/2}`$).
 
 ---
 
-## Theorem 2A-sharp (Sharp $O((\log N)^{3/4}(\log\log N)^{1/4})$ Bound for ALL $\mathbb{Z}/N\mathbb{Z}$, Zero Origin Patch)
+## Theorem 2A-sharp (Sharp $`O((\log N)^{3/4}(\log\log N)^{1/4})`$ Bound for ALL $`\mathbb{Z}/N\mathbb{Z}`$, Zero Origin Patch)
 
-**Theorem 2A-sharp.** There exist absolute constants $C, c_1 > 0$ such that for every sufficiently large integer $N$ (prime or composite) and every target $M$ satisfying $2 \le M \le c_1 (\log N)^2 / \log\log N$, there exists an explicit subset $A \subseteq \mathbb{Z}/N\mathbb{Z}$ (requiring **no** random origin patch) with
-$$\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - M \right| \le C \, M^{3/4} (\log M)^{1/4}.$$
-In particular, for every $c > 0$ and every sufficiently large prime $P$, taking $M = c \log P$ yields $A \subseteq \mathbb{Z}/P\mathbb{Z}$ with
-$$\max_{n \in \mathbb{Z}/P\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/P\mathbb{Z}} 1_A)(n) - c \log P \right| \le C c^{3/4} (\log P)^{3/4} (\log\log P)^{1/4}.$$
+**Theorem 2A-sharp.** There exist absolute constants $`C, c_1 > 0`$ such that for every sufficiently large integer $`N`$ (prime or composite) and every target $`M`$ satisfying $`2 \le M \le c_1 (\log N)^2 / \log\log N`$, there exists an explicit subset $`A \subseteq \mathbb{Z}/N\mathbb{Z}`$ (requiring **no** random origin patch) with
+
+```math
+\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - M \right| \le C \, M^{3/4} (\log M)^{1/4}.
+```
+
+In particular, for every $`c > 0`$ and every sufficiently large prime $`P`$, taking $`M = c \log P`$ yields $`A \subseteq \mathbb{Z}/P\mathbb{Z}`$ with
+
+```math
+\max_{n \in \mathbb{Z}/P\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/P\mathbb{Z}} 1_A)(n) - c \log P \right| \le C c^{3/4} (\log P)^{3/4} (\log\log P)^{1/4}.
+```
 
 ### Proof
 
-Set $L_1 := L_2 := \max\big(1, \lfloor (M / \log M)^{1/4} \rfloor\big)$ and $L_3 := \max\big(1, \lfloor M / (L_1 L_2) \rfloor\big) \asymp M^{1/2} (\log M)^{1/2}$, so $L_1 L_2 L_3 = M (1 + O(M^{-1/4}(\log M)^{1/4}))$. Let $p$ be the largest prime such that $M_0 := L_1 L_2 L_3 p^2 \le N$. Since $L_1 L_2 L_3 \ll (\log N)^2$, we have $p \sim \sqrt{N / (L_1 L_2 L_3)} = N^{1/2 - o(1)}$ and, by Ingham's prime gap theorem, $d := N - M_0 \ll L_1 L_2 L_3 p^{13/8} \ll M_0 p^{-3/8} \ll M_0 / L_3$.
+Set $`L_1 := L_2 := \max\big(1, \lfloor (M / \log M)^{1/4} \rfloor\big)`$ and $`L_3 := \max\big(1, \lfloor M / (L_1 L_2) \rfloor\big) \asymp M^{1/2} (\log M)^{1/2}`$, so $`L_1 L_2 L_3 = M (1 + O(M^{-1/4}(\log M)^{1/4}))`$. Let $`p`$ be the largest prime such that $`M_0 := L_1 L_2 L_3 p^2 \le N`$. Since $`L_1 L_2 L_3 \ll (\log N)^2`$, we have $`p \sim \sqrt{N / (L_1 L_2 L_3)} = N^{1/2 - o(1)}`$ and, by Ingham's prime gap theorem, $`d := N - M_0 \ll L_1 L_2 L_3 p^{13/8} \ll M_0 p^{-3/8} \ll M_0 / L_3`$.
 
-1. **Sign sequence with flat aperiodic self-convolution:** Let $\sigma = (\sigma_0, \dots, \sigma_{L_3 - 1}) \in \{-1, +1\}^{L_3}$ be chosen uniformly at random. For each $t \in \{0, 1, \dots, 2 L_3 - 2\}$, the sum $S_t(\sigma) := \sum_{\substack{0 \le i, j < L_3 \\ i + j = t}} \sigma_i \sigma_j$ equals $2 \sum_{i < t/2} \sigma_i \sigma_{t-i}$ plus an optional diagonal term $\sigma_{t/2}^2 = 1$ (when $t$ is even). Because the variables $\sigma_i \sigma_{t-i}$ ($i < t/2$) are independent Rademacher random variables, Hoeffding's inequality and a union bound over all $2 L_3 - 1$ values of $t$ yield a deterministic sign vector $\sigma \in \{\pm 1\}^{L_3}$ with
-   $$\max_{0 \le t \le 2 L_3 - 2} |S_t(\sigma)| \le 4 \sqrt{L_3 \log(4 L_3)} + 1.$$
+**1. Sign sequence with flat aperiodic self-convolution:** Let $`\sigma = (\sigma_0, \dots, \sigma_{L_3 - 1}) \in \{-1, +1\}^{L_3}`$ be chosen uniformly at random. For each $`t \in \{0, 1, \dots, 2 L_3 - 2\}`$, the sum $`S_t(\sigma) := \sum_{\substack{0 \le i, j < L_3 \\ i + j = t}} \sigma_i \sigma_j`$ equals $`2 \sum_{i < t/2} \sigma_i \sigma_{t-i}`$ plus an optional diagonal term $`\sigma_{t/2}^2 = 1`$ (when $`t`$ is even). Because the variables $`\sigma_i \sigma_{t-i}`$ ($`i < t/2`$) are independent Rademacher random variables, Hoeffding's inequality and a union bound over all $`2 L_3 - 1`$ values of $`t`$ yield a deterministic sign vector $`\sigma \in \{\pm 1\}^{L_3}`$ with
 
-2. **Realization as consecutive Legendre symbols:** Because $M \le c_1 (\log N)^2 / \log\log N$ with small $c_1 > 0$, we have $L_3 \le \frac{1}{3} \log_2 p$. By Weil's character-sum bound on $\mathbb{F}_p$, the number of $a \in \mathbb{F}_p$ with $\chi(a + j) = \sigma_j$ for all $0 \le j < L_3$ is $2^{-L_3} p + O(L_3 \sqrt{p}) \ge p^{2/3} - O(p^{1/2}\log p) > 3 L_3$ for large $p$. Excluding the at most $3 L_3$ elements $a$ with $0 \in a + [0, L_3-1]$ or $0 \in 2a + [0, 2L_3 - 2]$, there exists a valid $a \in \mathbb{F}_p$ with $\chi(a + j) = \sigma_j$ for all $0 \le j < L_3$. Set $c(j_3) := (a + j_3)^{-1} \bmod p \in \mathbb{F}_p^\times$.
+```math
+\max_{0 \le t \le 2 L_3 - 2} |S_t(\sigma)| \le 4 \sqrt{L_3 \log(4 L_3)} + 1.
+```
 
-3. **Five-digit single-parabola linear-curvature set:** Define
-   $$A := \left\{ (x + j_1 p) + \big(c(j_3) x^2 \bmod p\big)(L_1 p) + j_2 (L_1 p^2) + j_3 (L_1 L_2 p^2) \;:\; x \in [0, p - 1],\; j_i \in [0, L_i - 1] \right\} \subseteq [0, M_0 - 1].$$
-   Crucially, $x = 0$ is included: distinct slices $j_3$ are disjoint, so $|A| = L_1 L_2 L_3 p$ with no overlaps and no origin patch.
+**2. Realization as consecutive Legendre symbols:** Because $`M \le c_1 (\log N)^2 / \log\log N`$ with small $`c_1 > 0`$, we have $`L_3 \le \frac{1}{3} \log_2 p`$. By Weil's character-sum bound on $`\mathbb{F}_p`$, the number of $`a \in \mathbb{F}_p`$ with $`\chi(a + j) = \sigma_j`$ for all $`0 \le j < L_3`$ is $`2^{-L_3} p + O(L_3 \sqrt{p}) \ge p^{2/3} - O(p^{1/2}\log p) > 3 L_3`$ for large $`p`$. Excluding the at most $`3 L_3`$ elements $`a`$ with $`0 \in a + [0, L_3-1]`$ or $`0 \in 2a + [0, 2L_3 - 2]`$, there exists a valid $`a \in \mathbb{F}_p`$ with $`\chi(a + j) = \sigma_j`$ for all $`0 \le j < L_3`$. Set $`c(j_3) := (a + j_3)^{-1} \bmod p \in \mathbb{F}_p^\times`$.
 
-4. **Exact integer self-convolution and carry decoupling:** Write any $m \in [0, 2 M_0 - 1]$ uniquely in mixed radix as $m = u + m_1 p + v (L_1 p) + m_2 (L_1 p^2) + m_3 (L_1 L_2 p^2)$ with $u, v \in [0, p-1]$, $m_1 \in [0, L_1-1]$, $m_2 \in [0, L_2-1]$, $m_3 \in [0, 2 L_3 - 1]$. A pair in $A^2$ sums to $m$ in $\mathbb{Z}$ iff the five carry-chained equations hold:
-   $$x_1 + x_2 = u + c_x p, \quad j_1 + j_1' + c_x = m_1 + c_{m_1} L_1, \quad y_1 + y_2 + c_{m_1} = v + c_y p, \quad j_2 + j_2' + c_y = m_2 + c_{m_2} L_2, \quad j_3 + j_3' + c_{m_2} = m_3.$$
-   Conditioned on $(c_{m_1}, c_{m_2}) \in \{0, 1\}^2$, let $v' := (v - c_{m_1}) \bmod p$ and $t := m_3 - c_{m_2}$. For each pair $(j_3, j_3') \in [0, L_3-1]^2$ with $j_3 + j_3' = t$ and each solution $(x_1, x_2) \in \mathbb{F}_p^2$ to $x_1 + x_2 \equiv u \pmod p$ and $c(j_3) x_1^2 + c(j_3') x_2^2 \equiv v' \pmod p$, the carries $c_x, c_y \in \{0, 1\}$ are determined, and the number of valid $(j_1, j_1')$ and $(j_2, j_2')$ pairs are $W_{L_1}(m_1 + c_{m_1} L_1 - c_x) = w_1(m_1, c_{m_1}) + \theta_1$ and $W_{L_2}(m_2 + c_{m_2} L_2 - c_y) = w_2(m_2, c_{m_2}) + \theta_2$, where $|\theta_1|, |\theta_2| \le 1$, $w_i(m_i, 0) = m_i + 1$, and $w_i(m_i, 1) = L_i - 1 - m_i$ (so $w_i(m_i, 0) + w_i(m_i, 1) = L_i$).
+**3. Five-digit single-parabola linear-curvature set:** Define
 
-   Since $c(j_3) + c(j_3') = c(j_3) c(j_3')(2a + t) \neq 0$ in $\mathbb{F}_p$, the quadratic $(c(j_3)+c(j_3')) x_1^2 - 2 c(j_3') u x_1 + (c(j_3') u^2 - v') \equiv 0 \pmod p$ has **exact** solution count $1 + \chi((c(j_3)+c(j_3')) v' - c(j_3) c(j_3') u^2) \in \{0, 1, 2\}$ for **every** $(u, v') \in \mathbb{F}_p^2$ (including $(u, v') = (0, 0)$, where $1 + \chi(0) = 1$ counts $(0, 0)$). Because the carry errors $|\theta_1 w_2 + \theta_2 w_1 + \theta_1 \theta_2| \le L_1 + L_2 + 1$ sum over at most $2 W_{L_3}(t) \le 2 L_3$ solutions to $O((L_1 + L_2) L_3)$, while the main factor $w_1(m_1, c_{m_1}) w_2(m_2, c_{m_2})$ is independent of $(c_x, c_y)$ and pulls outside the $(j_3, j_3')$ sum, the character sum collapses via $c(j_3) + c(j_3') = c(j_3) c(j_3')(2a + t)$ to a single scalar multiple of $S_t(\sigma)$:
-   $$\sum_{j_3 + j_3' = t} \chi\big((c(j_3) + c(j_3')) v' - c(j_3) c(j_3') u^2\big) = \begin{cases} 0 & u = v' = 0, \\ \chi(v')\chi(2a + t) S_t(\sigma) & u = 0, v' \neq 0, \\ \chi(-1) S_t(\sigma) & u \neq 0, v' = 0, \\ \chi(v')\chi(2a + t - u^2 (v')^{-1}) S_t(\sigma) & u \neq 0, v' \neq 0, \end{cases}$$
-   bounded in absolute value by $|S_t(\sigma)| \ll \sqrt{L_3 \log L_3}$ for all $(u, v') \in \mathbb{F}_p^2$. Summing over $(c_{m_1}, c_{m_2}) \in \{0, 1\}^2$ and using $|W_{L_3}(m_3 - c_{m_2}) - W_{L_3}(m_3)| \le 1$ yields uniformly for all $m \in [0, 2 M_0 - 1]$:
-   $$r_{A, \mathbb{Z}}(m) = L_1 L_2 L_3 \left(\Lambda\!\left(\frac{m}{M_0}\right) + O\!\left(\frac{1}{L_1} + \frac{1}{L_2} + \sqrt{\frac{\log L_3}{L_3}}\right)\right).$$
-   Folding into $\mathbb{Z}/N\mathbb{Z}$ exactly as in Step 4 of Theorem 2A (with $d/M_0 \ll L_3^{-1}$) gives $r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = M + O(M^{3/4} (\log M)^{1/4})$ for every $n \in \mathbb{Z}/N\mathbb{Z}$. $\blacksquare$
+```math
+A := \left\{ (x + j_1 p) + \big(c(j_3) x^2 \bmod p\big)(L_1 p) + j_2 (L_1 p^2) + j_3 (L_1 L_2 p^2) \;:\; x \in [0, p - 1],\; j_i \in [0, L_i - 1] \right\} \subseteq [0, M_0 - 1].
+```
+
+Crucially, $`x = 0`$ is included: distinct slices $`j_3`$ are disjoint, so $`|A| = L_1 L_2 L_3 p`$ with no overlaps and no origin patch.
+
+**4. Exact integer self-convolution and carry decoupling:** Write any $`m \in [0, 2 M_0 - 1]`$ uniquely in mixed radix as $`m = u + m_1 p + v (L_1 p) + m_2 (L_1 p^2) + m_3 (L_1 L_2 p^2)`$ with $`u, v \in [0, p-1]`$, $`m_1 \in [0, L_1-1]`$, $`m_2 \in [0, L_2-1]`$, $`m_3 \in [0, 2 L_3 - 1]`$. A pair in $`A^2`$ sums to $`m`$ in $`\mathbb{Z}`$ iff the five carry-chained equations hold:
+
+```math
+x_1 + x_2 = u + c_x p, \quad j_1 + j_1' + c_x = m_1 + c_{m_1} L_1, \quad y_1 + y_2 + c_{m_1} = v + c_y p, \quad j_2 + j_2' + c_y = m_2 + c_{m_2} L_2, \quad j_3 + j_3' + c_{m_2} = m_3.
+```
+
+Conditioned on $`(c_{m_1}, c_{m_2}) \in \{0, 1\}^2`$, let $`v' := (v - c_{m_1}) \bmod p`$ and $`t := m_3 - c_{m_2}`$. For each pair $`(j_3, j_3') \in [0, L_3-1]^2`$ with $`j_3 + j_3' = t`$ and each solution $`(x_1, x_2) \in \mathbb{F}_p^2`$ to $`x_1 + x_2 \equiv u \pmod p`$ and $`c(j_3) x_1^2 + c(j_3') x_2^2 \equiv v' \pmod p`$, the carries $`c_x, c_y \in \{0, 1\}`$ are determined, and the number of valid $`(j_1, j_1')`$ and $`(j_2, j_2')`$ pairs are $`W_{L_1}(m_1 + c_{m_1} L_1 - c_x) = w_1(m_1, c_{m_1}) + \theta_1`$ and $`W_{L_2}(m_2 + c_{m_2} L_2 - c_y) = w_2(m_2, c_{m_2}) + \theta_2`$, where $`|\theta_1|, |\theta_2| \le 1`$, $`w_i(m_i, 0) = m_i + 1`$, and $`w_i(m_i, 1) = L_i - 1 - m_i`$ (so $`w_i(m_i, 0) + w_i(m_i, 1) = L_i`$).
+
+Since $`c(j_3) + c(j_3') = c(j_3) c(j_3')(2a + t) \neq 0`$ in $`\mathbb{F}_p`$, the quadratic $`(c(j_3)+c(j_3')) x_1^2 - 2 c(j_3') u x_1 + (c(j_3') u^2 - v') \equiv 0 \pmod p`$ has **exact** solution count $`1 + \chi((c(j_3)+c(j_3')) v' - c(j_3) c(j_3') u^2) \in \{0, 1, 2\}`$ for **every** $`(u, v') \in \mathbb{F}_p^2`$ (including $`(u, v') = (0, 0)`$, where $`1 + \chi(0) = 1`$ counts $`(0, 0)`$). Because the carry errors $`|\theta_1 w_2 + \theta_2 w_1 + \theta_1 \theta_2| \le L_1 + L_2 + 1`$ sum over at most $`2 W_{L_3}(t) \le 2 L_3`$ solutions to $`O((L_1 + L_2) L_3)`$, while the main factor $`w_1(m_1, c_{m_1}) w_2(m_2, c_{m_2})`$ is independent of $`(c_x, c_y)`$ and pulls outside the $`(j_3, j_3')`$ sum, the character sum collapses via $`c(j_3) + c(j_3') = c(j_3) c(j_3')(2a + t)`$ to a single scalar multiple of $`S_t(\sigma)`$:
+
+```math
+\sum_{j_3 + j_3' = t} \chi\big((c(j_3) + c(j_3')) v' - c(j_3) c(j_3') u^2\big) = \begin{cases} 0 & u = v' = 0, \\ \chi(v')\chi(2a + t) S_t(\sigma) & u = 0, v' \neq 0, \\ \chi(-1) S_t(\sigma) & u \neq 0, v' = 0, \\ \chi(v')\chi(2a + t - u^2 (v')^{-1}) S_t(\sigma) & u \neq 0, v' \neq 0, \end{cases}
+```
+
+bounded in absolute value by $`|S_t(\sigma)| \ll \sqrt{L_3 \log L_3}`$ for all $`(u, v') \in \mathbb{F}_p^2`$. Summing over $`(c_{m_1}, c_{m_2}) \in \{0, 1\}^2`$ and using $`|W_{L_3}(m_3 - c_{m_2}) - W_{L_3}(m_3)| \le 1`$ yields uniformly for all $`m \in [0, 2 M_0 - 1]`$:
+
+```math
+r_{A, \mathbb{Z}}(m) = L_1 L_2 L_3 \left(\Lambda\!\left(\frac{m}{M_0}\right) + O\!\left(\frac{1}{L_1} + \frac{1}{L_2} + \sqrt{\frac{\log L_3}{L_3}}\right)\right).
+```
+
+Folding into $`\mathbb{Z}/N\mathbb{Z}`$ exactly as in Step 4 of Theorem 2A (with $`d/M_0 \ll L_3^{-1}`$) gives $`r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = M + O(M^{3/4} (\log M)^{1/4})`$ for every $`n \in \mathbb{Z}/N\mathbb{Z}`$. $`\blacksquare`$
 
 ---
 
 ## Theorem 2 (Exact Cyclic-to-Integer Reduction)
 
-**Theorem 2.** Let $M \ge 1$, $K \ge 2$, and $B \subseteq \{0, 1, \dots, M - 1\}$. Define
-$$A := B \cup \bigcup_{j = K}^{2K - 1} (B + j M) \subseteq [0,\; 2 K M - 1].$$
-Then for **every** integer $n \in [(K + 1) M,\; 2 K M - 1]$,
-$$(1_A *_{\mathbb{Z}} 1_A)(n) = 2 \, (1_B *_{\mathbb{Z}/M\mathbb{Z}} 1_B)(n \bmod M).$$
-Combined with Theorem 2A (taking $K = \lfloor \exp((\log X)^{5/6}) \rfloor$), this immediately gives $A \subseteq [0, X]$ with $|r_A(n) - c \log n| = O((\log X)^{5/6})$ on $[(\frac{1}{2} + o(1)) X,\; X]$.
+**Theorem 2.** Let $`M \ge 1`$, $`K \ge 2`$, and $`B \subseteq \{0, 1, \dots, M - 1\}`$. Define
+
+```math
+A := B \cup \bigcup_{j = K}^{2K - 1} (B + j M) \subseteq [0,\; 2 K M - 1].
+```
+
+Then for **every** integer $`n \in [(K + 1) M,\; 2 K M - 1]`$,
+
+```math
+(1_A *_{\mathbb{Z}} 1_A)(n) = 2 \, (1_B *_{\mathbb{Z}/M\mathbb{Z}} 1_B)(n \bmod M).
+```
+
+Combined with Theorem 2A (taking $`K = \lfloor \exp((\log X)^{5/6}) \rfloor`$), this immediately gives $`A \subseteq [0, X]`$ with $`|r_A(n) - c \log n| = O((\log X)^{5/6})`$ on $`[(\frac{1}{2} + o(1)) X,\; X]`$.
 
 ### Proof
-Write $A = L \cup R$ with $L = B \subseteq [0, M-1]$ and $R = \bigcup_{j=K}^{2K-1}(B + j M) \subseteq [KM, 2KM - 1]$. Then $L + L \subseteq [0, 2M - 2]$ and $R + R \subseteq [2KM, 4KM - 2]$, both disjoint from $[(K+1)M, 2KM - 1]$. For $n = s M + u$ with $K + 1 \le s \le 2K - 1$ and $u \in [0, M-1]$, each pair $(b_1, b_2) \in B^2$ with $b_1 + b_2 \equiv u \pmod M$ has either $b_1 + b_2 = u$ (unique lift $b_1 + (b_2 + s M) = n$) or $b_1 + b_2 = u + M$ (unique lift $b_1 + (b_2 + (s - 1)M) = n$), both with shift in $[K, 2K - 1]$. Doubling for ordering $(L, R)$ vs. $(R, L)$ gives $r_{A, \mathbb{Z}}(n) = 2 r_{B, \mathbb{Z}/M\mathbb{Z}}(u)$. $\blacksquare$
+Write $`A = L \cup R`$ with $`L = B \subseteq [0, M-1]`$ and $`R = \bigcup_{j=K}^{2K-1}(B + j M) \subseteq [KM, 2KM - 1]`$. Then $`L + L \subseteq [0, 2M - 2]`$ and $`R + R \subseteq [2KM, 4KM - 2]`$, both disjoint from $`[(K+1)M, 2KM - 1]`$. For $`n = s M + u`$ with $`K + 1 \le s \le 2K - 1`$ and $`u \in [0, M-1]`$, each pair $`(b_1, b_2) \in B^2`$ with $`b_1 + b_2 \equiv u \pmod M`$ has either $`b_1 + b_2 = u`$ (unique lift $`b_1 + (b_2 + s M) = n`$) or $`b_1 + b_2 = u + M`$ (unique lift $`b_1 + (b_2 + (s - 1)M) = n`$), both with shift in $`[K, 2K - 1]`$. Doubling for ordering $`(L, R)`$ vs. $`(R, L)`$ gives $`r_{A, \mathbb{Z}}(n) = 2 r_{B, \mathbb{Z}/M\mathbb{Z}}(u)`$. $`\blacksquare`$
 
 ---
 
-## Theorem 2C (Almost-Power-Width Pure Self-Convolution Resolution in $\mathbb{N}$)
+## Theorem 2C (Almost-Power-Width Pure Self-Convolution Resolution in $`\mathbb{N}`$)
 
-**Theorem 2C.** Fix any $c > 0$ and any function $\omega(X) \to \infty$ with $\omega(X) \le \frac{\log X}{6 \log\log X}$. For all sufficiently large $X$, there exists a subset $A \subseteq [0, X]$ such that:
-1. For **every** integer $n \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]$,
-   $$\left| (1_A *_{\mathbb{Z}} 1_A)(n) - c \log n \right| \le O\!\left(\omega(X)^{-1/10} \log n\right) = o(\log n).$$
-2. Across the entire interval $x \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]$, $A$ matches the exact Tauberian counting function $|A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}$.
+**Theorem 2C.** Fix any $`c > 0`$ and any function $`\omega(X) \to \infty`$ with $`\omega(X) \le \frac{\log X}{6 \log\log X}`$. For all sufficiently large $`X`$, there exists a subset $`A \subseteq [0, X]`$ such that:
+
+**1.** For **every** integer $`n \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]`$,
+
+```math
+\left| (1_A *_{\mathbb{Z}} 1_A)(n) - c \log n \right| \le O\!\left(\omega(X)^{-1/10} \log n\right) = o(\log n).
+```
+
+**2.** Across the entire interval $`x \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]`$, $`A`$ matches the exact Tauberian counting function $`|A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}`$.
 
 ### Proof
-Replace $\omega(X)$ by $\tilde{\omega} := 2 \omega(X)$. Set
-$$L_1 := \lfloor \tilde{\omega}^{1/10} \rfloor, \qquad k := \lfloor \tilde{\omega}^{1/5} \rfloor, \qquad \mu_1 := L_1 k^2 \asymp \tilde{\omega}^{1/2},$$
-$$T := \frac{c \log X}{\mu_1} \asymp \frac{c \log X}{\tilde{\omega}^{1/2}}, \qquad L_2 := \left\lfloor \exp\!\left(\frac{\log X}{\tilde{\omega}}\right) \right\rfloor.$$
-Let $p$ be the largest prime with $M_1 := L_1 p^2 \le X / L_2$. Since $L_1 = O((\log X)^{1/10})$ and $L_2 = X^{o(1)}$, we have $p \sim \sqrt{X / (L_1 L_2)} = X^{1/2 - o(1)}$ and $k \le \frac{1}{4} p^{1/6}$. Moreover, by Ingham's prime gap theorem, $X / L_2 - M_1 = O(X p^{-3/8} / L_2)$, so $L_2 M_1 \le X < (L_2 + 1) M_1$ for sufficiently large $X$.
+Replace $`\omega(X)`$ by $`\tilde{\omega} := 2 \omega(X)`$. Set
 
-1. **Bottom block $B_1 \subseteq [0, M_1 - 1]$:** Using the three-digit lift from the Remark after Theorem 2A on modulus $M_1 = L_1 p^2$, there exists $B_1 \subseteq [0, M_1 - 1]$ satisfying
-   $$r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = \mu_1 \Big(1 + O\!\left(L_1^{-1} + k^{-1/2}\right)\Big) = \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) \qquad \forall\, u \in \mathbb{Z}/M_1\mathbb{Z}.$$
+```math
+L_1 := \lfloor \tilde{\omega}^{1/10} \rfloor, \qquad k := \lfloor \tilde{\omega}^{1/5} \rfloor, \qquad \mu_1 := L_1 k^2 \asymp \tilde{\omega}^{1/2},
+```
 
-2. **Top random block $J_2 \subseteq [1, L_2 - 1]$:** Include each $j \in \{1, \dots, L_2 - 1\}$ independently in $J_2$ with probability $q_j := \min(1, \sqrt{T / (\pi j)})$. Set $j_0 := \lceil T / \pi \rceil$ and $M_{\min} := \lceil T^2 \rceil$. For every $m \in [M_{\min} - 1, L_2]$, all pairs $j + (m - j) = m$ with $1 \le j \le m - 1$ lie in $[1, L_2 - 1]^2$, so
-   $$\mathbb{E}[r_{J_2, \mathbb{Z}}(m)] = \sum_{j=1}^{m-1} q_j q_{m-j} = \frac{T}{\pi} \sum_{j=1}^{m-1} \frac{1}{\sqrt{j(m-j)}} - O\!\left(\sum_{j=1}^{j_0} \frac{T}{\sqrt{j(m - j_0)}}\right) = T + O\!\left(\frac{T^{3/2}}{\sqrt{m}}\right) = T + O(T^{1/2}).$$
-   Since $r_{J_2}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}$ is twice a sum of independent Bernoullis (plus $\le 1$) with mean $\frac{T}{2} + O(T^{1/2})$, setting $\eta := 6 \sqrt{(\log L_2)/T} = O(\tilde{\omega}^{-1/4})$, Chernoff's inequality gives
-   $$\mathbb{P}\big(|r_{J_2}(m) - T| > 2 \eta T\big) \le 2 \exp\!\left(-\frac{\eta^2 T}{6}\right) = 2 L_2^{-6}.$$
-   By a union bound over all $m \in [M_{\min} - 1, L_2]$, there exists $J_2 \subseteq [1, L_2 - 1]$ with $r_{J_2, \mathbb{Z}}(m) = T (1 + O(\tilde{\omega}^{-1/4}))$ for all $m \in [M_{\min} - 1, L_2]$, and simultaneously $|J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{T m}$ for all $m \in [M_{\min}, L_2 - 1]$.
+```math
+T := \frac{c \log X}{\mu_1} \asymp \frac{c \log X}{\tilde{\omega}^{1/2}}, \qquad L_2 := \left\lfloor \exp\!\left(\frac{\log X}{\tilde{\omega}}\right) \right\rfloor.
+```
 
-3. **Exact sandwich composition:** Define $A := B_1 + M_1 \cdot J_2 \subseteq [M_1,\; M_1 L_2 - 1] \subseteq [0, X]$. Write any $n \in [M_{\min} M_1,\; X]$ as $n = m M_1 + u$ with $m \in [M_{\min}, L_2]$ and $u \in [0, M_1 - 1]$. Splitting $r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = r_0(u) + r_1(u)$ into carry-0 ($b_1 + b_2 = u$) and carry-1 ($b_1 + b_2 = u + M_1$) pairs, we have the **exact identity**
-   $$r_{A, \mathbb{Z}}(m M_1 + u) = r_{J_2, \mathbb{Z}}(m) \, r_0(u) + r_{J_2, \mathbb{Z}}(m - 1) \, r_1(u).$$
-   Since $r_0(u), r_1(u) \ge 0$ and $r_0(u) + r_1(u) = r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u)$,
-   $$r_{A, \mathbb{Z}}(n) = T \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) = c \log X \Big(1 + O(\tilde{\omega}^{-1/10})\Big).$$
-   Finally, since $\tilde{\omega} \le \frac{\log X}{3\log\log X}$, we have $M_{\min} M_1 = O(T^2 X / L_2) \le X \exp(-\frac{\log X}{\omega(X)})$, and on $[M_{\min} M_1, X]$, $\log n = \log X \cdot (1 - O(\tilde{\omega}^{-1}))$. Hence $|r_{A, \mathbb{Z}}(n) - c \log n| = O(\omega(X)^{-1/10} \log n)$ uniformly across $\left[X \exp(-\frac{\log X}{\omega(X)}),\; X\right]$, and $|A \cap [0, m M_1]| = |B_1| \cdot |J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c (m M_1) \log(m M_1)}$. $\blacksquare$
+Let $`p`$ be the largest prime with $`M_1 := L_1 p^2 \le X / L_2`$. Since $`L_1 = O((\log X)^{1/10})`$ and $`L_2 = X^{o(1)}`$, we have $`p \sim \sqrt{X / (L_1 L_2)} = X^{1/2 - o(1)}`$ and $`k \le \frac{1}{4} p^{1/6}`$. Moreover, by Ingham's prime gap theorem, $`X / L_2 - M_1 = O(X p^{-3/8} / L_2)`$, so $`L_2 M_1 \le X < (L_2 + 1) M_1`$ for sufficiently large $`X`$.
+
+**1. Bottom block $`B_1 \subseteq [0, M_1 - 1]`$:** Using the three-digit lift from the Remark after Theorem 2A on modulus $`M_1 = L_1 p^2`$, there exists $`B_1 \subseteq [0, M_1 - 1]`$ satisfying
+
+```math
+r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = \mu_1 \Big(1 + O\!\left(L_1^{-1} + k^{-1/2}\right)\Big) = \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) \qquad \forall\, u \in \mathbb{Z}/M_1\mathbb{Z}.
+```
+
+**2. Top random block $`J_2 \subseteq [1, L_2 - 1]`$:** Include each $`j \in \{1, \dots, L_2 - 1\}`$ independently in $`J_2`$ with probability $`q_j := \min(1, \sqrt{T / (\pi j)})`$. Set $`j_0 := \lceil T / \pi \rceil`$ and $`M_{\min} := \lceil T^2 \rceil`$. For every $`m \in [M_{\min} - 1, L_2]`$, all pairs $`j + (m - j) = m`$ with $`1 \le j \le m - 1`$ lie in $`[1, L_2 - 1]^2`$, so
+
+```math
+\mathbb{E}[r_{J_2, \mathbb{Z}}(m)] = \sum_{j=1}^{m-1} q_j q_{m-j} = \frac{T}{\pi} \sum_{j=1}^{m-1} \frac{1}{\sqrt{j(m-j)}} - O\!\left(\sum_{j=1}^{j_0} \frac{T}{\sqrt{j(m - j_0)}}\right) = T + O\!\left(\frac{T^{3/2}}{\sqrt{m}}\right) = T + O(T^{1/2}).
+```
+
+Since $`r_{J_2}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}`$ is twice a sum of independent Bernoullis (plus $`\le 1`$) with mean $`\frac{T}{2} + O(T^{1/2})`$, setting $`\eta := 6 \sqrt{(\log L_2)/T} = O(\tilde{\omega}^{-1/4})`$, Chernoff's inequality gives
+
+```math
+\mathbb{P}\big(|r_{J_2}(m) - T| > 2 \eta T\big) \le 2 \exp\!\left(-\frac{\eta^2 T}{6}\right) = 2 L_2^{-6}.
+```
+
+By a union bound over all $`m \in [M_{\min} - 1, L_2]`$, there exists $`J_2 \subseteq [1, L_2 - 1]`$ with $`r_{J_2, \mathbb{Z}}(m) = T (1 + O(\tilde{\omega}^{-1/4}))`$ for all $`m \in [M_{\min} - 1, L_2]`$, and simultaneously $`|J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{T m}`$ for all $`m \in [M_{\min}, L_2 - 1]`$.
+
+**3. Exact sandwich composition:** Define $`A := B_1 + M_1 \cdot J_2 \subseteq [M_1,\; M_1 L_2 - 1] \subseteq [0, X]`$. Write any $`n \in [M_{\min} M_1,\; X]`$ as $`n = m M_1 + u`$ with $`m \in [M_{\min}, L_2]`$ and $`u \in [0, M_1 - 1]`$. Splitting $`r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = r_0(u) + r_1(u)`$ into carry-0 ($`b_1 + b_2 = u`$) and carry-1 ($`b_1 + b_2 = u + M_1`$) pairs, we have the **exact identity**
+
+```math
+r_{A, \mathbb{Z}}(m M_1 + u) = r_{J_2, \mathbb{Z}}(m) \, r_0(u) + r_{J_2, \mathbb{Z}}(m - 1) \, r_1(u).
+```
+
+Since $`r_0(u), r_1(u) \ge 0`$ and $`r_0(u) + r_1(u) = r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u)`$,
+
+```math
+r_{A, \mathbb{Z}}(n) = T \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) = c \log X \Big(1 + O(\tilde{\omega}^{-1/10})\Big).
+```
+
+Finally, since $`\tilde{\omega} \le \frac{\log X}{3\log\log X}`$, we have $`M_{\min} M_1 = O(T^2 X / L_2) \le X \exp(-\frac{\log X}{\omega(X)})`$, and on $`[M_{\min} M_1, X]`$, $`\log n = \log X \cdot (1 - O(\tilde{\omega}^{-1}))`$. Hence $`|r_{A, \mathbb{Z}}(n) - c \log n| = O(\omega(X)^{-1/10} \log n)`$ uniformly across $`\left[X \exp(-\frac{\log X}{\omega(X)}),\; X\right]`$, and $`|A \cap [0, m M_1]| = |B_1| \cdot |J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c (m M_1) \log(m M_1)}`$. $`\blacksquare`$
 
 ---
 
-## Theorem 2D (Infinite Set in $\mathbb{N}$ with Exact $\limsup = c$ and Exact Convergence on Upper-Density-1 Intervals)
+## Theorem 2D (Infinite Set in $`\mathbb{N}`$ with Exact $`\limsup = c`$ and Exact Convergence on Upper-Density-1 Intervals)
 
-**Theorem 2D.** For every real constant $c > 0$, there exists an **infinite** subset $A \subseteq \mathbb{N}$ such that:
-1. **(Global sharp upper bound everywhere in $\mathbb{N}$):**
-   $$\limsup_{n \to \infty} \frac{(1_A *_{\mathbb{Z}} 1_A)(n)}{\log n} = c$$
-   (i.e., $r_A(n) \le (c + o(1)) \log n$ for every $n \in \mathbb{N}$, eliminating the Poisson overshoot $c_+ > c$ of Erdős's 1956 random construction).
-2. **(Exact convergence on an upper-density-1 union of super-polynomial intervals):** There is a strictly increasing sequence $X_r \to \infty$ such that on $S := \bigcup_{r=1}^\infty \left[X_r \exp\!\left(-\frac{\log X_r}{\log\log X_r}\right),\; X_r\right]$ (which has upper asymptotic density $\overline{d}(S) = 1$, since $|S \cap [1, X_r]| / X_r \ge 1 - \exp(-\frac{\log X_r}{\log\log X_r}) - X_r^{-1} \to 1$),
-   $$\lim_{\substack{n \to \infty \\ n \in S}} \frac{(1_A *_{\mathbb{Z}} 1_A)(n)}{\log n} = c.$$
+**Theorem 2D.** For every real constant $`c > 0`$, there exists an **infinite** subset $`A \subseteq \mathbb{N}`$ such that:
+
+**1. (Global sharp upper bound everywhere in $`\mathbb{N}`$):**
+
+```math
+\limsup_{n \to \infty} \frac{(1_A *_{\mathbb{Z}} 1_A)(n)}{\log n} = c
+```
+
+(i.e., $`r_A(n) \le (c + o(1)) \log n`$ for every $`n \in \mathbb{N}`$, eliminating the Poisson overshoot $`c_+ > c`$ of Erdős's 1956 random construction).
+
+**2. (Exact convergence on an upper-density-1 union of super-polynomial intervals):** There is a strictly increasing sequence $`X_r \to \infty`$ such that on $`S := \bigcup_{r=1}^\infty \left[X_r \exp\!\left(-\frac{\log X_r}{\log\log X_r}\right),\; X_r\right]`$ (which has upper asymptotic density $`\overline{d}(S) = 1`$, since $`|S \cap [1, X_r]| / X_r \ge 1 - \exp(-\frac{\log X_r}{\log\log X_r}) - X_r^{-1} \to 1`$),
+
+```math
+\lim_{\substack{n \to \infty \\ n \in S}} \frac{(1_A *_{\mathbb{Z}} 1_A)(n)}{\log n} = c.
+```
 
 ### Proof
-Choose $X_1$ sufficiently large and set $X_{r+1} := \exp(X_r^2)$ inductively (so $X_{r-1} = \sqrt{\log X_r}$ for $r \ge 2$). Let $\omega(X) := \log\log X$, $\tilde{\omega}(X) := 2\log\log X$, and for each $r \ge 1$ construct $A_{X_r} = B_{1, r} + M_{1, r} \cdot J_{2, r} \subseteq [M_{1, r},\; X_r]$ as in Theorem 2C (with $J_{2, r} \subseteq [1, L_{2, r} - 1]$ and $M_{1, r} = L_{1, r} p_r^2 \le X_r / L_{2, r}$).
+Choose $`X_1`$ sufficiently large and set $`X_{r+1} := \exp(X_r^2)`$ inductively (so $`X_{r-1} = \sqrt{\log X_r}`$ for $`r \ge 2`$). Let $`\omega(X) := \log\log X`$, $`\tilde{\omega}(X) := 2\log\log X`$, and for each $`r \ge 1`$ construct $`A_{X_r} = B_{1, r} + M_{1, r} \cdot J_{2, r} \subseteq [M_{1, r},\; X_r]`$ as in Theorem 2C (with $`J_{2, r} \subseteq [1, L_{2, r} - 1]`$ and $`M_{1, r} = L_{1, r} p_r^2 \le X_r / L_{2, r}`$).
 
-We verify that $J_{2, r}$ can additionally satisfy $r_{J_{2, r}, \mathbb{Z}}(m) \le T_r(1 + 2\eta_r)$ for **every** $m \in [1, 2 L_{2, r}]$:
-- For $1 \le m \le T_r$, trivially $r_{J_{2, r}}(m) \le m - 1 < T_r$.
-- For $T_r < m \le 2 L_{2, r}$, since $q_j = \min(1, \sqrt{T_r / (\pi j)}) \le \sqrt{T_r / (\pi j)}$ pointwise and $f(t) := (t(1 - t))^{-1/2}$ is strictly convex on $(0, 1)$, we have $f(j/m) \le m \int_{(j-1/2)/m}^{(j+1/2)/m} f(t)\, dt$, whence
-  $$\sum_{j=1}^{m-1} \frac{1}{\sqrt{j(m-j)}} = \frac{1}{m}\sum_{j=1}^{m-1} f\!\left(\frac{j}{m}\right) \le \int_{1/(2m)}^{1 - 1/(2m)} \frac{dt}{\sqrt{t(1-t)}} < \int_0^1 \frac{dt}{\sqrt{t(1-t)}} = \pi.$$
-  Because $r_{J_{2,r}}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}$ (with the $X_{m/2}$ term present only when $m$ is even), we have $\mathbb{E}[\sum_{1 \le j < m/2} X_j X_{m-j}] \le \frac{1}{2}\sum_{j=1}^{m-1} q_j q_{m-j} < \frac{T_r}{2}$. Since $\eta_r T_r = 6\sqrt{T_r \log L_{2,r}} \gg 1$ and $\eta_r \le 1$, Chernoff's upper tail bound gives
-  $$\mathbb{P}\big(r_{J_{2, r}}(m) > T_r(1 + 2\eta_r)\big) \le \mathbb{P}\!\left(\sum_{1 \le j < m/2} X_j X_{m-j} > \frac{T_r}{2}(1 + \eta_r)\right) \le \exp\!\left(-\frac{\eta_r^2 T_r}{6}\right) = L_{2, r}^{-6},$$
-  which survives a union bound together with the lower-tail events of Theorem 2C over all $m \in [1, 2 L_{2, r}]$.
+We verify that $`J_{2, r}`$ can additionally satisfy $`r_{J_{2, r}, \mathbb{Z}}(m) \le T_r(1 + 2\eta_r)`$ for **every** $`m \in [1, 2 L_{2, r}]`$:
 
-Set $A := \bigcup_{r=1}^\infty A_{X_r} \subseteq \mathbb{N}$. For large $r$, $2 X_r < M_{1, r+1}$, so the intervals $[M_{1, r},\; 2 X_r]$ are pairwise disjoint (and $A_{<r} := \bigcup_{s < r} A_{X_s} \subseteq [1, X_{r-1}]$):
-- For $n \in (2 X_r,\; M_{1, r+1})$: all elements of $A_{>r}$ exceed $n$, and all sums in $A_{\le r} + A_{\le r}$ are $\le 2 X_r < n$, so $r_A(n) = 0$.
-- For $n \in [M_{1, r},\; 2 X_r]$: $A_{>r}$ contributes $0$; $A_{<r} + A_{<r} \subseteq [0, 2 X_{r-1}]$ contributes $0$ (as $2 X_{r-1} < M_{1, r}$); cross-terms $2(1_{A_{<r}} * 1_{A_{X_r}})(n)$ contribute at most $2|A_{<r}| \le 2 X_{r-1} = 2\sqrt{\log X_r} = O(\sqrt{\log n}) = o(\log n)$. For the main term $r_{A_{X_r}}(n)$: if $n < 2 M_{1, r}$, then $r_{A_{X_r}}(n) = 0$; if $n \in [2 M_{1, r}, 2 X_r]$, write $n = m M_{1, r} + u$ ($u \in [0, M_{1, r}-1]$, noting $r_{J_{2,r}}(m) = 0$ for $m > 2 L_{2,r} - 2$). By the exact sandwich identity and $r_{J_{2,r}}(m) \le T_r(1 + 2\eta_r)$,
-  $$r_{A_{X_r}}(n) \le \max\big(r_{J_{2,r}}(m), r_{J_{2,r}}(m - 1)\big) \cdot r_{B_{1,r}, \mathbb{Z}/M_{1,r}\mathbb{Z}}(u) \le \big(c + O(\omega(X_r)^{-1/10})\big) \log X_r.$$
-  Since $\log X_r = (1 + O(\tilde{\omega}(X_r)^{-1})) \log n$ across $[M_{1, r}, 2 X_r]$, we obtain $r_A(n) \le (c + o(1)) \log n$ uniformly on all of $[M_{1, r}, 2 X_r]$ (hence globally in $\mathbb{N}$), while on $I_r = \left[X_r \exp(-\frac{\log X_r}{\omega(X_r)}),\; X_r\right]$ Theorem 2C gives $r_A(n) = (c + o(1)) \log n$. In particular, $\limsup_{n\to\infty} r_A(n)/\log n = c$ and $\lim_{n\to\infty, n\in S} r_A(n)/\log n = c$. $\blacksquare$
+— For $`1 \le m \le T_r`$, trivially $`r_{J_{2, r}}(m) \le m - 1 < T_r`$.
+
+— For $`T_r < m \le 2 L_{2, r}`$, since $`q_j = \min(1, \sqrt{T_r / (\pi j)}) \le \sqrt{T_r / (\pi j)}`$ pointwise and $`f(t) := (t(1 - t))^{-1/2}`$ is strictly convex on $`(0, 1)`$, we have $`f(j/m) \le m \int_{(j-1/2)/m}^{(j+1/2)/m} f(t)\, dt`$, whence
+
+```math
+\sum_{j=1}^{m-1} \frac{1}{\sqrt{j(m-j)}} = \frac{1}{m}\sum_{j=1}^{m-1} f\!\left(\frac{j}{m}\right) \le \int_{1/(2m)}^{1 - 1/(2m)} \frac{dt}{\sqrt{t(1-t)}} < \int_0^1 \frac{dt}{\sqrt{t(1-t)}} = \pi.
+```
+
+Because $`r_{J_{2,r}}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}`$ (with the $`X_{m/2}`$ term present only when $`m`$ is even), we have $`\mathbb{E}[\sum_{1 \le j < m/2} X_j X_{m-j}] \le \frac{1}{2}\sum_{j=1}^{m-1} q_j q_{m-j} < \frac{T_r}{2}`$. Since $`\eta_r T_r = 6\sqrt{T_r \log L_{2,r}} \gg 1`$ and $`\eta_r \le 1`$, Chernoff's upper tail bound gives
+
+```math
+\mathbb{P}\big(r_{J_{2, r}}(m) > T_r(1 + 2\eta_r)\big) \le \mathbb{P}\!\left(\sum_{1 \le j < m/2} X_j X_{m-j} > \frac{T_r}{2}(1 + \eta_r)\right) \le \exp\!\left(-\frac{\eta_r^2 T_r}{6}\right) = L_{2, r}^{-6},
+```
+
+which survives a union bound together with the lower-tail events of Theorem 2C over all $`m \in [1, 2 L_{2, r}]`$.
+
+Set $`A := \bigcup_{r=1}^\infty A_{X_r} \subseteq \mathbb{N}`$. For large $`r`$, $`2 X_r < M_{1, r+1}`$, so the intervals $`[M_{1, r},\; 2 X_r]`$ are pairwise disjoint (and $`A_{<r} := \bigcup_{s < r} A_{X_s} \subseteq [1, X_{r-1}]`$):
+
+— For $`n \in (2 X_r,\; M_{1, r+1})`$: all elements of $`A_{>r}`$ exceed $`n`$, and all sums in $`A_{\le r} + A_{\le r}`$ are $`\le 2 X_r < n`$, so $`r_A(n) = 0`$.
+
+— For $`n \in [M_{1, r},\; 2 X_r]`$: $`A_{>r}`$ contributes $`0`$; $`A_{<r} + A_{<r} \subseteq [0, 2 X_{r-1}]`$ contributes $`0`$ (as $`2 X_{r-1} < M_{1, r}`$); cross-terms $`2(1_{A_{<r}} * 1_{A_{X_r}})(n)`$ contribute at most $`2|A_{<r}| \le 2 X_{r-1} = 2\sqrt{\log X_r} = O(\sqrt{\log n}) = o(\log n)`$. For the main term $`r_{A_{X_r}}(n)`$: if $`n < 2 M_{1, r}`$, then $`r_{A_{X_r}}(n) = 0`$; if $`n \in [2 M_{1, r}, 2 X_r]`$, write $`n = m M_{1, r} + u`$ ($`u \in [0, M_{1, r}-1]`$, noting $`r_{J_{2,r}}(m) = 0`$ for $`m > 2 L_{2,r} - 2`$). By the exact sandwich identity and $`r_{J_{2,r}}(m) \le T_r(1 + 2\eta_r)`$,
+
+```math
+r_{A_{X_r}}(n) \le \max\big(r_{J_{2,r}}(m), r_{J_{2,r}}(m - 1)\big) \cdot r_{B_{1,r}, \mathbb{Z}/M_{1,r}\mathbb{Z}}(u) \le \big(c + O(\omega(X_r)^{-1/10})\big) \log X_r.
+```
+
+Since $`\log X_r = (1 + O(\tilde{\omega}(X_r)^{-1})) \log n`$ across $`[M_{1, r}, 2 X_r]`$, we obtain $`r_A(n) \le (c + o(1)) \log n`$ uniformly on all of $`[M_{1, r}, 2 X_r]`$ (hence globally in $`\mathbb{N}`$), while on $`I_r = \left[X_r \exp(-\frac{\log X_r}{\omega(X_r)}),\; X_r\right]`$ Theorem 2C gives $`r_A(n) = (c + o(1)) \log n`$. In particular, $`\limsup_{n\to\infty} r_A(n)/\log n = c`$ and $`\lim_{n\to\infty, n\in S} r_A(n)/\log n = c`$. $`\blacksquare`$
 
 ---
 
 ## Theorem 3 (Unified Multi-Scale Window Lower Bound)
 
-**Theorem 3.** Suppose $A \subseteq \mathbb{N}$ satisfies $r_A(n) = c \log n + e(n)$ with $c > 0$ and $e(n) = o(\log n)$ (setting $e(m) := 0$ for $m < 0$). Then for any window length $H = H(N) \ge 1$ with $H = o\!\left(\frac{\sqrt{N}}{(\log N)^{3/2}}\right)$,
-$$\liminf_{N \to \infty} \frac{\sum_{n=0}^{\infty} \left(\frac{1}{H} \sum_{h=0}^{H-1} e(n - h) e^{-(n-h)/N}\right)^2}{\frac{N}{2} \cdot \frac{c \log N}{H}} \ge 1.$$
+**Theorem 3.** Suppose $`A \subseteq \mathbb{N}`$ satisfies $`r_A(n) = c \log n + e(n)`$ with $`c > 0`$ and $`e(n) = o(\log n)`$ (setting $`e(m) := 0`$ for $`m < 0`$). Then for any window length $`H = H(N) \ge 1`$ with $`H = o\!\left(\frac{\sqrt{N}}{(\log N)^{3/2}}\right)`$,
+
+```math
+\liminf_{N \to \infty} \frac{\sum_{n=0}^{\infty} \left(\frac{1}{H} \sum_{h=0}^{H-1} e(n - h) e^{-(n-h)/N}\right)^2}{\frac{N}{2} \cdot \frac{c \log N}{H}} \ge 1.
+```
 
 ### Proof
-Let $F(z) = \sum_{a \in A} z^a$, $M(z) = \sum_{n=1}^\infty (c \log n) z^n$, $E(z) = F(z)^2 - M(z)$, $r = e^{-1/N}$, and $K(\theta) = \left|\frac{1}{H}\sum_{h=0}^{H-1} e^{i h \theta}\right|^2 \ge 0$.
-1. $F(r)^2 = (1 + o(1)) c N \log N \implies F(r^2) = (1 + o(1))\sqrt{\frac{c}{2} N \log N}$.
-2. Summation by parts yields $(1 - z) M(z) = -c z \log(1 - z) + O(1)$, hence $|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}$.
-3. Since $\widehat{K}(d) = \max(0, \frac{H - |d|}{H^2}) \ge 0$ and $K(\theta) \le \min(1, \frac{\pi^2}{H^2 \theta^2})$,
-   $$\frac{1}{2\pi}\int_{-\pi}^{\pi} |F(r e^{i\theta})|^2 K(\theta)\, d\theta \ge \frac{1}{H} F(r^2) = (1 + o(1))\frac{1}{H}\sqrt{\frac{c}{2} N \log N},$$
-   while $\frac{1}{2\pi}\int_{-\pi}^{\pi} |M(r e^{i\theta})| K(\theta)\, d\theta \ll (\log N)^2 = o(\frac{1}{H}\sqrt{N \log N})$.
-4. By $|E| \ge |F|^2 - |M|$, Cauchy–Schwarz against $K(\theta)\frac{d\theta}{2\pi}$, and Parseval,
-   $$\sum_{n=0}^{\infty} \left(\frac{1}{H}\sum_{h=0}^{H-1} e(n - h) r^{n - h}\right)^2 = \frac{1}{2\pi}\int |E|^2 K\, d\theta \ge \frac{(\frac{1}{2\pi}\int |E| K\, d\theta)^2}{\frac{1}{2\pi}\int K\, d\theta} \ge (1 - o(1)) \frac{c N \log N}{2 H}. \quad \blacksquare$$
+Let $`F(z) = \sum_{a \in A} z^a`$, $`M(z) = \sum_{n=1}^\infty (c \log n) z^n`$, $`E(z) = F(z)^2 - M(z)`$, $`r = e^{-1/N}`$, and $`K(\theta) = \left|\frac{1}{H}\sum_{h=0}^{H-1} e^{i h \theta}\right|^2 \ge 0`$.
 
-*Special cases:* $H = 1$ gives $\limsup |e(n)|/\sqrt{c\log n} \ge 1$ (Erdős–Sárközy); $H \asymp \sqrt{N}/(\log N)^2$ gives $\mathrm{RMS}(\sum_{h=0}^{H-1} e(n-h)) \gtrsim N^{1/4}(\log N)^{-1/2}$ (Erdős–Fuchs).
+**1.** $`F(r)^2 = (1 + o(1)) c N \log N \implies F(r^2) = (1 + o(1))\sqrt{\frac{c}{2} N \log N}`$.
+
+**2.** Summation by parts yields $`(1 - z) M(z) = -c z \log(1 - z) + O(1)`$, hence $`|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}`$.
+
+**3.** Since $`\widehat{K}(d) = \max(0, \frac{H - |d|}{H^2}) \ge 0`$ and $`K(\theta) \le \min(1, \frac{\pi^2}{H^2 \theta^2})`$,
+
+```math
+\frac{1}{2\pi}\int_{-\pi}^{\pi} |F(r e^{i\theta})|^2 K(\theta)\, d\theta \ge \frac{1}{H} F(r^2) = (1 + o(1))\frac{1}{H}\sqrt{\frac{c}{2} N \log N},
+```
+
+while $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |M(r e^{i\theta})| K(\theta)\, d\theta \ll (\log N)^2 = o(\frac{1}{H}\sqrt{N \log N})`$.
+
+**4.** By $`|E| \ge |F|^2 - |M|`$, Cauchy–Schwarz against $`K(\theta)\frac{d\theta}{2\pi}`$, and Parseval,
+
+```math
+\sum_{n=0}^{\infty} \left(\frac{1}{H}\sum_{h=0}^{H-1} e(n - h) r^{n - h}\right)^2 = \frac{1}{2\pi}\int |E|^2 K\, d\theta \ge \frac{(\frac{1}{2\pi}\int |E| K\, d\theta)^2}{\frac{1}{2\pi}\int K\, d\theta} \ge (1 - o(1)) \frac{c N \log N}{2 H}. \quad \blacksquare
+```
+
+*Special cases:* $`H = 1`$ gives $`\limsup |e(n)|/\sqrt{c\log n} \ge 1`$ (Erdős–Sárközy); $`H \asymp \sqrt{N}/(\log N)^2`$ gives $`\mathrm{RMS}(\sum_{h=0}^{H-1} e(n-h)) \gtrsim N^{1/4}(\log N)^{-1/2}`$ (Erdős–Fuchs).
 
 ---
 
 ## Theorem 4 (Rigorous No-Patching Barrier for Erdős's 1956 Random Model)
 
-**Theorem 4.** Fix $c > 0$ and let $A_0 \subseteq \mathbb{N}$ be the independent random subset with $\mathbb{P}(k \in A_0) = p_k := \min(1, \sqrt{\frac{c \log k}{\pi k}})$ ($k \ge 2$). Let $\delta_N \to 0$ satisfy $\delta_N \ge (\log N)^{-1/2}$. Almost surely, for all sufficiently large dyadic scales $N = 2^j$, every subset $A' \subseteq \mathbb{N}$ with $\max_{n \in [N/2, N]} |r_{A'}(n) - c \log n| \le \delta_N c \log n$ and $|A' \cap [1, N]| = O(\sqrt{N \log N})$ satisfies
-$$\left|(A' \triangle A_0) \cap [1, N]\right| \ge N^{\frac{1}{2} - (1 + o(1)) c \delta_N^2}.$$
+**Theorem 4.** Fix $`c > 0`$ and let $`A_0 \subseteq \mathbb{N}`$ be the independent random subset with $`\mathbb{P}(k \in A_0) = p_k := \min(1, \sqrt{\frac{c \log k}{\pi k}})`$ ($`k \ge 2`$). Let $`\delta_N \to 0`$ satisfy $`\delta_N \ge (\log N)^{-1/2}`$. Almost surely, for all sufficiently large dyadic scales $`N = 2^j`$, every subset $`A' \subseteq \mathbb{N}`$ with $`\max_{n \in [N/2, N]} |r_{A'}(n) - c \log n| \le \delta_N c \log n`$ and $`|A' \cap [1, N]| = O(\sqrt{N \log N})`$ satisfies
+
+```math
+\left|(A' \triangle A_0) \cap [1, N]\right| \ge N^{\frac{1}{2} - (1 + o(1)) c \delta_N^2}.
+```
 
 ### Proof
-Let $B_N := \{n \in [N/2, N] : r_{A_0}(n) > (1 + 2\delta_N) c \log n\}$ and $Z_N := |B_N|$.
-1. For each $n \in [N/2, N]$, $r_{A_0}(n) = 2 \sum_{k < n/2} X_k X_{n-k} + X_{n/2}$ is twice a sum of independent Bernoullis with mean $\frac{c}{2}\log n + O(1)$, so by Cramér's moderate-deviation lower bound $\mathbb{P}(n \in B_N) \ge N^{-(1+o(1))c\delta_N^2}$ and $\mathbb{E}[Z_N] \ge \frac{1}{2} N^{1 - (1+o(1))c\delta_N^2}$.
-2. By the Efron–Stein inequality, resampling $X_k$ changes $Z_N$ only with probability $2p_k(1-p_k)$ and by at most $1 + |A_0 \cap [1, N] \setminus \{k\}|$ (independent of $X_k, X_k'$), so $\mathrm{Var}(Z_N) \le \sum_{k=1}^N 2 p_k \cdot O(N \log N) = O(N^{3/2}(\log N)^{3/2})$.
-3. By Chebyshev + Borel–Cantelli over $N = 2^j$, almost surely $Z_N \ge \frac{1}{4} N^{1 - (1+o(1))c\delta_N^2}$ and $|A_0 \cap [1, N]| = O(\sqrt{N \log N})$ eventually.
-4. Let $S := (A' \triangle A_0) \cap [1, N]$. Summing $\delta_N c \log(N/2) \le |r_{A'}(n) - r_{A_0}(n)| \le 2(1_S * 1_{(A_0 \cup A') \cap [1, N]})(n)$ over $n \in B_N$ gives $\delta_N c \log(N/2) Z_N \le 2 |S| \cdot |(A_0 \cup A') \cap [1, N]|$, yielding $|S| \ge N^{\frac{1}{2} - (1+o(1))c\delta_N^2}$. $\blacksquare$
+Let $`B_N := \{n \in [N/2, N] : r_{A_0}(n) > (1 + 2\delta_N) c \log n\}`$ and $`Z_N := |B_N|`$.
+1. For each $`n \in [N/2, N]`$, $`r_{A_0}(n) = 2 \sum_{k < n/2} X_k X_{n-k} + X_{n/2}`$ is twice a sum of independent Bernoullis with mean $`\frac{c}{2}\log n + O(1)`$, so by Cramér's moderate-deviation lower bound $`\mathbb{P}(n \in B_N) \ge N^{-(1+o(1))c\delta_N^2}`$ and $`\mathbb{E}[Z_N] \ge \frac{1}{2} N^{1 - (1+o(1))c\delta_N^2}`$.
+2. By the Efron–Stein inequality, resampling $`X_k`$ changes $`Z_N`$ only with probability $`2p_k(1-p_k)`$ and by at most $`1 + |A_0 \cap [1, N] \setminus \{k\}|`$ (independent of $`X_k, X_k'`$), so $`\mathrm{Var}(Z_N) \le \sum_{k=1}^N 2 p_k \cdot O(N \log N) = O(N^{3/2}(\log N)^{3/2})`$.
+3. By Chebyshev + Borel–Cantelli over $`N = 2^j`$, almost surely $`Z_N \ge \frac{1}{4} N^{1 - (1+o(1))c\delta_N^2}`$ and $`|A_0 \cap [1, N]| = O(\sqrt{N \log N})`$ eventually.
+4. Let $`S := (A' \triangle A_0) \cap [1, N]`$. Summing $`\delta_N c \log(N/2) \le |r_{A'}(n) - r_{A_0}(n)| \le 2(1_S * 1_{(A_0 \cup A') \cap [1, N]})(n)`$ over $`n \in B_N`$ gives $`\delta_N c \log(N/2) Z_N \le 2 |S| \cdot |(A_0 \cup A') \cap [1, N]|`$, yielding $`|S| \ge N^{\frac{1}{2} - (1+o(1))c\delta_N^2}`$. $`\blacksquare`$
 
 ---
 
 ## Theorem 5 (Structural Obstructions to Naive Multi-Scale Gluing)
 
-**Proposition 5A (Cross-Term Inevitability).** Let $A \subseteq \mathbb{N}$ satisfy $|A \cap [x, 2x]| = (1 + o(1)) \alpha \sqrt{x \log x}$ ($\alpha > 0$) for all large $x$. For any partition $A = A_1 \cup A_2$ such that $A_1$ agrees with $A$ on $[0, X_0]$ and $A_2$ agrees with $A$ on $[X_2, \infty)$ ($X_0$ sufficiently large, $X_2 \ge 2 X_0$), there exists a scale $x \in [X_0/2, X_2]$ on which the cross-convolution $2(1_{A_1} * 1_{A_2})(n)$ has average at least $\frac{3}{32}\alpha^2 \log x$ over $n \in [2x, 6x]$.
+**Proposition 5A (Cross-Term Inevitability).** Let $`A \subseteq \mathbb{N}`$ satisfy $`|A \cap [x, 2x]| = (1 + o(1)) \alpha \sqrt{x \log x}`$ ($`\alpha > 0`$) for all large $`x`$. For any partition $`A = A_1 \cup A_2`$ such that $`A_1`$ agrees with $`A`$ on $`[0, X_0]`$ and $`A_2`$ agrees with $`A`$ on $`[X_2, \infty)`$ ($`X_0`$ sufficiently large, $`X_2 \ge 2 X_0`$), there exists a scale $`x \in [X_0/2, X_2]`$ on which the cross-convolution $`2(1_{A_1} * 1_{A_2})(n)`$ has average at least $`\frac{3}{32}\alpha^2 \log x`$ over $`n \in [2x, 6x]`$.
 
-*Proof.* Set $\phi_1(x) := |A_1 \cap [x, 2x]| / |A \cap [x, 2x]| \in [0, 1]$ and $\phi_2(x) := 1 - \phi_1(x)$. Since $\phi_1(X_0/2) = 1$ and $\phi_1(X_2) = 0$, consider the sequence $x_j = 2^j (X_0/2)$ up to $X_2$:
-- If some $x_j$ satisfies $\phi_1(x_j) \in [1/4, 3/4]$, then $\sum_{n \in [2x_j, 4x_j]} 2(1_{A_1} * 1_{A_2})(n) \ge 2 |A_1 \cap [x_j, 2x_j]| \cdot |A_2 \cap [x_j, 2x_j]| \ge \frac{3}{8} |A \cap [x_j, 2x_j]|^2$, giving average $\ge \frac{3}{16} \alpha^2 (1 - o(1)) \log x_j$ on $[2x_j, 4x_j]$ (and $\ge \frac{3}{32}\alpha^2 \log x_j$ on $[2x_j, 6x_j]$).
-- Otherwise, there exists $j$ with $\phi_1(x_j) > 3/4$ and $\phi_1(2 x_j) < 1/4$ (so $\phi_2(2 x_j) > 3/4$). Then $\sum_{n \in [3 x_j, 6 x_j]} 2(1_{A_1} * 1_{A_2})(n) \ge 2 |A_1 \cap [x_j, 2x_j]| \cdot |A_2 \cap [2x_j, 4x_j]| \ge \frac{9}{8} |A \cap [x_j, 2x_j]| \cdot |A \cap [2x_j, 4x_j]|$, giving average $\ge \frac{9\sqrt{2}}{32} \alpha^2 (1 - o(1)) \log x_j$ on $[2 x_j, 6 x_j]$. $\blacksquare$
+*Proof.* Set $`\phi_1(x) := |A_1 \cap [x, 2x]| / |A \cap [x, 2x]| \in [0, 1]`$ and $`\phi_2(x) := 1 - \phi_1(x)`$. Since $`\phi_1(X_0/2) = 1`$ and $`\phi_1(X_2) = 0`$, consider the sequence $`x_j = 2^j (X_0/2)`$ up to $`X_2`$:
+- If some $`x_j`$ satisfies $`\phi_1(x_j) \in [1/4, 3/4]`$, then $`\sum_{n \in [2x_j, 4x_j]} 2(1_{A_1} * 1_{A_2})(n) \ge 2 |A_1 \cap [x_j, 2x_j]| \cdot |A_2 \cap [x_j, 2x_j]| \ge \frac{3}{8} |A \cap [x_j, 2x_j]|^2`$, giving average $`\ge \frac{3}{16} \alpha^2 (1 - o(1)) \log x_j`$ on $`[2x_j, 4x_j]`$ (and $`\ge \frac{3}{32}\alpha^2 \log x_j`$ on $`[2x_j, 6x_j]`$).
+- Otherwise, there exists $`j`$ with $`\phi_1(x_j) > 3/4`$ and $`\phi_1(2 x_j) < 1/4`$ (so $`\phi_2(2 x_j) > 3/4`$). Then $`\sum_{n \in [3 x_j, 6 x_j]} 2(1_{A_1} * 1_{A_2})(n) \ge 2 |A_1 \cap [x_j, 2x_j]| \cdot |A_2 \cap [2x_j, 4x_j]| \ge \frac{9}{8} |A \cap [x_j, 2x_j]| \cdot |A \cap [2x_j, 4x_j]|`$, giving average $`\ge \frac{9\sqrt{2}}{32} \alpha^2 (1 - o(1)) \log x_j`$ on $`[2 x_j, 6 x_j]`$. $`\blacksquare`$
 
-**Proposition 5B (Impossibility for Infinite Mixed-Radix Product Sets).** Let $Q_1, Q_2, \dots \ge 2$ be integers, $P_0 := 1$, $P_r := \prod_{j=1}^r Q_j$, and let $A = \{\sum_{r=0}^\infty a_r P_r : a_r \in S_r \text{ finitely nonzero}\}$ with $0 \in S_r \subseteq [0, Q_{r+1} - 1]$ for all $r$. Then $A$ cannot satisfy $\lim_{n\to\infty} r_A(n)/\log n = c > 0$.
+**Proposition 5B (Impossibility for Infinite Mixed-Radix Product Sets).** Let $`Q_1, Q_2, \dots \ge 2`$ be integers, $`P_0 := 1`$, $`P_r := \prod_{j=1}^r Q_j`$, and let $`A = \{\sum_{r=0}^\infty a_r P_r : a_r \in S_r \text{ finitely nonzero}\}`$ with $`0 \in S_r \subseteq [0, Q_{r+1} - 1]`$ for all $`r`$. Then $`A`$ cannot satisfy $`\lim_{n\to\infty} r_A(n)/\log n = c > 0`$.
 
-*Proof.* Suppose $r_A(n) \sim c \log n$. For each $K \ge 1$, set $A_K := A \cap [0, P_K - 1]$. For any $u \in [0, P_K - 1]$, writing $n = P_K + u$, any representation $a + b = P_K + u$ with $a, b \in A$ has $a, b < P_{K+1}$ and $K$-th digits $(a_K, b_K) \in S_K^2$ satisfying $a_K + b_K + c_K = 1$, where $c_K \in \{0, 1\}$ is the carry out of the lower $K$ digits. Since $0 \in S_K$, we have $r_{S_K}(0) = 1$, while $r_{S_K}(1) = 2$ if $1 \in S_K$ and $r_{S_K}(1) = 0$ if $1 \notin S_K$. Hence for every $u \in [0, P_K - 1]$,
-$$r_A(P_K + u) = r_{S_K}(1)\, r_{A_K}(u) + r_{S_K}(0)\, r_{A_K}(P_K + u) = r_{S_K}(1)\, r_A(u) + r_{A_K}(P_K + u).$$
-- If $1 \in S_K$, taking $u = \lfloor P_K / 2 \rfloor$ gives $r_A(P_K + u) \ge 2 r_A(u) = (2 + o(1)) c \log P_K$, contradicting $r_A(P_K + u) = (1 + o(1)) c \log(P_K + u) = (1 + o(1)) c \log P_K$ for large $K$.
-- If $1 \notin S_K$, then $r_{S_K}(1) = 0$; taking $u = P_K - 1$ gives $r_A(2 P_K - 1) = r_{A_K}(2 P_K - 1) = 0$ (since $A_K \subseteq [0, P_K - 1]$ implies $A_K + A_K \subseteq [0, 2 P_K - 2]$), contradicting $r_A(2 P_K - 1) \sim c \log(2 P_K - 1) > 0$.
+*Proof.* Suppose $`r_A(n) \sim c \log n`$. For each $`K \ge 1`$, set $`A_K := A \cap [0, P_K - 1]`$. For any $`u \in [0, P_K - 1]`$, writing $`n = P_K + u`$, any representation $`a + b = P_K + u`$ with $`a, b \in A`$ has $`a, b < P_{K+1}`$ and $`K`$-th digits $`(a_K, b_K) \in S_K^2`$ satisfying $`a_K + b_K + c_K = 1`$, where $`c_K \in \{0, 1\}`$ is the carry out of the lower $`K`$ digits. Since $`0 \in S_K`$, we have $`r_{S_K}(0) = 1`$, while $`r_{S_K}(1) = 2`$ if $`1 \in S_K`$ and $`r_{S_K}(1) = 0`$ if $`1 \notin S_K`$. Hence for every $`u \in [0, P_K - 1]`$,
 
-Thus $1 \in S_K$ and $1 \notin S_K$ both fail for all sufficiently large $K$, a contradiction. $\blacksquare$
+```math
+r_A(P_K + u) = r_{S_K}(1)\, r_{A_K}(u) + r_{S_K}(0)\, r_{A_K}(P_K + u) = r_{S_K}(1)\, r_A(u) + r_{A_K}(P_K + u).
+```
 
-**Proposition 5C (Modular Equidistribution & Impossibility of Multiplicative Self-Similarity $q A \subseteq A$).** Suppose $A \subseteq \mathbb{N}$ satisfies $\lim_{n\to\infty} r_A(n)/\log n = c > 0$. Then:
-1. For every integer $q \ge 2$ and every residue class $b \in \{0, 1, \dots, q - 1\}$,
-   $$\big|A \cap [0, N] \cap (q\mathbb{N} + b)\big| = \left(\frac{1}{q} + o(1)\right) |A \cap [0, N]| \qquad (N \to \infty).$$
-2. For every integer $q \ge 2$, $\limsup_{N \to \infty} \frac{|A \cap (q A) \cap [0, N]|}{|A \cap [0, N/q]|} \le \frac{1}{\sqrt{q}} < 1$. In particular, no solution $A$ to Erdős Problem #66 can satisfy $q A \subseteq A$ for any integer $q \ge 2$.
+- If $`1 \in S_K`$, taking $`u = \lfloor P_K / 2 \rfloor`$ gives $`r_A(P_K + u) \ge 2 r_A(u) = (2 + o(1)) c \log P_K`$, contradicting $`r_A(P_K + u) = (1 + o(1)) c \log(P_K + u) = (1 + o(1)) c \log P_K`$ for large $`K`$.
+- If $`1 \notin S_K`$, then $`r_{S_K}(1) = 0`$; taking $`u = P_K - 1`$ gives $`r_A(2 P_K - 1) = r_{A_K}(2 P_K - 1) = 0`$ (since $`A_K \subseteq [0, P_K - 1]`$ implies $`A_K + A_K \subseteq [0, 2 P_K - 2]`$), contradicting $`r_A(2 P_K - 1) \sim c \log(2 P_K - 1) > 0`$.
 
-*Proof.* Let $F(z) = \sum_{a \in A} z^a$, $M(z) = \sum_{n=1}^\infty (c \log n) z^n$, $E(z) = F(z)^2 - M(z) = \sum_{n=0}^\infty e(n) z^n$, and $r = e^{-1/N}$. For any fixed $\theta \in (0, 2\pi)$:
-- Summation by parts gives $|M(r e^{i\theta})| \ll \frac{\log N}{|1 - r e^{i\theta}|} \ll_\theta \log N$.
-- Because $e(n) = o(\log n)$, $|E(r e^{i\theta})| \le \sum_{n=0}^\infty |e(n)| r^n = o(N \log N)$.
+Thus $`1 \in S_K`$ and $`1 \notin S_K`$ both fail for all sufficiently large $`K`$, a contradiction. $`\blacksquare`$
 
-Hence $|F(r e^{i\theta})|^2 = |F(r e^{i\theta})^2| = o(N \log N)$, i.e., $|F(r e^{i\theta})| = o(F(r))$ for every $\theta \in (0, 2\pi)$. Applying discrete Fourier inversion at the $q$-th roots of unity yields
-$$F_{q, b}(r) := \sum_{\substack{a \in A \\ a \equiv b \pmod q}} r^a = \frac{1}{q} \sum_{j=0}^{q-1} e^{-2\pi i j b / q} F(r e^{2\pi i j / q}) = \left(\frac{1}{q} + o(1)\right) F(r).$$
-Since $1_{A \cap (q\mathbb{N} + b)} \ge 0$ and $F(r) \sim \sqrt{c N \log N}$ is regularly varying, Karamata's Tauberian theorem gives $|A \cap [0, N] \cap (q\mathbb{N} + b)| = (\frac{1}{q} + o(1)) |A \cap [0, N]|$. Finally, since $A \cap (q A) \subseteq A \cap q\mathbb{N}$ and $|A \cap [0, N/q]| = (q^{-1/2} + o(1)) |A \cap [0, N]|$, we obtain
-$$\limsup_{N \to \infty} \frac{|A \cap (q A) \cap [0, N]|}{|A \cap [0, N/q]|} \le \lim_{N \to \infty} \frac{|A \cap [0, N] \cap q\mathbb{N}|}{|A \cap [0, N/q]|} = \frac{1/q}{1/\sqrt{q}} = \frac{1}{\sqrt{q}} < 1. \quad \blacksquare$$
+**Proposition 5C (Modular Equidistribution & Impossibility of Multiplicative Self-Similarity $`q A \subseteq A`$).** Suppose $`A \subseteq \mathbb{N}`$ satisfies $`\lim_{n\to\infty} r_A(n)/\log n = c > 0`$. Then:
+
+**1.** For every integer $`q \ge 2`$ and every residue class $`b \in \{0, 1, \dots, q - 1\}`$,
+
+```math
+\big|A \cap [0, N] \cap (q\mathbb{N} + b)\big| = \left(\frac{1}{q} + o(1)\right) |A \cap [0, N]| \qquad (N \to \infty).
+```
+
+**2.** For every integer $`q \ge 2`$, $`\limsup_{N \to \infty} \frac{|A \cap (q A) \cap [0, N]|}{|A \cap [0, N/q]|} \le \frac{1}{\sqrt{q}} < 1`$. In particular, no solution $`A`$ to Erdős Problem #66 can satisfy $`q A \subseteq A`$ for any integer $`q \ge 2`$.
+
+*Proof.* Let $`F(z) = \sum_{a \in A} z^a`$, $`M(z) = \sum_{n=1}^\infty (c \log n) z^n`$, $`E(z) = F(z)^2 - M(z) = \sum_{n=0}^\infty e(n) z^n`$, and $`r = e^{-1/N}`$. For any fixed $`\theta \in (0, 2\pi)`$:
+- Summation by parts gives $`|M(r e^{i\theta})| \ll \frac{\log N}{|1 - r e^{i\theta}|} \ll_\theta \log N`$.
+- Because $`e(n) = o(\log n)`$, $`|E(r e^{i\theta})| \le \sum_{n=0}^\infty |e(n)| r^n = o(N \log N)`$.
+
+Hence $`|F(r e^{i\theta})|^2 = |F(r e^{i\theta})^2| = o(N \log N)`$, i.e., $`|F(r e^{i\theta})| = o(F(r))`$ for every $`\theta \in (0, 2\pi)`$. Applying discrete Fourier inversion at the $`q`$-th roots of unity yields
+
+```math
+F_{q, b}(r) := \sum_{\substack{a \in A \\ a \equiv b \pmod q}} r^a = \frac{1}{q} \sum_{j=0}^{q-1} e^{-2\pi i j b / q} F(r e^{2\pi i j / q}) = \left(\frac{1}{q} + o(1)\right) F(r).
+```
+
+Since $`1_{A \cap (q\mathbb{N} + b)} \ge 0`$ and $`F(r) \sim \sqrt{c N \log N}`$ is regularly varying, Karamata's Tauberian theorem gives $`|A \cap [0, N] \cap (q\mathbb{N} + b)| = (\frac{1}{q} + o(1)) |A \cap [0, N]|`$. Finally, since $`A \cap (q A) \subseteq A \cap q\mathbb{N}`$ and $`|A \cap [0, N/q]| = (q^{-1/2} + o(1)) |A \cap [0, N]|`$, we obtain
+
+```math
+\limsup_{N \to \infty} \frac{|A \cap (q A) \cap [0, N]|}{|A \cap [0, N/q]|} \le \lim_{N \to \infty} \frac{|A \cap [0, N] \cap q\mathbb{N}|}{|A \cap [0, N/q]|} = \frac{1/q}{1/\sqrt{q}} = \frac{1}{\sqrt{q}} < 1. \quad \blacksquare
+```
 
 ---
 
 ## Theorem 6 (Full Natural-Density-1 Deterministic Self-Convolution Convergence via Badly Approximable 2D Kronecker Geometry)
 
-A completely non-modular, infinite-scale mechanism bypasses the single-prime wall of Theorems 1–2D by embedding $\mathbb{N}$ into the 2-torus $\mathbb{T}^2$ via a simultaneously and individually badly approximable pair $(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})$, combining Minkowski box-covering / 3D Poisson summation with coprime two-digit Chinese Remainder Theorem transitions.
+A completely non-modular, infinite-scale mechanism bypasses the single-prime wall of Theorems 1–2D by embedding $`\mathbb{N}`$ into the 2-torus $`\mathbb{T}^2`$ via a simultaneously and individually badly approximable pair $`(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})`$, combining Minkowski box-covering / 3D Poisson summation with coprime two-digit Chinese Remainder Theorem transitions.
 
 ### Lemma 6.1 (Rectangular-Box Small-Box Counting for Dually Badly Approximable Pairs)
 
-Let $(\alpha, \beta) \in \mathbb{R}^2$ satisfy the dual simultaneous Diophantine lower bound
-$$|m_0 - \alpha m_1 - \beta m_2| \cdot \max(1, |m_1|, |m_2|)^2 \ge c_0 > 0 \qquad \forall\, (m_0, m_1, m_2) \in \mathbb{Z}^3 \setminus \{(0, 0, 0)\}.$$
-(By Khintchine's transference principle, this holds if and only if $(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2)$, i.e., $\inf_{h \ge 1} h^{1/2}\max(\|h\alpha\|, \|h\beta\|) > 0$. Explicit examples are given by any integral basis $\{1, \alpha, \beta\}$ of a totally real cubic field, such as $\alpha = 2\cos(2\pi/7), \beta = \alpha^2$.) Then for any integers $q, K_{\mathrm{len}} \ge 1$, any $\delta_1, \delta_2 \in (0, 1/4)$, and any $(x_0, y_0) \in \mathbb{R}^2$, setting $L := K_{\mathrm{len}} \delta_1 \delta_2$ and $\kappa := \max(\delta_1/\delta_2, \delta_2/\delta_1) \ge 1$, the count
-$$N_{\mathrm{box}} := \Big|\big\{ k \in \{1, \dots, K_{\mathrm{len}}\} \;:\; \|k q \alpha - x_0\| \le \tfrac{1}{2}\delta_2 \;\text{ and }\; \|k q \beta - y_0\| \le \tfrac{1}{2}\delta_1 \big\}\Big|$$
-satisfies (with implied constants depending only on $c_0$):
-1. **(Two-sided asymptotic — zero linear-$\kappa$ penalty):**
-   $$\left| N_{\mathrm{box}} - L \right| \ll q \sqrt{\kappa} \sqrt{L + 2} \, \log(2 + L) + q^2 \big(\log(2 + q \kappa (L + 2))\big)^3.$$
-2. **(One-sided $\log$-free upper bound — valid for arbitrarily small $L > 0$ and extreme $\kappa \gg 1$):**
-   $$N_{\mathrm{box}} \ll L + q \sqrt{\kappa L} + q^2 \qquad \Big(\text{note } \sqrt{\kappa L} = \sqrt{K_{\mathrm{len}}}\max(\delta_1, \delta_2)\Big).$$
+Let $`(\alpha, \beta) \in \mathbb{R}^2`$ satisfy the dual simultaneous Diophantine lower bound
+
+```math
+|m_0 - \alpha m_1 - \beta m_2| \cdot \max(1, |m_1|, |m_2|)^2 \ge c_0 > 0 \qquad \forall\, (m_0, m_1, m_2) \in \mathbb{Z}^3 \setminus \{(0, 0, 0)\}.
+```
+
+(By Khintchine's transference principle, this holds if and only if $`(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2)`$, i.e., $`\inf_{h \ge 1} h^{1/2}\max(\|h\alpha\|, \|h\beta\|) > 0`$. Explicit examples are given by any integral basis $`\{1, \alpha, \beta\}`$ of a totally real cubic field, such as $`\alpha = 2\cos(2\pi/7), \beta = \alpha^2`$.) Then for any integers $`q, K_{\mathrm{len}} \ge 1`$, any $`\delta_1, \delta_2 \in (0, 1/4)`$, and any $`(x_0, y_0) \in \mathbb{R}^2`$, setting $`L := K_{\mathrm{len}} \delta_1 \delta_2`$ and $`\kappa := \max(\delta_1/\delta_2, \delta_2/\delta_1) \ge 1`$, the count
+
+```math
+N_{\mathrm{box}} := \Big|\big\{ k \in \{1, \dots, K_{\mathrm{len}}\} \;:\; \|k q \alpha - x_0\| \le \tfrac{1}{2}\delta_2 \;\text{ and }\; \|k q \beta - y_0\| \le \tfrac{1}{2}\delta_1 \big\}\Big|
+```
+
+satisfies (with implied constants depending only on $`c_0`$):
+
+**1. (Two-sided asymptotic — zero linear-$`\kappa`$ penalty):**
+
+```math
+\left| N_{\mathrm{box}} - L \right| \ll q \sqrt{\kappa} \sqrt{L + 2} \, \log(2 + L) + q^2 \big(\log(2 + q \kappa (L + 2))\big)^3.
+```
+
+**2. (One-sided $`\log`$-free upper bound — valid for arbitrarily small $`L > 0`$ and extreme $`\kappa \gg 1`$):**
+
+```math
+N_{\mathrm{box}} \ll L + q \sqrt{\kappa L} + q^2 \qquad \Big(\text{note } \sqrt{\kappa L} = \sqrt{K_{\mathrm{len}}}\max(\delta_1, \delta_2)\Big).
+```
 
 #### Proof of Lemma 6.1
-By symmetry between $\alpha, \beta$ assume $\delta_1 \ge \delta_2$ (so $\kappa = \delta_1 / \delta_2 \ge 1$). Consider the unimodular lattice $\Lambda_q := \{(k,\; k q \alpha - m_1,\; k q \beta - m_2) : k, m_1, m_2 \in \mathbb{Z}\} \subset \mathbb{R}^3$ and rescaling $g := \mathrm{diag}(\delta_1 \delta_2,\; \delta_2^{-1},\; \delta_1^{-1})$ ($\det g = 1$). Then $N_{\mathrm{box}}$ counts points of $g \Lambda_q + w$ inside $[0, L] \times [0, 1]^2$ for a shift $w \in \mathbb{R}^3$. The dual lattice $g^{-1} \Lambda_q^*$ consists of
-$$u = \big(u_1, u_2, u_3\big) = \Big((\delta_1 \delta_2)^{-1}(m_0 - q \alpha m_1 - q \beta m_2),\;\; \delta_2 m_1,\;\; \delta_1 m_2\Big), \qquad m_0, m_1, m_2 \in \mathbb{Z}.$$
+By symmetry between $`\alpha, \beta`$ assume $`\delta_1 \ge \delta_2`$ (so $`\kappa = \delta_1 / \delta_2 \ge 1`$). Consider the unimodular lattice $`\Lambda_q := \{(k,\; k q \alpha - m_1,\; k q \beta - m_2) : k, m_1, m_2 \in \mathbb{Z}\} \subset \mathbb{R}^3`$ and rescaling $`g := \mathrm{diag}(\delta_1 \delta_2,\; \delta_2^{-1},\; \delta_1^{-1})`$ ($`\det g = 1`$). Then $`N_{\mathrm{box}}`$ counts points of $`g \Lambda_q + w`$ inside $`[0, L] \times [0, 1]^2`$ for a shift $`w \in \mathbb{R}^3`$. The dual lattice $`g^{-1} \Lambda_q^*`$ consists of
 
-**Rectangular-box Minkowski uniqueness (eliminating $\kappa$ from the volume):** For any $\lambda \in (0, (\delta_1\delta_2)^{-1})$, define the **rectangular** box side lengths
-$$S_2 \;:=\; \frac{1}{2 q}\sqrt{\frac{c_0}{\kappa \lambda}}, \qquad S_3 \;:=\; \frac{1}{2 q}\sqrt{\frac{c_0 \kappa}{\lambda}}, \qquad \text{so that } S_2 S_3 \;=\; \frac{c_0}{4 q^2 \lambda}$$
-is **completely independent of $\kappa$**. Any box of size $\lambda \times S_2 \times S_3$ contains at most one point of $g^{-1}\Lambda_q^*$: if $u \neq u'$ both lie in such a box, their difference $w = u - u'$ satisfies $|w_1| \le \lambda$, $|m_1| = |w_2|/\delta_2 \le S_2/\delta_2 = \frac{1}{2q}\sqrt{\frac{c_0}{\delta_1\delta_2\lambda}}$, and $|m_2| = |w_3|/\delta_1 \le S_3/\delta_1 = \frac{1}{2q}\sqrt{\frac{c_0}{\delta_1\delta_2\lambda}}$. If $(m_1, m_2) \neq (0, 0)$, then $|m_0 - q\alpha m_1 - q\beta m_2| \max(|m_1|, |m_2|)^2 \le (\delta_1\delta_2\lambda)\frac{c_0}{4 q^2 \delta_1\delta_2\lambda} = \frac{c_0}{4 q^2} < \frac{c_0}{q^2}$, contradicting the dual $\mathbf{Bad}(1/2, 1/2)$ bound; if $(m_1, m_2) = (0, 0)$ and $m_0 \neq 0$, then $|w_1| = |m_0|/(\delta_1\delta_2) \ge (\delta_1\delta_2)^{-1} > \lambda$, contradiction. Consequently, for any dyadic $\lambda < (\delta_1\delta_2)^{-1}$ and $R_2, R_3 \in \{1, 2, 4, \dots\}$, no nonzero point exists below $\lambda_{\min} := \frac{c_0}{q^2 \max(\kappa R_2^2, \kappa^{-1} R_3^2)}$ (equivalently $\max(R_2/S_2, R_3/S_3) \ge 2$), and covering $\{|u_1| \in (\lambda/2, \lambda], |u_2| \le R_2, |u_3| \le R_3\}$ by $(1 + 2 R_2/S_2)(1 + 2 R_3/S_3)$ boxes bounds the point count in each dyadic shell by
-$$O\!\left(q \sqrt{\kappa}\, \lambda^{1/2} R_2 \;+\; \frac{q}{\sqrt{\kappa}}\, \lambda^{1/2} R_3 \;+\; q^2 \lambda R_2 R_3\right).$$
+```math
+u = \big(u_1, u_2, u_3\big) = \Big((\delta_1 \delta_2)^{-1}(m_0 - q \alpha m_1 - q \beta m_2),\;\; \delta_2 m_1,\;\; \delta_1 m_2\Big), \qquad m_0, m_1, m_2 \in \mathbb{Z}.
+```
 
-Fix $\rho \in C_c^\infty([-1/2, 1/2])$ with $\rho \ge 0$, $\int \rho = 1$, and $|\widehat{\rho}(\xi)| \ll (1 + |\xi|)^{-10}$.
-- **Proof of (1) (Two-sided):** Set $\eta := \min(1/4,\; (L + 2)^{-1/2})$ and $\rho_\eta(t) := \eta^{-1}\rho(t/\eta)$, and sandwich $\mathbf{1}_{[0, L] \times [0, 1]^2}$ between $\psi_L^\pm(z) \phi_\eta^\pm(y, x)$, where $\psi_L^+ = \mathbf{1}_{[-1, L+1]} * \rho$, $\psi_L^- = \mathbf{1}_{[1, L-1]} * \rho$ ($0$ if $L < 2$), $\phi_\eta^+ = \mathbf{1}_{[-\eta, 1+\eta]^2} * \rho_\eta^{\otimes 2}$, and $\phi_\eta^- = \mathbf{1}_{[\eta, 1-\eta]^2} * \rho_\eta^{\otimes 2}$. Their integrals are $L + O(\sqrt{L + 2})$ and $|\widehat{\psi_L^\pm}(u_1)| \ll \min(L + 2, |u_1|^{-1}) (1 + |u_1|)^{-10}$, $|\widehat{\phi_\eta^\pm}(u_2, u_3)| \ll (1 + |u_2|)^{-1}(1 + |u_3|)^{-1}(1 + \eta |u_2|)^{-10}(1 + \eta |u_3|)^{-10}$. Applying Poisson summation on $g\Lambda_q + w$: $u = 0$ gives $L + O(\sqrt{L + 2})$; $m_1 = m_2 = 0, m_0 \neq 0$ and $|u_1| \ge (\delta_1\delta_2)^{-1}$ contribute $O(1)$; for $\lambda < (\delta_1\delta_2)^{-1}$, summing the rectangular shell count against $|\widehat{\psi_L^\pm} \widehat{\phi_\eta^\pm}|$ gives $O(q \sqrt{\kappa} \sqrt{L + 2}\log(2 + L))$ from the $\lambda^{1/2}$ terms and $O(q^2 (\log(2 + q\kappa(L + 2)))^3)$ from the $\kappa$-free $q^2 \lambda R_2 R_3$ term.
-- **Proof of (2) (One-sided $\log$-free upper bound):** Scale $\psi_L^+ := \mathbf{1}_{[-L, 2L]} * \rho_L$ ($\rho_L(t) := L^{-1}\rho(t/L)$) and keep constant width $\phi^+(y, x) := (\mathbf{1}_{[-1/2, 3/2]} * \rho)(y)(\mathbf{1}_{[-1/2, 3/2]} * \rho)(x)$. Then $\psi_L^+ \phi^+ \ge \mathbf{1}_{[0, L]\times [0, 1]^2}$, $\iiint \psi_L^+ \phi^+ = 12 L$, $|\widehat{\psi_L^+}(u_1)| \ll L(1 + L|u_1|)^{-10}$, and $|\widehat{\phi^+}(u_2, u_3)| \ll (1 + |u_2|)^{-10}(1 + |u_3|)^{-10}$. By Poisson summation: $u = 0$ gives $12 L$; since $L/(\delta_1\delta_2) = K_{\mathrm{len}} \ge 1$, the terms $m_1 = m_2 = 0, m_0 \neq 0$ contribute $O(L K_{\mathrm{len}}^{-10}) = O(L)$ and $|u_1| \ge (\delta_1\delta_2)^{-1}$ (where each dyadic shell has $\le (1 + 2R_2/\delta_2)(1 + 2R_3/\delta_1)(3\lambda\delta_1\delta_2) \le 27\lambda R_2 R_3$ points) contributes $O(K_{\mathrm{len}}^{-9}) = O(1)$; for $\lambda < (\delta_1\delta_2)^{-1}$, the rapid decay $R_2^{-10} R_3^{-10}$ sums to $O(1)$ over $R_2, R_3$ with zero $\log$ factors, while $\sum_{\lambda \text{ dyadic}} L(1 + L\lambda)^{-10}\lambda^{1/2} \ll \sqrt{L}$ and $\sum_{\lambda \text{ dyadic}} L(1 + L\lambda)^{-10}\lambda \ll 1$, yielding $N_{\mathrm{box}} \ll L + q\sqrt{\kappa L} + q^2$. (Verified across $\kappa \le 10{,}000$ in `verify_lemma6_1_sharp.py`.) $\blacksquare$
+**Rectangular-box Minkowski uniqueness (eliminating $`\kappa`$ from the volume):** For any $`\lambda \in (0, (\delta_1\delta_2)^{-1})`$, define the **rectangular** box side lengths
 
-### Theorem 6 (Full Natural-Density-1 Convergence for Pure Self-Convolution $1_S * 1_S$ in $\mathbb{N}$)
+```math
+S_2 \;:=\; \frac{1}{2 q}\sqrt{\frac{c_0}{\kappa \lambda}}, \qquad S_3 \;:=\; \frac{1}{2 q}\sqrt{\frac{c_0 \kappa}{\lambda}}, \qquad \text{so that } S_2 S_3 \;=\; \frac{c_0}{4 q^2 \lambda}
+```
 
-**Theorem 6.** For every real constant $c > 0$, there exists an infinite subset $S \subseteq \mathbb{N}$ and a subset $E \subseteq \mathbb{N}$ of **full natural asymptotic density**
-$$d(E) := \lim_{N \to \infty} \frac{|E \cap [1, N]|}{N} = 1$$
+is **completely independent of $`\kappa`$**. Any box of size $`\lambda \times S_2 \times S_3`$ contains at most one point of $`g^{-1}\Lambda_q^*`$: if $`u \neq u'`$ both lie in such a box, their difference $`w = u - u'`$ satisfies $`|w_1| \le \lambda`$, $`|m_1| = |w_2|/\delta_2 \le S_2/\delta_2 = \frac{1}{2q}\sqrt{\frac{c_0}{\delta_1\delta_2\lambda}}`$, and $`|m_2| = |w_3|/\delta_1 \le S_3/\delta_1 = \frac{1}{2q}\sqrt{\frac{c_0}{\delta_1\delta_2\lambda}}`$. If $`(m_1, m_2) \neq (0, 0)`$, then $`|m_0 - q\alpha m_1 - q\beta m_2| \max(|m_1|, |m_2|)^2 \le (\delta_1\delta_2\lambda)\frac{c_0}{4 q^2 \delta_1\delta_2\lambda} = \frac{c_0}{4 q^2} < \frac{c_0}{q^2}`$, contradicting the dual $`\mathbf{Bad}(1/2, 1/2)`$ bound; if $`(m_1, m_2) = (0, 0)`$ and $`m_0 \neq 0`$, then $`|w_1| = |m_0|/(\delta_1\delta_2) \ge (\delta_1\delta_2)^{-1} > \lambda`$, contradiction. Consequently, for any dyadic $`\lambda < (\delta_1\delta_2)^{-1}`$ and $`R_2, R_3 \in \{1, 2, 4, \dots\}`$, no nonzero point exists below $`\lambda_{\min} := \frac{c_0}{q^2 \max(\kappa R_2^2, \kappa^{-1} R_3^2)}`$ (equivalently $`\max(R_2/S_2, R_3/S_3) \ge 2`$), and covering $`\{|u_1| \in (\lambda/2, \lambda], |u_2| \le R_2, |u_3| \le R_3\}`$ by $`(1 + 2 R_2/S_2)(1 + 2 R_3/S_3)`$ boxes bounds the point count in each dyadic shell by
+
+```math
+O\!\left(q \sqrt{\kappa}\, \lambda^{1/2} R_2 \;+\; \frac{q}{\sqrt{\kappa}}\, \lambda^{1/2} R_3 \;+\; q^2 \lambda R_2 R_3\right).
+```
+
+Fix $`\rho \in C_c^\infty([-1/2, 1/2])`$ with $`\rho \ge 0`$, $`\int \rho = 1`$, and $`|\widehat{\rho}(\xi)| \ll (1 + |\xi|)^{-10}`$.
+- **Proof of (1) (Two-sided):** Set $`\eta := \min(1/4,\; (L + 2)^{-1/2})`$ and $`\rho_\eta(t) := \eta^{-1}\rho(t/\eta)`$, and sandwich $`\mathbf{1}_{[0, L] \times [0, 1]^2}`$ between $`\psi_L^\pm(z) \phi_\eta^\pm(y, x)`$, where $`\psi_L^+ = \mathbf{1}_{[-1, L+1]} * \rho`$, $`\psi_L^- = \mathbf{1}_{[1, L-1]} * \rho`$ ($`0`$ if $`L < 2`$), $`\phi_\eta^+ = \mathbf{1}_{[-\eta, 1+\eta]^2} * \rho_\eta^{\otimes 2}`$, and $`\phi_\eta^- = \mathbf{1}_{[\eta, 1-\eta]^2} * \rho_\eta^{\otimes 2}`$. Their integrals are $`L + O(\sqrt{L + 2})`$ and $`|\widehat{\psi_L^\pm}(u_1)| \ll \min(L + 2, |u_1|^{-1}) (1 + |u_1|)^{-10}`$, $`|\widehat{\phi_\eta^\pm}(u_2, u_3)| \ll (1 + |u_2|)^{-1}(1 + |u_3|)^{-1}(1 + \eta |u_2|)^{-10}(1 + \eta |u_3|)^{-10}`$. Applying Poisson summation on $`g\Lambda_q + w`$: $`u = 0`$ gives $`L + O(\sqrt{L + 2})`$; $`m_1 = m_2 = 0, m_0 \neq 0`$ and $`|u_1| \ge (\delta_1\delta_2)^{-1}`$ contribute $`O(1)`$; for $`\lambda < (\delta_1\delta_2)^{-1}`$, summing the rectangular shell count against $`|\widehat{\psi_L^\pm} \widehat{\phi_\eta^\pm}|`$ gives $`O(q \sqrt{\kappa} \sqrt{L + 2}\log(2 + L))`$ from the $`\lambda^{1/2}`$ terms and $`O(q^2 (\log(2 + q\kappa(L + 2)))^3)`$ from the $`\kappa`$-free $`q^2 \lambda R_2 R_3`$ term.
+- **Proof of (2) (One-sided $`\log`$-free upper bound):** Scale $`\psi_L^+ := \mathbf{1}_{[-L, 2L]} * \rho_L`$ ($`\rho_L(t) := L^{-1}\rho(t/L)`$) and keep constant width $`\phi^+(y, x) := (\mathbf{1}_{[-1/2, 3/2]} * \rho)(y)(\mathbf{1}_{[-1/2, 3/2]} * \rho)(x)`$. Then $`\psi_L^+ \phi^+ \ge \mathbf{1}_{[0, L]\times [0, 1]^2}`$, $`\iiint \psi_L^+ \phi^+ = 12 L`$, $`|\widehat{\psi_L^+}(u_1)| \ll L(1 + L|u_1|)^{-10}`$, and $`|\widehat{\phi^+}(u_2, u_3)| \ll (1 + |u_2|)^{-10}(1 + |u_3|)^{-10}`$. By Poisson summation: $`u = 0`$ gives $`12 L`$; since $`L/(\delta_1\delta_2) = K_{\mathrm{len}} \ge 1`$, the terms $`m_1 = m_2 = 0, m_0 \neq 0`$ contribute $`O(L K_{\mathrm{len}}^{-10}) = O(L)`$ and $`|u_1| \ge (\delta_1\delta_2)^{-1}`$ (where each dyadic shell has $`\le (1 + 2R_2/\delta_2)(1 + 2R_3/\delta_1)(3\lambda\delta_1\delta_2) \le 27\lambda R_2 R_3`$ points) contributes $`O(K_{\mathrm{len}}^{-9}) = O(1)`$; for $`\lambda < (\delta_1\delta_2)^{-1}`$, the rapid decay $`R_2^{-10} R_3^{-10}`$ sums to $`O(1)`$ over $`R_2, R_3`$ with zero $`\log`$ factors, while $`\sum_{\lambda \text{ dyadic}} L(1 + L\lambda)^{-10}\lambda^{1/2} \ll \sqrt{L}`$ and $`\sum_{\lambda \text{ dyadic}} L(1 + L\lambda)^{-10}\lambda \ll 1`$, yielding $`N_{\mathrm{box}} \ll L + q\sqrt{\kappa L} + q^2`$. (Verified across $`\kappa \le 10{,}000`$ in `verify_lemma6_1_sharp.py`.) $`\blacksquare`$
+
+### Theorem 6 (Full Natural-Density-1 Convergence for Pure Self-Convolution $`1_S * 1_S`$ in $`\mathbb{N}`$)
+
+**Theorem 6.** For every real constant $`c > 0`$, there exists an infinite subset $`S \subseteq \mathbb{N}`$ and a subset $`E \subseteq \mathbb{N}`$ of **full natural asymptotic density**
+
+```math
+d(E) := \lim_{N \to \infty} \frac{|E \cap [1, N]|}{N} = 1
+```
+
 such that
-$$\lim_{\substack{n \to \infty \\ n \in E}} \frac{(1_S *_{\mathbb{Z}} 1_S)(n)}{\log n} = c.$$
+
+```math
+\lim_{\substack{n \to \infty \\ n \in E}} \frac{(1_S *_{\mathbb{Z}} 1_S)(n)}{\log n} = c.
+```
 
 #### Proof
-By Schmidt's 1966 game theorem (and Badziahin–Pollington–Velani, *Annals of Math.* 2011; An, *Math. Ann.* 2013), the sets $\mathbf{Bad}(1/2, 1/2)$, $\mathbf{Bad}(1, 0) = \mathbf{Bad} \times \mathbb{R}$, and $\mathbf{Bad}(0, 1) = \mathbb{R} \times \mathbf{Bad}$ are each $\frac{1}{2}$-winning in $\mathbb{R}^2$, so their intersection $\mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})$ is non-empty (in fact, of full Hausdorff dimension $2$). Fix any pair $(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})$, so that Lemma 6.1 applies with some $c_0 > 0$, and moreover there exists $c_1 > 0$ such that
-$$|h| \cdot \|h \alpha\| \ge c_1 \qquad \text{and} \qquad |h| \cdot \|h \beta\| \ge c_1 \qquad \forall\, h \in \mathbb{Z} \setminus \{0\}.$$
+By Schmidt's 1966 game theorem (and Badziahin–Pollington–Velani, *Annals of Math.* 2011; An, *Math. Ann.* 2013), the sets $`\mathbf{Bad}(1/2, 1/2)`$, $`\mathbf{Bad}(1, 0) = \mathbf{Bad} \times \mathbb{R}`$, and $`\mathbf{Bad}(0, 1) = \mathbb{R} \times \mathbf{Bad}`$ are each $`\frac{1}{2}`$-winning in $`\mathbb{R}^2`$, so their intersection $`\mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})`$ is non-empty (in fact, of full Hausdorff dimension $`2`$). Fix any pair $`(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})`$, so that Lemma 6.1 applies with some $`c_0 > 0`$, and moreover there exists $`c_1 > 0`$ such that
 
-Set $\delta_0(a) := \sqrt{\frac{c \log a}{2 \pi a}}$ for $a \ge 2$. Let $p_r$ denote the $r$-th prime and set $X_r := 2^{3^r}$ ($X_{r-1} = X_r^{1/3}$, $X_{r+1} = X_r^3$). Note $p_r \asymp r \log r \ll (\log\log X_r)^2$. Fix $r_0$ large enough that $p_{r_0} \ge 5$ and $p_r \delta_0(X_r) < \frac{1}{8}$ for all $r \ge r_0$. For each $r \ge r_0$, define the two-digit residue blocks modulo $p_r^2$:
-$$R_1^{(r)} := \{1, 2, \dots, p_r - 1\}, \qquad R_2^{(r)} := \{2 p_r, 3 p_r, \dots, (p_r - 1) p_r\},$$
-and the corresponding sets on $(X_r, X_{r+1}]$:
-$$S_1^{(r)} := \big\{ a \in (X_r, X_{r+1}] : (a \bmod p_r^2) \in R_1^{(r)},\; \|a \beta\| \le \tfrac{1}{2} p_r \delta_0(a) \big\},$$
-$$S_2^{(r)} := \big\{ a \in (X_r, X_{r+1}] : (a \bmod p_r^2) \in R_2^{(r)},\; \|a \alpha\| \le \tfrac{1}{2} p_r \delta_0(a) \big\}.$$
-Set $S^{(r)} := S_1^{(r)} \cup S_2^{(r)}$ and $S := \bigcup_{r = r_0}^\infty S^{(r)} \subseteq \mathbb{N}$.
+```math
+|h| \cdot \|h \alpha\| \ge c_1 \qquad \text{and} \qquad |h| \cdot \|h \beta\| \ge c_1 \qquad \forall\, h \in \mathbb{Z} \setminus \{0\}.
+```
 
-**1D cardinality bound:** For any dyadic interval $[Y, 2Y] \subseteq (X_r, X_{r+1}]$ and any residue class $b \in R_1^{(r)}$, setting $\gamma := p_r^2 \beta$ gives $\|h \gamma\| = \|h p_r^2 \beta\| \ge c_1 / (p_r^2 h)$ for all $h \ge 1$. By standard 1D discrepancy theory for badly approximable numbers (Kuipers–Niederreiter, Ch. 2, Theorem 3.4: dyadic summation of $\sum_{h=1}^K \frac{1}{h \|h \gamma\|} \ll p_r^2 (\log K)^2$ in the Erdős–Turán inequality), the discrepancy of $\{k \gamma + b \beta\}_{1 \le k \le K}$ on $K = \lfloor Y / p_r^2 \rfloor$ points is $O(p_r^2 (\log K)^2 / K)$. Hence each residue class $b \in R_1^{(r)}$ contributes at most $\frac{Y}{p_r^2} \cdot p_r \delta_0(Y) + O(p_r^2 (\log Y)^2)$ elements, and summing over all $p_r - 1$ classes yields $|S_1^{(r)} \cap [Y, 2Y]| = O(\sqrt{Y \log Y})$. Identically $|S_2^{(r)} \cap [Y, 2Y]| = O(\sqrt{Y \log Y})$, so $|S \cap [1, Y]| \ll \sqrt{Y \log Y}$ for all large $Y$.
+Set $`\delta_0(a) := \sqrt{\frac{c \log a}{2 \pi a}}`$ for $`a \ge 2`$. Let $`p_r`$ denote the $`r`$-th prime and set $`X_r := 2^{3^r}`$ ($`X_{r-1} = X_r^{1/3}`$, $`X_{r+1} = X_r^3`$). Note $`p_r \asymp r \log r \ll (\log\log X_r)^2`$. Fix $`r_0`$ large enough that $`p_{r_0} \ge 5`$ and $`p_r \delta_0(X_r) < \frac{1}{8}`$ for all $`r \ge r_0`$. For each $`r \ge r_0`$, define the two-digit residue blocks modulo $`p_r^2`$:
 
-For each $r \ge r_0 + 1$, define the good residue class set $\mathcal{G}_{p_r} := \{s_0 + s_1 p_r \bmod p_r^2 : 1 \le s_0 \le p_r - 1,\; 2 \le s_1 \le p_r - 1\}$, of density $1 - \frac{3}{p_r} + \frac{2}{p_r^2}$ in $\mathbb{Z}/p_r^2\mathbb{Z}$. Crucially:
-- $(R_1^{(r)} + R_1^{(r)}) \cap \mathcal{G}_{p_r} = \emptyset$ (since $R_1^{(r)} + R_1^{(r)} \subseteq [2, 2 p_r - 2]$ has $s_1 \in \{0, 1\}$),
-- $(R_2^{(r)} + R_2^{(r)}) \cap \mathcal{G}_{p_r} = \emptyset$ (since $R_2^{(r)} + R_2^{(r)} \subseteq p_r \mathbb{Z}$ has $s_0 = 0$),
-- every $s = s_0 + s_1 p_r \in \mathcal{G}_{p_r}$ has the **unique** representation $s \equiv r_1 + r_2 \pmod{p_r^2}$ with $r_1 \in R_1^{(r)}$ and $r_2 \in R_2^{(r)}$, namely $(r_1, r_2) = (s_0, s_1 p_r)$.
+```math
+R_1^{(r)} := \{1, 2, \dots, p_r - 1\}, \qquad R_2^{(r)} := \{2 p_r, 3 p_r, \dots, (p_r - 1) p_r\},
+```
 
-Now fix any dyadic block $[Y, 2Y]$ ($Y = 2^m$) with $Y \in [X_r, X_{r+1})$ (so $n \in [Y, 2Y] \cap (X_r, X_{r+1}]$ has $r_S(n) = r_{S^{(\le r)}}(n)$). Set $M := \lfloor (\log Y)^{1/50} \rfloor$ and $K_{\mathrm{sub}} := M^2$. Call $n \in [Y, 2Y] \cap (X_r, X_{r+1}]$ **good** ($n \in E$) if all four conditions hold:
-1. $n \bmod p_{r-1}^2 \in \mathcal{G}_{p_{r-1}}$ and $n \bmod p_r^2 \in \mathcal{G}_{p_r}$ (excludes density $\le \frac{3}{p_{r-1}} + \frac{3}{p_r}$).
-2. $\|n \beta\| > p_{r-1} \delta_0(X_{r-1})$ and $\|n \alpha\| > p_{r-1} \delta_0(X_{r-1})$ (since $\alpha, \beta \in \mathbf{Bad}$, 1D discrepancy on $[Y, 2Y]$ is $O(Y^{-1}(\log Y)^2)$, excluding density $O(p_{r-1} X_r^{-1/6}\sqrt{\log X_r} + Y^{-1}(\log Y)^2) \to 0$).
-3. The distant-past cross-term $2(1_{S^{(< r-1)}} * 1_{S^{(r-1)} \cup S^{(r)}})(n) \le 1$. Since $|S^{(< r-1)}| \ll \sqrt{X_{r-1}\log X_{r-1}} = X_r^{1/6}\sqrt{\log X_r}$ and $|S \cap [1, 2Y]| \ll \sqrt{Y \log Y}$, the average over $[Y, 2Y]$ is $O(X_r^{-1/3} \log Y)$, so Markov excludes density $O(X_r^{-1/3} \log Y) \to 0$.
-4. The endpoint tail $T_M(n) := \sum_{\substack{a \in S, n-a \in S \\ \min(a, n-a) < n/M}} 1 \le M^{-1/4} \log Y$. Since $\frac{1}{Y}\sum_{n=Y}^{2Y} T_M(n) \le \frac{2}{Y} |S \cap [1, 2Y/M]| \cdot |S \cap [1, 2Y]| \ll M^{-1/2} \log Y$, Markov excludes density $O(M^{-1/4}) = O((\log Y)^{-1/200}) \to 0$.
+and the corresponding sets on $`(X_r, X_{r+1}]`$:
 
-On every dyadic block $[Y, 2Y]$, the excluded fraction is $\eta(Y) = O(p_{r-1}^{-1} + (\log Y)^{-1/200}) \to 0$, hence summing over dyadic blocks yields $d(E) = \lim_{N \to \infty} |E \cap [1, N]| / N = 1$.
+```math
+S_1^{(r)} := \big\{ a \in (X_r, X_{r+1}] : (a \bmod p_r^2) \in R_1^{(r)},\; \|a \beta\| \le \tfrac{1}{2} p_r \delta_0(a) \big\},
+```
 
-Finally, evaluate $r_S(n)$ for any $n \in E \cap [Y, 2Y] \cap (X_r, X_{r+1}]$:
-- $S^{(< r-1)} + S^{(< r-1)} \subseteq [0, 2 X_r^{1/3}]$ contributes $0$; $2(1_{S^{(< r-1)}} * 1_{S^{(r-1)}\cup S^{(r)}})(n) \le 1$ by (3).
-- Same-strip terms $S_1^{(r-1)} + S_1^{(r-1)}$, $S_2^{(r-1)} + S_2^{(r-1)}$, $S_1^{(r)} + S_1^{(r)}$, $S_2^{(r)} + S_2^{(r)}$ vanish identically by (1).
-- Cross-scale same-strip terms $S_1^{(r-1)} + S_1^{(r)}$ and $S_2^{(r-1)} + S_2^{(r)}$ vanish identically by (2), since $a \in S_1^{(r-1)}, b \in S_1^{(r)}$ implies $\|n \beta\| \le \frac{1}{2} p_{r-1}\delta_0(X_{r-1}) + \frac{1}{2} p_r \delta_0(X_r) \le p_{r-1} \delta_0(X_{r-1})$.
-- Endpoint pairs with $\min(a, n-a) < n/M$ contribute $\le M^{-1/4} \log Y = o(\log n)$ by (4).
-- On the bulk $a \in [n/M, n - n/M]$, the remaining cross-strip terms $2(1_{S_1^{(r-1)} \cup S_1^{(r)}} * 1_{S_2^{(r-1)} \cup S_2^{(r)}})(n)$ partition $[n/M, n - n/M]$ into up to four disjoint sub-ranges according to whether $a \le X_r$ and $n - a \le X_r$:
-  - On $(a \le X_r, n - a \le X_r)$ (or $(a > X_r, n - a > X_r)$): by (1), there is a unique residue class modulo $q = p_{r-1}^2$ (resp. $p_r^2$), with box width factor $p_{r-1}^2 / p_{r-1}^2 = 1$ (resp. $1$).
-  - On $(a \le X_r, n - a > X_r)$ (and symmetrically $(a > X_r, n - a \le X_r)$): because $\gcd(p_{r-1}^2, p_r^2) = 1$, the Chinese Remainder Theorem yields exactly $(p_{r-1} - 1)(p_r - 2)$ (resp. $(p_{r-1} - 2)(p_r - 1)$) distinct residue classes modulo $q = p_{r-1}^2 p_r^2$. Across each such class, the box area is $(p_{r-1} \delta_0(a))(p_r \delta_0(n - a))$, so the total expected density is $\frac{(p_{r-1}-1)(p_r-2)}{p_{r-1}^2 p_r^2} p_{r-1} p_r \delta_0(a)\delta_0(n-a) = (1 - O(p_{r-1}^{-1})) \delta_0(a)\delta_0(n - a)$.
+```math
+S_2^{(r)} := \big\{ a \in (X_r, X_{r+1}] : (a \bmod p_r^2) \in R_2^{(r)},\; \|a \alpha\| \le \tfrac{1}{2} p_r \delta_0(a) \big\}.
+```
 
-Subdivide $[n/M, n - n/M]$ into $K_{\mathrm{sub}} = M^2$ equal sub-intervals (plus at most two splits at $X_r$ and $n - X_r$). On each sub-interval $I_j = [u_j, v_j]$, sandwich the monotone functions $\delta_0(a), \delta_0(n-a)$ between their endpoints (relative variation $O(1/M)$) and apply Lemma 6.1 to each residue class with $\kappa \le 2\sqrt{M} = 2(\log Y)^{1/100}$ and $q \le p_{r-1}^2 p_r^2 \ll (\log\log Y)^8$. Summing the main terms gives
-$$2\big(1 - O(p_{r-1}^{-1} + M^{-1})\big) \int_{n/M}^{n - n/M} \delta_0(t)\delta_0(n - t)\, dt = c \log n \Big(1 + O\!\left(p_{r-1}^{-1} + M^{-1/2}\right)\Big),$$
-while summing the Lemma 6.1 errors over all $\le p_{r-1} p_r$ classes and $K_{\mathrm{sub}} + 2$ sub-intervals via Cauchy–Schwarz ($\sum_j L_j^{1/2} \le \sqrt{K_{\mathrm{sub}} c \log n}$) gives $O\big((p_{r-1} p_r)^{5/2} M^{5/4} (\log n)^{1/2} \log\log n + (p_{r-1} p_r)^5 M^{5/2} (\log\log n)^3\big) = O((\log n)^{0.55}) = o(\log n)$. Thus $(1_S *_{\mathbb{Z}} 1_S)(n) = (c + o(1)) \log n$ uniformly on $E$. $\blacksquare$
+Set $`S^{(r)} := S_1^{(r)} \cup S_2^{(r)}`$ and $`S := \bigcup_{r = r_0}^\infty S^{(r)} \subseteq \mathbb{N}`$.
+
+**1D cardinality bound:** For any dyadic interval $`[Y, 2Y] \subseteq (X_r, X_{r+1}]`$ and any residue class $`b \in R_1^{(r)}`$, setting $`\gamma := p_r^2 \beta`$ gives $`\|h \gamma\| = \|h p_r^2 \beta\| \ge c_1 / (p_r^2 h)`$ for all $`h \ge 1`$. By standard 1D discrepancy theory for badly approximable numbers (Kuipers–Niederreiter, Ch. 2, Theorem 3.4: dyadic summation of $`\sum_{h=1}^K \frac{1}{h \|h \gamma\|} \ll p_r^2 (\log K)^2`$ in the Erdős–Turán inequality), the discrepancy of $`\{k \gamma + b \beta\}_{1 \le k \le K}`$ on $`K = \lfloor Y / p_r^2 \rfloor`$ points is $`O(p_r^2 (\log K)^2 / K)`$. Hence each residue class $`b \in R_1^{(r)}`$ contributes at most $`\frac{Y}{p_r^2} \cdot p_r \delta_0(Y) + O(p_r^2 (\log Y)^2)`$ elements, and summing over all $`p_r - 1`$ classes yields $`|S_1^{(r)} \cap [Y, 2Y]| = O(\sqrt{Y \log Y})`$. Identically $`|S_2^{(r)} \cap [Y, 2Y]| = O(\sqrt{Y \log Y})`$, so $`|S \cap [1, Y]| \ll \sqrt{Y \log Y}`$ for all large $`Y`$.
+
+For each $`r \ge r_0 + 1`$, define the good residue class set $`\mathcal{G}_{p_r} := \{s_0 + s_1 p_r \bmod p_r^2 : 1 \le s_0 \le p_r - 1,\; 2 \le s_1 \le p_r - 1\}`$, of density $`1 - \frac{3}{p_r} + \frac{2}{p_r^2}`$ in $`\mathbb{Z}/p_r^2\mathbb{Z}`$. Crucially:
+- $`(R_1^{(r)} + R_1^{(r)}) \cap \mathcal{G}_{p_r} = \emptyset`$ (since $`R_1^{(r)} + R_1^{(r)} \subseteq [2, 2 p_r - 2]`$ has $`s_1 \in \{0, 1\}`$),
+- $`(R_2^{(r)} + R_2^{(r)}) \cap \mathcal{G}_{p_r} = \emptyset`$ (since $`R_2^{(r)} + R_2^{(r)} \subseteq p_r \mathbb{Z}`$ has $`s_0 = 0`$),
+- every $`s = s_0 + s_1 p_r \in \mathcal{G}_{p_r}`$ has the **unique** representation $`s \equiv r_1 + r_2 \pmod{p_r^2}`$ with $`r_1 \in R_1^{(r)}`$ and $`r_2 \in R_2^{(r)}`$, namely $`(r_1, r_2) = (s_0, s_1 p_r)`$.
+
+Now fix any dyadic block $`[Y, 2Y]`$ ($`Y = 2^m`$) with $`Y \in [X_r, X_{r+1})`$ (so $`n \in [Y, 2Y] \cap (X_r, X_{r+1}]`$ has $`r_S(n) = r_{S^{(\le r)}}(n)`$). Set $`M := \lfloor (\log Y)^{1/50} \rfloor`$ and $`K_{\mathrm{sub}} := M^2`$. Call $`n \in [Y, 2Y] \cap (X_r, X_{r+1}]`$ **good** ($`n \in E`$) if all four conditions hold:
+1. $`n \bmod p_{r-1}^2 \in \mathcal{G}_{p_{r-1}}`$ and $`n \bmod p_r^2 \in \mathcal{G}_{p_r}`$ (excludes density $`\le \frac{3}{p_{r-1}} + \frac{3}{p_r}`$).
+2. $`\|n \beta\| > p_{r-1} \delta_0(X_{r-1})`$ and $`\|n \alpha\| > p_{r-1} \delta_0(X_{r-1})`$ (since $`\alpha, \beta \in \mathbf{Bad}`$, 1D discrepancy on $`[Y, 2Y]`$ is $`O(Y^{-1}(\log Y)^2)`$, excluding density $`O(p_{r-1} X_r^{-1/6}\sqrt{\log X_r} + Y^{-1}(\log Y)^2) \to 0`$).
+3. The distant-past cross-term $`2(1_{S^{(< r-1)}} * 1_{S^{(r-1)} \cup S^{(r)}})(n) \le 1`$. Since $`|S^{(< r-1)}| \ll \sqrt{X_{r-1}\log X_{r-1}} = X_r^{1/6}\sqrt{\log X_r}`$ and $`|S \cap [1, 2Y]| \ll \sqrt{Y \log Y}`$, the average over $`[Y, 2Y]`$ is $`O(X_r^{-1/3} \log Y)`$, so Markov excludes density $`O(X_r^{-1/3} \log Y) \to 0`$.
+4. The endpoint tail $`T_M(n) := \sum_{\substack{a \in S, n-a \in S \\ \min(a, n-a) < n/M}} 1 \le M^{-1/4} \log Y`$. Since $`\frac{1}{Y}\sum_{n=Y}^{2Y} T_M(n) \le \frac{2}{Y} |S \cap [1, 2Y/M]| \cdot |S \cap [1, 2Y]| \ll M^{-1/2} \log Y`$, Markov excludes density $`O(M^{-1/4}) = O((\log Y)^{-1/200}) \to 0`$.
+
+On every dyadic block $`[Y, 2Y]`$, the excluded fraction is $`\eta(Y) = O(p_{r-1}^{-1} + (\log Y)^{-1/200}) \to 0`$, hence summing over dyadic blocks yields $`d(E) = \lim_{N \to \infty} |E \cap [1, N]| / N = 1`$.
+
+Finally, evaluate $`r_S(n)`$ for any $`n \in E \cap [Y, 2Y] \cap (X_r, X_{r+1}]`$:
+- $`S^{(< r-1)} + S^{(< r-1)} \subseteq [0, 2 X_r^{1/3}]`$ contributes $`0`$; $`2(1_{S^{(< r-1)}} * 1_{S^{(r-1)}\cup S^{(r)}})(n) \le 1`$ by (3).
+- Same-strip terms $`S_1^{(r-1)} + S_1^{(r-1)}`$, $`S_2^{(r-1)} + S_2^{(r-1)}`$, $`S_1^{(r)} + S_1^{(r)}`$, $`S_2^{(r)} + S_2^{(r)}`$ vanish identically by (1).
+- Cross-scale same-strip terms $`S_1^{(r-1)} + S_1^{(r)}`$ and $`S_2^{(r-1)} + S_2^{(r)}`$ vanish identically by (2), since $`a \in S_1^{(r-1)}, b \in S_1^{(r)}`$ implies $`\|n \beta\| \le \frac{1}{2} p_{r-1}\delta_0(X_{r-1}) + \frac{1}{2} p_r \delta_0(X_r) \le p_{r-1} \delta_0(X_{r-1})`$.
+- Endpoint pairs with $`\min(a, n-a) < n/M`$ contribute $`\le M^{-1/4} \log Y = o(\log n)`$ by (4).
+- On the bulk $`a \in [n/M, n - n/M]`$, the remaining cross-strip terms $`2(1_{S_1^{(r-1)} \cup S_1^{(r)}} * 1_{S_2^{(r-1)} \cup S_2^{(r)}})(n)`$ partition $`[n/M, n - n/M]`$ into up to four disjoint sub-ranges according to whether $`a \le X_r`$ and $`n - a \le X_r`$:
+  - On $`(a \le X_r, n - a \le X_r)`$ (or $`(a > X_r, n - a > X_r)`$): by (1), there is a unique residue class modulo $`q = p_{r-1}^2`$ (resp. $`p_r^2`$), with box width factor $`p_{r-1}^2 / p_{r-1}^2 = 1`$ (resp. $`1`$).
+  - On $`(a \le X_r, n - a > X_r)`$ (and symmetrically $`(a > X_r, n - a \le X_r)`$): because $`\gcd(p_{r-1}^2, p_r^2) = 1`$, the Chinese Remainder Theorem yields exactly $`(p_{r-1} - 1)(p_r - 2)`$ (resp. $`(p_{r-1} - 2)(p_r - 1)`$) distinct residue classes modulo $`q = p_{r-1}^2 p_r^2`$. Across each such class, the box area is $`(p_{r-1} \delta_0(a))(p_r \delta_0(n - a))`$, so the total expected density is $`\frac{(p_{r-1}-1)(p_r-2)}{p_{r-1}^2 p_r^2} p_{r-1} p_r \delta_0(a)\delta_0(n-a) = (1 - O(p_{r-1}^{-1})) \delta_0(a)\delta_0(n - a)`$.
+
+Subdivide $`[n/M, n - n/M]`$ into $`K_{\mathrm{sub}} = M^2`$ equal sub-intervals (plus at most two splits at $`X_r`$ and $`n - X_r`$). On each sub-interval $`I_j = [u_j, v_j]`$, sandwich the monotone functions $`\delta_0(a), \delta_0(n-a)`$ between their endpoints (relative variation $`O(1/M)`$) and apply Lemma 6.1 to each residue class with $`\kappa \le 2\sqrt{M} = 2(\log Y)^{1/100}`$ and $`q \le p_{r-1}^2 p_r^2 \ll (\log\log Y)^8`$. Summing the main terms gives
+
+```math
+2\big(1 - O(p_{r-1}^{-1} + M^{-1})\big) \int_{n/M}^{n - n/M} \delta_0(t)\delta_0(n - t)\, dt = c \log n \Big(1 + O\!\left(p_{r-1}^{-1} + M^{-1/2}\right)\Big),
+```
+
+while summing the Lemma 6.1 errors over all $`\le p_{r-1} p_r`$ classes and $`K_{\mathrm{sub}} + 2`$ sub-intervals via Cauchy–Schwarz ($`\sum_j L_j^{1/2} \le \sqrt{K_{\mathrm{sub}} c \log n}`$) gives $`O\big((p_{r-1} p_r)^{5/2} M^{5/4} (\log n)^{1/2} \log\log n + (p_{r-1} p_r)^5 M^{5/2} (\log\log n)^3\big) = O((\log n)^{0.55}) = o(\log n)`$. Thus $`(1_S *_{\mathbb{Z}} 1_S)(n) = (c + o(1)) \log n`$ uniformly on $`E`$. $`\blacksquare`$
 
 ### Corollary 6A (Bipartite Erdős Problem #66 with Exact Tauberian Densities)
-For the same pair $(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})$, taking the unweighted sets $A := \{a \ge 2 : \|a \beta\| \le \frac{1}{2}\sqrt{\frac{c \log a}{\pi a}}\}$ and $B := \{b \ge 2 : \|b \alpha\| \le \frac{1}{2}\sqrt{\frac{c \log b}{\pi b}}\}$ (no modular splitting or CRT transitions needed) gives deterministic infinite sets $A, B \subseteq \mathbb{N}$ matching the exact Tauberian counting function $|A \cap [1, N]| \sim |B \cap [1, N]| \sim \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}$ and satisfying $(1_A *_{\mathbb{Z}} 1_B)(n) = c \log n + O((\log n)^{1 - 1/200})$ on a full natural-density-$1$ set $E \subseteq \mathbb{N}$ (and verified computationally with the explicit totally real cubic field $K = \mathbb{Q}(2\cos(2\pi/7))$ across every integer in $[10^3, 5 \cdot 10^5]$ with flat $\mathrm{RMS}(e) \approx 2.61$, beating the self-convolution Erdős–Sárközy lower bound $\Omega(\sqrt{\log n})$ because $\widehat{1_A}$ and $\widehat{1_B}$ concentrate on disjoint Diophantine frequencies $m \beta$ vs. $m \alpha$). $\blacksquare$
+For the same pair $`(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})`$, taking the unweighted sets $`A := \{a \ge 2 : \|a \beta\| \le \frac{1}{2}\sqrt{\frac{c \log a}{\pi a}}\}`$ and $`B := \{b \ge 2 : \|b \alpha\| \le \frac{1}{2}\sqrt{\frac{c \log b}{\pi b}}\}`$ (no modular splitting or CRT transitions needed) gives deterministic infinite sets $`A, B \subseteq \mathbb{N}`$ matching the exact Tauberian counting function $`|A \cap [1, N]| \sim |B \cap [1, N]| \sim \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}`$ and satisfying $`(1_A *_{\mathbb{Z}} 1_B)(n) = c \log n + O((\log n)^{1 - 1/200})`$ on a full natural-density-$`1`$ set $`E \subseteq \mathbb{N}`$ (and verified computationally with the explicit totally real cubic field $`K = \mathbb{Q}(2\cos(2\pi/7))`$ across every integer in $`[10^3, 5 \cdot 10^5]`$ with flat $`\mathrm{RMS}(e) \approx 2.61`$, beating the self-convolution Erdős–Sárközy lower bound $`\Omega(\sqrt{\log n})`$ because $`\widehat{1_A}`$ and $`\widehat{1_B}`$ concentrate on disjoint Diophantine frequencies $`m \beta`$ vs. $`m \alpha`$). $`\blacksquare`$
 
 ### Theorem 6-sharp (One-Line Prime-Free Global-Lower-Bound & Quantitative Density-1 Theorem — Exact Dual to Theorem 2D)
 
-Eliminating all primes $p_r$, residue classes $R_i^{(r)}$, and CRT transitions $X_r = 2^{3^r}$ from Theorem 6 yields a **single, scale-invariant, prime-free** subset $S \subseteq \mathbb{N}$ that simultaneously achieves: (i) the **exact global sharp lower bound** $\liminf_{n \to \infty} r_S(n)/\log n = c$ everywhere in $\mathbb{N}$ (zero dips, exact dual to Theorem 2D's global sharp upper bound $\limsup_{n \to \infty} r_A(n)/\log n = c$), (ii) **polynomial-in-$\log n$ convergence rate and exceptional density** on a full natural-density-$1$ set $E \subseteq \mathbb{N}$, and (iii) **power-saving** $O(N^{3/4}(\log N)^{3/4})$ localization of all self-strip spikes.
+Eliminating all primes $`p_r`$, residue classes $`R_i^{(r)}`$, and CRT transitions $`X_r = 2^{3^r}`$ from Theorem 6 yields a **single, scale-invariant, prime-free** subset $`S \subseteq \mathbb{N}`$ that simultaneously achieves: (i) the **exact global sharp lower bound** $`\liminf_{n \to \infty} r_S(n)/\log n = c`$ everywhere in $`\mathbb{N}`$ (zero dips, exact dual to Theorem 2D's global sharp upper bound $`\limsup_{n \to \infty} r_A(n)/\log n = c`$), (ii) **polynomial-in-$`\log n`$ convergence rate and exceptional density** on a full natural-density-$`1`$ set $`E \subseteq \mathbb{N}`$, and (iii) **power-saving** $`O(N^{3/4}(\log N)^{3/4})`$ localization of all self-strip spikes.
 
-**Theorem 6-sharp.** Fix any real constant $c > 0$ and any pair $(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})$ (with constants $c_0, c_1 > 0$ as in Theorem 6). Define $\delta_0(a) := \sqrt{\frac{c \log a}{2 \pi a}}$ for $a \ge 2$ and
-$$S \;:=\; S_1 \cup S_2, \qquad S_1 := \Big\{a \ge 2 : \|a \beta\| \le \tfrac{1}{2}\delta_0(a)\Big\}, \qquad S_2 := \Big\{a \ge 2 : \|a \alpha\| \le \tfrac{1}{2}\delta_0(a)\Big\}.$$
+**Theorem 6-sharp.** Fix any real constant $`c > 0`$ and any pair $`(\alpha, \beta) \in \mathbf{Bad}(1/2, 1/2) \cap (\mathbf{Bad} \times \mathbf{Bad})`$ (with constants $`c_0, c_1 > 0`$ as in Theorem 6). Define $`\delta_0(a) := \sqrt{\frac{c \log a}{2 \pi a}}`$ for $`a \ge 2`$ and
+
+```math
+S \;:=\; S_1 \cup S_2, \qquad S_1 := \Big\{a \ge 2 : \|a \beta\| \le \tfrac{1}{2}\delta_0(a)\Big\}, \qquad S_2 := \Big\{a \ge 2 : \|a \alpha\| \le \tfrac{1}{2}\delta_0(a)\Big\}.
+```
+
 Then:
-1. **(Global sharp lower bound everywhere in $\mathbb{N}$ — zero exceptions):**
-   $$\liminf_{n \to \infty} \frac{(1_S *_{\mathbb{Z}} 1_S)(n)}{\log n} \;=\; c, \qquad \text{and} \qquad (1_S *_{\mathbb{Z}} 1_S)(n) \;\ge\; c \log n - O\!\left((\log n)^{2/3} (\log\log n)^2\right) \quad \forall\, n \ge n_0.$$
-2. **(Power-saving self-strip localization):** For every $n \ge 4$,
-   $$r_{S_1}(n) \;\le\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \beta\|^2}, \qquad r_{S_2}(n) \;\le\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \alpha\|^2}.$$
-   In particular, outside an explicit set of size $O(N^{3/4}(\log N)^{3/4})$ in $[1, N]$, both self-strip counts satisfy $r_{S_1}(n) \le 5$ and $r_{S_2}(n) \le 5$.
-3. **(Super-polynomial-in-$\log N$ full natural-density-$1$ convergence & global bipartite upper bound):** There exists $c_2 = c_2(c, c_0) > 0$ such that for **every** nondecreasing sequence $\omega(n)$ satisfying $1 \le \omega(n) \le \frac{(\log n)^{1/3}}{(\log\log n)^2}$, there exists $E_\omega \subseteq \mathbb{N}$ with
-   $$\big|[1, N] \setminus E_\omega\big| \;=\; O\!\left(N\,\omega(N)\exp\!\left(-c_2 \frac{\sqrt{\log N}}{\omega(N)}\right)\right) \qquad (N \to \infty)$$
-   such that $|(1_S *_{\mathbb{Z}} 1_S)(n) - c \log n| \le \frac{\log n}{\omega(n)}$ for every $n \in E_\omega$. In particular:
-   - taking $\omega(n) = \log\log n$ yields $|r_S(n) - c\log n| \le \frac{\log n}{\log\log n}$ outside $O\!\left(N \exp\!\left(-c_2\frac{\sqrt{\log N}}{\log\log N}\right)\right) \ll_A N(\log N)^{-A}$ exceptions for **every** $A > 0$;
-   - taking $\omega(n) = (\log n)^\alpha$ ($\alpha \in (0, 1/3)$) yields $|r_S(n) - c\log n| \le (\log n)^{1 - \alpha}$ outside $O\!\left(N \exp\!\left(-c_2(\log N)^{1/2 - \alpha}\right)\right)$ exceptions (e.g., $\exp(-c_2(\log N)^{1/3})$ at $(\log n)^{5/6}$).
-   Moreover, for **every** $n \ge n_0$ (zero exceptions): the bipartite cross-term satisfies $(1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \ll (\log n)^{3/2}$ globally, and the ultra-short endpoint tail $[2, \Delta(n))$ ($\Delta(n) := c_1 \sqrt{\frac{\pi n}{c \log n}}$) satisfies $\sum_{a \in [2, \Delta(n))} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le 2$.
+
+**1. (Global sharp lower bound everywhere in $`\mathbb{N}`$ — zero exceptions):**
+
+```math
+\liminf_{n \to \infty} \frac{(1_S *_{\mathbb{Z}} 1_S)(n)}{\log n} \;=\; c, \qquad \text{and} \qquad (1_S *_{\mathbb{Z}} 1_S)(n) \;\ge\; c \log n - O\!\left((\log n)^{2/3} (\log\log n)^2\right) \quad \forall\, n \ge n_0.
+```
+
+**2. (Power-saving self-strip localization):** For every $`n \ge 4`$,
+
+```math
+r_{S_1}(n) \;\le\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \beta\|^2}, \qquad r_{S_2}(n) \;\le\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \alpha\|^2}.
+```
+
+In particular, outside an explicit set of size $`O(N^{3/4}(\log N)^{3/4})`$ in $`[1, N]`$, both self-strip counts satisfy $`r_{S_1}(n) \le 5`$ and $`r_{S_2}(n) \le 5`$.
+
+**3. (Super-polynomial-in-$`\log N`$ full natural-density-$`1`$ convergence & global bipartite upper bound):** There exists $`c_2 = c_2(c, c_0) > 0`$ such that for **every** nondecreasing sequence $`\omega(n)`$ satisfying $`1 \le \omega(n) \le \frac{(\log n)^{1/3}}{(\log\log n)^2}`$, there exists $`E_\omega \subseteq \mathbb{N}`$ with
+
+```math
+\big|[1, N] \setminus E_\omega\big| \;=\; O\!\left(N\,\omega(N)\exp\!\left(-c_2 \frac{\sqrt{\log N}}{\omega(N)}\right)\right) \qquad (N \to \infty)
+```
+
+such that $`|(1_S *_{\mathbb{Z}} 1_S)(n) - c \log n| \le \frac{\log n}{\omega(n)}`$ for every $`n \in E_\omega`$. In particular:
+
+— taking $`\omega(n) = \log\log n`$ yields $`|r_S(n) - c\log n| \le \frac{\log n}{\log\log n}`$ outside $`O\!\left(N \exp\!\left(-c_2\frac{\sqrt{\log N}}{\log\log N}\right)\right) \ll_A N(\log N)^{-A}`$ exceptions for **every** $`A > 0`$;
+
+— taking $`\omega(n) = (\log n)^\alpha`$ ($`\alpha \in (0, 1/3)`$) yields $`|r_S(n) - c\log n| \le (\log n)^{1 - \alpha}`$ outside $`O\!\left(N \exp\!\left(-c_2(\log N)^{1/2 - \alpha}\right)\right)`$ exceptions (e.g., $`\exp(-c_2(\log N)^{1/3})`$ at $`(\log n)^{5/6}`$).
+Moreover, for **every** $`n \ge n_0`$ (zero exceptions): the bipartite cross-term satisfies $`(1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \ll (\log n)^{3/2}`$ globally, and the ultra-short endpoint tail $`[2, \Delta(n))`$ ($`\Delta(n) := c_1 \sqrt{\frac{\pi n}{c \log n}}`$) satisfies $`\sum_{a \in [2, \Delta(n))} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le 2`$.
 
 #### Proof
-Set $S_0 := S_1 \cap S_2$. Expanding $1_S = 1_{S_1 \setminus S_0} + 1_{S_2 \setminus S_0} + 1_{S_0}$ (pairwise disjoint indicators) gives the exact pointwise identity
-$$r_S(n) \;=\; 2 (1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \;+\; r_{S_1 \setminus S_0}(n) \;+\; r_{S_2 \setminus S_0}(n) \;-\; r_{S_0}(n) \qquad \forall\, n \in \mathbb{N}.$$
+Set $`S_0 := S_1 \cap S_2`$. Expanding $`1_S = 1_{S_1 \setminus S_0} + 1_{S_2 \setminus S_0} + 1_{S_0}`$ (pairwise disjoint indicators) gives the exact pointwise identity
 
-1. **Overlap bound $|S_0 \cap [1, N]| = O((\log N)^2)$:** Since $\delta_0(x)$ is strictly decreasing for $x \ge 3$, on every dyadic block $[2^j, 2^{j+1}]$ ($2^j \ge a_1(c)$ so $\delta_0(2^j) < 1/4$) every $a \in S_0 \cap [2^j, 2^{j+1}]$ satisfies $\|a \alpha\| \le \frac{1}{2}\delta_0(2^j)$ and $\|a \beta\| \le \frac{1}{2}\delta_0(2^j)$. Applying Lemma 6.1 with $q = 1$, $\delta_1 = \delta_2 = \delta_0(2^j)$, $\kappa = 1$, and $L_j = (2^j + 1)\delta_0(2^j)^2 \asymp j$ gives $|S_0 \cap [2^j, 2^{j+1}]| = O(j)$; summing over $j \le \log_2 N$ yields $|S_0 \cap [1, N]| = O((\log N)^2)$.
+```math
+r_S(n) \;=\; 2 (1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \;+\; r_{S_1 \setminus S_0}(n) \;+\; r_{S_2 \setminus S_0}(n) \;-\; r_{S_0}(n) \qquad \forall\, n \in \mathbb{N}.
+```
 
-2. **Part (2) (Pointwise self-strip bound via 1D minimum gap):** Fix $n \ge 6$ and suppose $a, b \in S_1$ satisfy $a + b = n$ with $3 \le a \le b$ (so $b \ge n/2$). Because $\delta_0$ is strictly decreasing on $[3, \infty)$,
-   $$\|n \beta\| \;=\; \|a \beta + b \beta\| \;\le\; \frac{1}{2}\delta_0(a) + \frac{1}{2}\delta_0(n/2) \;\le\; \delta_0(a) \;=\; \sqrt{\frac{c \log a}{2 \pi a}},$$
-   whence $a \le K(n) := \frac{c \log n}{2 \pi \|n \beta\|^2}$ (note $\|n \beta\| > 0$ since $\beta \in \mathbf{Bad}$ is irrational). Furthermore, $b = n - a \in S_1$ gives $\|a \beta - n \beta\| = \|(n - a)\beta\| \le \frac{1}{2}\delta_0(n/2)$, so $a \beta \bmod 1$ lies in an interval $I_n \subset \mathbb{R}/\mathbb{Z}$ of length $\delta_0(n/2)$ (which is $< 1$ for $n \ge n_0(c)$). Any two distinct integers $a_1, a_2 \in [3, K(n)]$ satisfy $|a_1 - a_2| \le K(n)$ and hence $\|(a_1 - a_2)\beta\| \ge c_1 / K(n)$ by $\beta \in \mathbf{Bad}$. Thus at most $1 + \frac{K(n)\delta_0(n/2)}{c_1}$ integers $a \in [3, \min(K(n), n/2)]$ can satisfy $a \beta \bmod 1 \in I_n$. Adding at most $2$ ordered pairs with $\min(a, b) = 2$ and doubling for $a \leftrightarrow b$ yields
-   $$r_{S_1}(n) \;\le\; 4 + \frac{2 K(n) \delta_0(n/2)}{c_1} \;=\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \beta\|^2}$$
-   (and symmetrically for $r_{S_2}(n)$ with $\alpha$). Setting $\Delta_N := \big(\frac{c^{3/2}}{\pi^{3/2} c_1}\big)^{1/2} N^{-1/4}(\log N)^{3/4}$, every $n \in [N, 2N]$ with $\|n \beta\| \ge \Delta_N$ and $\|n \alpha\| \ge \Delta_N$ satisfies $r_{S_1}(n) \le 5$ and $r_{S_2}(n) \le 5$; by the same 1D minimum-gap bound on $[N, 2N]$, at most $2(1 + \frac{2 \Delta_N}{c_1 / N}) = O(N^{3/4}(\log N)^{3/4})$ integers $n \in [N, 2N]$ fail this condition.
+**1. Overlap bound $`|S_0 \cap [1, N]| = O((\log N)^2)`$:** Since $`\delta_0(x)`$ is strictly decreasing for $`x \ge 3`$, on every dyadic block $`[2^j, 2^{j+1}]`$ ($`2^j \ge a_1(c)`$ so $`\delta_0(2^j) < 1/4`$) every $`a \in S_0 \cap [2^j, 2^{j+1}]`$ satisfies $`\|a \alpha\| \le \frac{1}{2}\delta_0(2^j)`$ and $`\|a \beta\| \le \frac{1}{2}\delta_0(2^j)`$. Applying Lemma 6.1 with $`q = 1`$, $`\delta_1 = \delta_2 = \delta_0(2^j)`$, $`\kappa = 1`$, and $`L_j = (2^j + 1)\delta_0(2^j)^2 \asymp j`$ gives $`|S_0 \cap [2^j, 2^{j+1}]| = O(j)`$; summing over $`j \le \log_2 N`$ yields $`|S_0 \cap [1, N]| = O((\log N)^2)`$.
 
-3. **Zero-exception bulk cross-term via dyadic Lemma 6.1:** Fix large $n \ge n_0$ and set $R := \lfloor (\log n)^{1/3} / (\log\log n)^2 \rfloor$, $M := R^2 \asymp (\log n)^{2/3} / (\log\log n)^4$. Partition $[n/M, n/2]$ into $J = \lceil \log_2 M \rceil$ dyadic blocks $D_j = [n / 2^{j+1}, n / 2^j] \cap [n/M, n/2]$ ($1 \le j \le J$) and subdivide each $D_j$ into $R$ equal sub-intervals $I_{j, r} = [u_{j, r}, v_{j, r}]$ of length $\le \frac{n}{2^{j+1} R}$. On each $I_{j, r}$, both $\delta_0(a)$ and $\delta_0(n - a)$ vary by relative factor $1 + O(1/R)$, $\kappa_{j, r} \ll 2^{j/2} \le \sqrt{2 M}$, and $L_{j, r} \ll \frac{\log n}{2^{j/2} R}$. Applying Lemma 6.1 ($q = 1$) to the upper/lower constant-width boxes on every $I_{j, r}$ and summing via Cauchy–Schwarz over $r = 1, \dots, R$ and $j = 1, \dots, J$ yields total Lemma 6.1 error
-   $$O\!\left(\sum_{j=1}^{J} \Big(\sqrt{R \log n}\, \log\log n + R \cdot 2^{j/2} (\log\log n)^3\Big)\right) \;=\; O\!\left((\log\log n)^2 \sqrt{R \log n} + R^2 (\log\log n)^3\right) \;=\; O\!\left((\log n)^{2/3} \log\log n\right).$$
-   Combining the symmetric range $(n/2, n - n/M]$ with the main-term integral $2 \int_{n/M}^{n - n/M} \delta_0(t)\delta_0(n - t)\, dt = c \log n - O(\frac{\log n}{\sqrt{M}})$ (using $0 \le \log n - \sqrt{(\log n - A)(\log n - B)} \le A + B$) and variation error $O(\frac{\log n}{R})$ gives, for **every** $n \ge n_0$ with zero exceptions,
-   $$2 \sum_{a \in [n/M,\, n - n/M]} 1_{S_1}(a) 1_{S_2}(n - a) \;=\; c \log n + O\!\left((\log n)^{2/3} (\log\log n)^2\right).$$
+**2. Part (2) (Pointwise self-strip bound via 1D minimum gap):** Fix $`n \ge 6`$ and suppose $`a, b \in S_1`$ satisfy $`a + b = n`$ with $`3 \le a \le b`$ (so $`b \ge n/2`$). Because $`\delta_0`$ is strictly decreasing on $`[3, \infty)`$,
 
-4. **Part (1) (Global sharp lower bound everywhere in $\mathbb{N}$):** For every $n \ge n_0$, consider two exhaustive cases:
-   - *Case I: $\max(\|n \alpha\|, \|n \beta\|) > 10 (\log n)^{1/6} \delta_0(n/2)$.* Without loss of generality assume $\|n \beta\| > 10 (\log n)^{1/6} \delta_0(n/2)$. Any $a \in [3, n/2]$ with $a, n - a \in S_0$ satisfies $a \le K := \frac{c \log n}{2 \pi \|n \beta\|^2} < \frac{n}{100 (\log n)^{1/3}}$ (as in Step 2), together with $\|a \alpha - n \alpha\| \le \frac{1}{2}\delta_0(n/2)$ and $\|a \beta - n \beta\| \le \frac{1}{2}\delta_0(n/2)$. Applying Lemma 6.1 on $\{1, \dots, \lfloor K \rfloor\}$ with $q = 1$, $\delta_1 = \delta_2 = \delta_0(n/2)$, $\kappa = 1$, and $L = \lfloor K \rfloor \delta_0(n/2)^2 < \frac{c}{100 \pi}(\log n)^{2/3}$ yields $r_{S_0}(n) = O((\log n)^{2/3})$. Since $r_{S_1 \setminus S_0}(n), r_{S_2 \setminus S_0}(n) \ge 0$, we get $r_S(n) \ge 2(1_{S_1} * 1_{S_2})(n) - O((\log n)^{2/3}) \ge c \log n - O((\log n)^{2/3}(\log\log n)^2)$.
-   - *Case II: $\max(\|n \alpha\|, \|n \beta\|) \le 10 (\log n)^{1/6} \delta_0(n/2)$.* Put $I := \big[\frac{n}{10000 (\log n)^{1/3}},\; \frac{n}{5000 (\log n)^{1/3}}\big]$. For all large $n$ and every $a \in I$, $\frac{1}{2}\delta_0(a) > 17 (\log n)^{1/6} \delta_0(n/2) > \|n \beta\| + \frac{1}{2}\delta_0(n)$, so every $a \in I$ satisfying $\|a \beta - n \beta\| \le \frac{1}{2}\delta_0(n)$ automatically has both $a \in S_1$ and $n - a \in S_1$. By 1D discrepancy of $\beta \in \mathbf{Bad}$ on $I$, there are at least $|I|\delta_0(n) - O((\log n)^2) \ge c_2 \sqrt{n}(\log n)^{1/6}$ such integers $a \in I$. Removing the at most $2|S_0 \cap [1, n]| = O((\log n)^2)$ integers with $a \in S_0$ or $n - a \in S_0$ and noting $r_{S_0}(n) \le |S_0 \cap [1, n]| = O((\log n)^2)$ gives $r_{S_1 \setminus S_0}(n) - r_{S_0}(n) \ge c_2 \sqrt{n}(\log n)^{1/6} - O((\log n)^2) > 0$ for all large $n$, so again $r_S(n) \ge 2(1_{S_1} * 1_{S_2})(n) \ge c \log n - O((\log n)^{2/3}(\log\log n)^2)$.
+```math
+\|n \beta\| \;=\; \|a \beta + b \beta\| \;\le\; \frac{1}{2}\delta_0(a) + \frac{1}{2}\delta_0(n/2) \;\le\; \delta_0(a) \;=\; \sqrt{\frac{c \log a}{2 \pi a}},
+```
 
-   Combined with Part (3) below ($r_S(n)/\log n \to c$ along the infinite set $E$), this proves $\liminf_{n \to \infty} r_S(n)/\log n = c$.
+whence $`a \le K(n) := \frac{c \log n}{2 \pi \|n \beta\|^2}`$ (note $`\|n \beta\| > 0`$ since $`\beta \in \mathbf{Bad}`$ is irrational). Furthermore, $`b = n - a \in S_1`$ gives $`\|a \beta - n \beta\| = \|(n - a)\beta\| \le \frac{1}{2}\delta_0(n/2)`$, so $`a \beta \bmod 1`$ lies in an interval $`I_n \subset \mathbb{R}/\mathbb{Z}`$ of length $`\delta_0(n/2)`$ (which is $`< 1`$ for $`n \ge n_0(c)`$). Any two distinct integers $`a_1, a_2 \in [3, K(n)]`$ satisfy $`|a_1 - a_2| \le K(n)`$ and hence $`\|(a_1 - a_2)\beta\| \ge c_1 / K(n)`$ by $`\beta \in \mathbf{Bad}`$. Thus at most $`1 + \frac{K(n)\delta_0(n/2)}{c_1}`$ integers $`a \in [3, \min(K(n), n/2)]`$ can satisfy $`a \beta \bmod 1 \in I_n`$. Adding at most $`2`$ ordered pairs with $`\min(a, b) = 2`$ and doubling for $`a \leftrightarrow b`$ yields
 
-5. **Part (3) (Super-polynomial exceptional set via Lemma 6.1(2), global $O((\log n)^{3/2})$ bipartite bound, and zero-exception ultra-short tail):** For any tolerance $\tau(n) := \frac{\log n}{\omega(n)}$ with $1 \le \omega(n) \le \frac{(\log n)^{1/3}}{(\log\log n)^2}$, split $[2, n/2]$ into three zones using $R := \lceil C_0 \omega(n) \rceil$, $M_1 := \lceil (16 C_0 \omega(n))^2 \rceil \asymp \omega(n)^2$, and $M_2 := 2^{J_0}$ with $J_0 := \lfloor \frac{\sqrt{\log n}}{C_1 \omega(n)} \rfloor$ (so $M_2 = \exp(\Theta(\frac{\sqrt{\log n}}{\omega(n)}))$):
-   - *Bulk $[n/M_1, n/2]$ (and symmetric $[n/2, n - n/M_1]$):* Applying the two-sided rectangular-box bound Lemma 6.1(1) on $R$ subintervals per dyadic block gives variation error $O(\frac{\log n}{R})$, main-term tail $O(\frac{\log n}{\sqrt{M_1}})$, and Lemma 6.1(1) error $O(\sqrt{R\log n}(\log\log n)^2 + R M_1^{1/4}\log\log n + R(\log\log n)^4)$, each $\le \frac{1}{8}\tau(n)$ for large $C_0$, so $|2\sum_{a \in [n/M_1, n - n/M_1]} 1_{S_1}(a)1_{S_2}(n-a) - c\log n| \le \frac{3}{8}\tau(n)$ for **every** $n \ge n_0$.
-   - *Intermediate tail $[n/M_2, n/M_1)$ (and symmetric):* On each single dyadic block $D_j = [n/2^{j+1}, n/2^j]$ ($\lfloor\log_2 M_1\rfloor \le j \le J_0$, no subdivision $R = 1$), applying the one-sided $\log$-free bound Lemma 6.1(2) with $K_j = n/2^{j+1}$, $\delta_1 = \delta_0(n/2^{j+1})$, $\delta_2 = \delta_0(n/2)$ yields $\sqrt{\kappa_j L_j} = \sqrt{K_j}\delta_1 \ll \sqrt{c\log n}$ and $L_j \ll c\log n / 2^{j/2}$, so $\sum_{a \in D_j} 1_{S_1}(a)1_{S_2}(n-a) \ll \frac{c\log n}{2^{j/2}} + \sqrt{c\log n} + 1$. Summing over $\lfloor\log_2 M_1\rfloor \le j \le J_0$ gives $O(\frac{c\log n}{\sqrt{M_1}} + J_0\sqrt{c\log n}) \le \frac{1}{8}\tau(n)$ for **every** $n \ge n_0$ (choosing $C_1$ large enough). Summing the same bound over all $1 \le j \le \log_2 n$ immediately proves the global zero-exception bipartite upper bound $(1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \ll (\log n)^{3/2}$ for every $n \ge 4$.
-   - *Deep tail $[2, n/M_2)$:* On each dyadic block $[Y, 2Y]$ ($Y = 2^m \ge Y_0$), call $n \in [Y, 2Y]$ good ($n \in E_\omega$) if (i) $\|n\alpha\|, \|n\beta\| \ge \Delta_Y$ (excludes $O(Y^{3/4}(\log Y)^{3/4})$ integers and forces $r_{S_1}(n), r_{S_2}(n), r_{S_0}(n) \le 5$), and (ii) $T_{M_2}(n) := 2\sum_{a \in [2, n/M_2)} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le \frac{1}{4}\tau(Y)$. Since $\sum_{n=Y}^{2Y} T_{M_2}(n) \ll \frac{Y\log Y}{\sqrt{M_2(Y)}}$, Markov's inequality excludes at most $O(\frac{Y\log Y}{\tau(Y)\sqrt{M_2(Y)}}) = O(Y\,\omega(Y)\exp(-c_2\frac{\sqrt{\log Y}}{\omega(Y)}))$ integers in $[Y, 2Y]$. Summing over dyadic $Y \le N$ yields $|[1, N] \setminus E_\omega| = O(N\,\omega(N)\exp(-c_2\frac{\sqrt{\log N}}{\omega(N)}))$.
-   - *Ultra-short tail $[2, \Delta(n))$:* If $a_1 < a_2 \in [2, \Delta(n))$ both satisfy $n - a_1, n - a_2 \in S_2$, then $h := a_2 - a_1 < \Delta(n)$ satisfies $\|h\alpha\| \le \frac{1}{2}\delta_0(n - a_1) + \frac{1}{2}\delta_0(n - a_2) \le \delta_0(n/2) = \sqrt{\frac{c\log(n/2)}{\pi n}}$, contradicting $h\|h\alpha\| \ge c_1$; hence $\sum_{a \in [2, \Delta(n))} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le 2$ for every $n \ge n_0$. *(Consequence for Bipartite Corollary 6A: Combining the stretched-exponential exceptional set at $\omega(n) = (\log n)^{1/3}/(\log\log n)^2$ with the global zero-exception upper bound $2(1_{S_1}*1_{S_2})(n) \ll (\log n)^{3/2}$ yields, for every real $1 \le p < \infty$, the $L^p$-Cesàro convergence rate $(\frac{1}{N}\sum_{n=1}^N |2(1_{S_1}*1_{S_2})(n) - c\log n|^p)^{1/p} = O_p((\log N)^{2/3}(\log\log N)^2)$, whereas for the self-convolution $r_S(n)$ the $O(\sqrt{N\log N})$ self-strip spikes carry $\Theta(N\log N)$ total $L^1$ mass — explaining precisely why $S$ escapes Theorem 11's $L^1$-Cesàro equidistribution obstruction.)* (Verified in `verify_theorem6_sharp.py` and `verify_lemma6_1_sharp.py` up to $N = 400{,}000$.) $\blacksquare$
+```math
+r_{S_1}(n) \;\le\; 4 + \frac{2 K(n) \delta_0(n/2)}{c_1} \;=\; 4 + \frac{c^{3/2} (\log n)^{3/2}}{\pi^{3/2} c_1 \sqrt{n}\, \|n \beta\|^2}
+```
+
+(and symmetrically for $`r_{S_2}(n)`$ with $`\alpha`$). Setting $`\Delta_N := \big(\frac{c^{3/2}}{\pi^{3/2} c_1}\big)^{1/2} N^{-1/4}(\log N)^{3/4}`$, every $`n \in [N, 2N]`$ with $`\|n \beta\| \ge \Delta_N`$ and $`\|n \alpha\| \ge \Delta_N`$ satisfies $`r_{S_1}(n) \le 5`$ and $`r_{S_2}(n) \le 5`$; by the same 1D minimum-gap bound on $`[N, 2N]`$, at most $`2(1 + \frac{2 \Delta_N}{c_1 / N}) = O(N^{3/4}(\log N)^{3/4})`$ integers $`n \in [N, 2N]`$ fail this condition.
+
+**3. Zero-exception bulk cross-term via dyadic Lemma 6.1:** Fix large $`n \ge n_0`$ and set $`R := \lfloor (\log n)^{1/3} / (\log\log n)^2 \rfloor`$, $`M := R^2 \asymp (\log n)^{2/3} / (\log\log n)^4`$. Partition $`[n/M, n/2]`$ into $`J = \lceil \log_2 M \rceil`$ dyadic blocks $`D_j = [n / 2^{j+1}, n / 2^j] \cap [n/M, n/2]`$ ($`1 \le j \le J`$) and subdivide each $`D_j`$ into $`R`$ equal sub-intervals $`I_{j, r} = [u_{j, r}, v_{j, r}]`$ of length $`\le \frac{n}{2^{j+1} R}`$. On each $`I_{j, r}`$, both $`\delta_0(a)`$ and $`\delta_0(n - a)`$ vary by relative factor $`1 + O(1/R)`$, $`\kappa_{j, r} \ll 2^{j/2} \le \sqrt{2 M}`$, and $`L_{j, r} \ll \frac{\log n}{2^{j/2} R}`$. Applying Lemma 6.1 ($`q = 1`$) to the upper/lower constant-width boxes on every $`I_{j, r}`$ and summing via Cauchy–Schwarz over $`r = 1, \dots, R`$ and $`j = 1, \dots, J`$ yields total Lemma 6.1 error
+
+```math
+O\!\left(\sum_{j=1}^{J} \Big(\sqrt{R \log n}\, \log\log n + R \cdot 2^{j/2} (\log\log n)^3\Big)\right) \;=\; O\!\left((\log\log n)^2 \sqrt{R \log n} + R^2 (\log\log n)^3\right) \;=\; O\!\left((\log n)^{2/3} \log\log n\right).
+```
+
+Combining the symmetric range $`(n/2, n - n/M]`$ with the main-term integral $`2 \int_{n/M}^{n - n/M} \delta_0(t)\delta_0(n - t)\, dt = c \log n - O(\frac{\log n}{\sqrt{M}})`$ (using $`0 \le \log n - \sqrt{(\log n - A)(\log n - B)} \le A + B`$) and variation error $`O(\frac{\log n}{R})`$ gives, for **every** $`n \ge n_0`$ with zero exceptions,
+
+```math
+2 \sum_{a \in [n/M,\, n - n/M]} 1_{S_1}(a) 1_{S_2}(n - a) \;=\; c \log n + O\!\left((\log n)^{2/3} (\log\log n)^2\right).
+```
+
+**4. Part (1) (Global sharp lower bound everywhere in $`\mathbb{N}`$):** For every $`n \ge n_0`$, consider two exhaustive cases:
+
+— *Case I: $`\max(\|n \alpha\|, \|n \beta\|) > 10 (\log n)^{1/6} \delta_0(n/2)`$.* Without loss of generality assume $`\|n \beta\| > 10 (\log n)^{1/6} \delta_0(n/2)`$. Any $`a \in [3, n/2]`$ with $`a, n - a \in S_0`$ satisfies $`a \le K := \frac{c \log n}{2 \pi \|n \beta\|^2} < \frac{n}{100 (\log n)^{1/3}}`$ (as in Step 2), together with $`\|a \alpha - n \alpha\| \le \frac{1}{2}\delta_0(n/2)`$ and $`\|a \beta - n \beta\| \le \frac{1}{2}\delta_0(n/2)`$. Applying Lemma 6.1 on $`\{1, \dots, \lfloor K \rfloor\}`$ with $`q = 1`$, $`\delta_1 = \delta_2 = \delta_0(n/2)`$, $`\kappa = 1`$, and $`L = \lfloor K \rfloor \delta_0(n/2)^2 < \frac{c}{100 \pi}(\log n)^{2/3}`$ yields $`r_{S_0}(n) = O((\log n)^{2/3})`$. Since $`r_{S_1 \setminus S_0}(n), r_{S_2 \setminus S_0}(n) \ge 0`$, we get $`r_S(n) \ge 2(1_{S_1} * 1_{S_2})(n) - O((\log n)^{2/3}) \ge c \log n - O((\log n)^{2/3}(\log\log n)^2)`$.
+
+— *Case II: $`\max(\|n \alpha\|, \|n \beta\|) \le 10 (\log n)^{1/6} \delta_0(n/2)`$.* Put $`I := \big[\frac{n}{10000 (\log n)^{1/3}},\; \frac{n}{5000 (\log n)^{1/3}}\big]`$. For all large $`n`$ and every $`a \in I`$, $`\frac{1}{2}\delta_0(a) > 17 (\log n)^{1/6} \delta_0(n/2) > \|n \beta\| + \frac{1}{2}\delta_0(n)`$, so every $`a \in I`$ satisfying $`\|a \beta - n \beta\| \le \frac{1}{2}\delta_0(n)`$ automatically has both $`a \in S_1`$ and $`n - a \in S_1`$. By 1D discrepancy of $`\beta \in \mathbf{Bad}`$ on $`I`$, there are at least $`|I|\delta_0(n) - O((\log n)^2) \ge c_2 \sqrt{n}(\log n)^{1/6}`$ such integers $`a \in I`$. Removing the at most $`2|S_0 \cap [1, n]| = O((\log n)^2)`$ integers with $`a \in S_0`$ or $`n - a \in S_0`$ and noting $`r_{S_0}(n) \le |S_0 \cap [1, n]| = O((\log n)^2)`$ gives $`r_{S_1 \setminus S_0}(n) - r_{S_0}(n) \ge c_2 \sqrt{n}(\log n)^{1/6} - O((\log n)^2) > 0`$ for all large $`n`$, so again $`r_S(n) \ge 2(1_{S_1} * 1_{S_2})(n) \ge c \log n - O((\log n)^{2/3}(\log\log n)^2)`$.
+
+Combined with Part (3) below ($`r_S(n)/\log n \to c`$ along the infinite set $`E`$), this proves $`\liminf_{n \to \infty} r_S(n)/\log n = c`$.
+
+**5. Part (3) (Super-polynomial exceptional set via Lemma 6.1(2), global $`O((\log n)^{3/2})`$ bipartite bound, and zero-exception ultra-short tail):** For any tolerance $`\tau(n) := \frac{\log n}{\omega(n)}`$ with $`1 \le \omega(n) \le \frac{(\log n)^{1/3}}{(\log\log n)^2}`$, split $`[2, n/2]`$ into three zones using $`R := \lceil C_0 \omega(n) \rceil`$, $`M_1 := \lceil (16 C_0 \omega(n))^2 \rceil \asymp \omega(n)^2`$, and $`M_2 := 2^{J_0}`$ with $`J_0 := \lfloor \frac{\sqrt{\log n}}{C_1 \omega(n)} \rfloor`$ (so $`M_2 = \exp(\Theta(\frac{\sqrt{\log n}}{\omega(n)}))`$):
+
+— *Bulk $`[n/M_1, n/2]`$ (and symmetric $`[n/2, n - n/M_1]`$):* Applying the two-sided rectangular-box bound Lemma 6.1(1) on $`R`$ subintervals per dyadic block gives variation error $`O(\frac{\log n}{R})`$, main-term tail $`O(\frac{\log n}{\sqrt{M_1}})`$, and Lemma 6.1(1) error $`O(\sqrt{R\log n}(\log\log n)^2 + R M_1^{1/4}\log\log n + R(\log\log n)^4)`$, each $`\le \frac{1}{8}\tau(n)`$ for large $`C_0`$, so $`|2\sum_{a \in [n/M_1, n - n/M_1]} 1_{S_1}(a)1_{S_2}(n-a) - c\log n| \le \frac{3}{8}\tau(n)`$ for **every** $`n \ge n_0`$.
+
+— *Intermediate tail $`[n/M_2, n/M_1)`$ (and symmetric):* On each single dyadic block $`D_j = [n/2^{j+1}, n/2^j]`$ ($`\lfloor\log_2 M_1\rfloor \le j \le J_0`$, no subdivision $`R = 1`$), applying the one-sided $`\log`$-free bound Lemma 6.1(2) with $`K_j = n/2^{j+1}`$, $`\delta_1 = \delta_0(n/2^{j+1})`$, $`\delta_2 = \delta_0(n/2)`$ yields $`\sqrt{\kappa_j L_j} = \sqrt{K_j}\delta_1 \ll \sqrt{c\log n}`$ and $`L_j \ll c\log n / 2^{j/2}`$, so $`\sum_{a \in D_j} 1_{S_1}(a)1_{S_2}(n-a) \ll \frac{c\log n}{2^{j/2}} + \sqrt{c\log n} + 1`$. Summing over $`\lfloor\log_2 M_1\rfloor \le j \le J_0`$ gives $`O(\frac{c\log n}{\sqrt{M_1}} + J_0\sqrt{c\log n}) \le \frac{1}{8}\tau(n)`$ for **every** $`n \ge n_0`$ (choosing $`C_1`$ large enough). Summing the same bound over all $`1 \le j \le \log_2 n`$ immediately proves the global zero-exception bipartite upper bound $`(1_{S_1} *_{\mathbb{Z}} 1_{S_2})(n) \ll (\log n)^{3/2}`$ for every $`n \ge 4`$.
+
+— *Deep tail $`[2, n/M_2)`$:* On each dyadic block $`[Y, 2Y]`$ ($`Y = 2^m \ge Y_0`$), call $`n \in [Y, 2Y]`$ good ($`n \in E_\omega`$) if (i) $`\|n\alpha\|, \|n\beta\| \ge \Delta_Y`$ (excludes $`O(Y^{3/4}(\log Y)^{3/4})`$ integers and forces $`r_{S_1}(n), r_{S_2}(n), r_{S_0}(n) \le 5`$), and (ii) $`T_{M_2}(n) := 2\sum_{a \in [2, n/M_2)} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le \frac{1}{4}\tau(Y)`$. Since $`\sum_{n=Y}^{2Y} T_{M_2}(n) \ll \frac{Y\log Y}{\sqrt{M_2(Y)}}`$, Markov's inequality excludes at most $`O(\frac{Y\log Y}{\tau(Y)\sqrt{M_2(Y)}}) = O(Y\,\omega(Y)\exp(-c_2\frac{\sqrt{\log Y}}{\omega(Y)}))`$ integers in $`[Y, 2Y]`$. Summing over dyadic $`Y \le N`$ yields $`|[1, N] \setminus E_\omega| = O(N\,\omega(N)\exp(-c_2\frac{\sqrt{\log N}}{\omega(N)}))`$.
+
+— *Ultra-short tail $`[2, \Delta(n))`$:* If $`a_1 < a_2 \in [2, \Delta(n))`$ both satisfy $`n - a_1, n - a_2 \in S_2`$, then $`h := a_2 - a_1 < \Delta(n)`$ satisfies $`\|h\alpha\| \le \frac{1}{2}\delta_0(n - a_1) + \frac{1}{2}\delta_0(n - a_2) \le \delta_0(n/2) = \sqrt{\frac{c\log(n/2)}{\pi n}}`$, contradicting $`h\|h\alpha\| \ge c_1`$; hence $`\sum_{a \in [2, \Delta(n))} (1_{S_1}(a)1_{S_2}(n-a) + 1_{S_2}(a)1_{S_1}(n-a)) \le 2`$ for every $`n \ge n_0`$. *(Consequence for Bipartite Corollary 6A: Combining the stretched-exponential exceptional set at $`\omega(n) = (\log n)^{1/3}/(\log\log n)^2`$ with the global zero-exception upper bound $`2(1_{S_1}*1_{S_2})(n) \ll (\log n)^{3/2}`$ yields, for every real $`1 \le p < \infty`$, the $`L^p`$-Cesàro convergence rate $`(\frac{1}{N}\sum_{n=1}^N |2(1_{S_1}*1_{S_2})(n) - c\log n|^p)^{1/p} = O_p((\log N)^{2/3}(\log\log N)^2)`$, whereas for the self-convolution $`r_S(n)`$ the $`O(\sqrt{N\log N})`$ self-strip spikes carry $`\Theta(N\log N)`$ total $`L^1`$ mass — explaining precisely why $`S`$ escapes Theorem 11's $`L^1`$-Cesàro equidistribution obstruction.)* (Verified in `verify_theorem6_sharp.py` and `verify_lemma6_1_sharp.py` up to $`N = 400{,}000`$.) $`\blacksquare`$
 
 ---
 
 ## Theorem 7 (High-Moment Non-Pairing Fourier Cancellation Dichotomy)
 
-This theorem proves rigorously that any solution $A \subseteq \mathbb{N}$ to Erdős Problem #66 must break Gaussian/pseudorandom Fourier phase behavior at moment order $m = \lceil 48 c \varepsilon_N^2 \log N \rceil \ll \log N$ — a regime strictly separated from Erdős's 1956 random model ($c \varepsilon^2 > 6$).
+This theorem proves rigorously that any solution $`A \subseteq \mathbb{N}`$ to Erdős Problem #66 must break Gaussian/pseudorandom Fourier phase behavior at moment order $`m = \lceil 48 c \varepsilon_N^2 \log N \rceil \ll \log N`$ — a regime strictly separated from Erdős's 1956 random model ($`c \varepsilon^2 > 6`$).
 
-**Theorem 7.** Suppose $A \subseteq \mathbb{N}$ satisfies $r_A(n) = c \log n + e(n)$ with $c > 0$ and $\varepsilon_N := \sup_{n \ge N^{1/2}} |e(n)| / (c \log n) \to 0$. Then there exist infinitely many integers $N \to \infty$ for which the zero-padded error vector $e_N(n) := e(n) \mathbf{1}_{N^{1/2} \le n \le N}$ on $\mathbb{Z}/(2N)\mathbb{Z}$ satisfies $\frac{1}{N} \sum_{N^{1/2} \le n \le N} e(n)^2 \ge \frac{1}{4} c \log N$, and for every such sufficiently large $N$, setting $m := \lceil 48 c \varepsilon_N^2 \log N \rceil = o(\log N)$, at least one of the following holds:
-1. **(Massive Fourier spike):** $\max_{\xi \in \mathbb{Z}/(2N)\mathbb{Z}} |\widehat{e_N}(\xi)| > \frac{N}{20 \varepsilon_N}$ (exceeding random $\Theta(\sqrt{N}\log N)$ by a factor $\gg \sqrt{N}/(\varepsilon_N \log N)$); or
-2. **(Near-complete non-pairing $2m$-tuple Fourier phase cancellation):**
-   $$\frac{1}{(2N)^{2m}} \sum_{\substack{\xi_1 + \dots + \xi_{2m} \equiv 0 \pmod{2N} \\ \text{not a distinct }\pm\text{-pairing}}} \widehat{e_N}(\xi_1) \cdots \widehat{e_N}(\xi_{2m}) \;\le\; -\big(1 - 2^{-m}\big)\, (2m - 1)!! \left(\frac{c \log N}{16}\right)^m.$$
+**Theorem 7.** Suppose $`A \subseteq \mathbb{N}`$ satisfies $`r_A(n) = c \log n + e(n)`$ with $`c > 0`$ and $`\varepsilon_N := \sup_{n \ge N^{1/2}} |e(n)| / (c \log n) \to 0`$. Then there exist infinitely many integers $`N \to \infty`$ for which the zero-padded error vector $`e_N(n) := e(n) \mathbf{1}_{N^{1/2} \le n \le N}`$ on $`\mathbb{Z}/(2N)\mathbb{Z}`$ satisfies $`\frac{1}{N} \sum_{N^{1/2} \le n \le N} e(n)^2 \ge \frac{1}{4} c \log N`$, and for every such sufficiently large $`N`$, setting $`m := \lceil 48 c \varepsilon_N^2 \log N \rceil = o(\log N)`$, at least one of the following holds:
+
+**1. (Massive Fourier spike):** $`\max_{\xi \in \mathbb{Z}/(2N)\mathbb{Z}} |\widehat{e_N}(\xi)| > \frac{N}{20 \varepsilon_N}`$ (exceeding random $`\Theta(\sqrt{N}\log N)`$ by a factor $`\gg \sqrt{N}/(\varepsilon_N \log N)`$); or
+
+**2. (Near-complete non-pairing $`2m`$-tuple Fourier phase cancellation):**
+
+```math
+\frac{1}{(2N)^{2m}} \sum_{\substack{\xi_1 + \dots + \xi_{2m} \equiv 0 \pmod{2N} \\ \text{not a distinct }\pm\text{-pairing}}} \widehat{e_N}(\xi_1) \cdots \widehat{e_N}(\xi_{2m}) \;\le\; -\big(1 - 2^{-m}\big)\, (2m - 1)!! \left(\frac{c \log N}{16}\right)^m.
+```
 
 ### Proof
-1. **Unweighted $L^2$ scale extraction via Abel summation:** Suppose toward a contradiction that $\sum_{n \le X} e(n)^2 < \frac{1}{3} c X \log X$ for all $X \ge X_0$. Summation by parts gives
-   $$\sum_{n=0}^{\infty} e(n)^2 e^{-2n/N} = \int_0^\infty \left(\sum_{n \le x} e(n)^2\right) \frac{2}{N} e^{-2x/N}\, dx \le \left(\frac{1}{3} + o(1)\right) \frac{c N \log N}{2},$$
-   contradicting Theorem 3 ($H = 1$), which forces $\sum_{n=0}^\infty e(n)^2 e^{-2n/N} \ge (1 - o(1)) \frac{c N \log N}{2}$. Thus infinitely many $N \to \infty$ satisfy $\sum_{n \le N} e(n)^2 \ge \frac{1}{3} c N \log N$. Removing $n < N^{1/2}$ (at most $O(N^{1/2} (\log N)^2) = o(N \log N)$) yields $\sum_{N^{1/2} \le n \le N} e(n)^2 \ge \frac{1}{4} c N \log N$ for infinitely many $N$.
 
-2. **Wick distinct-pairing lower bound:** Fix such a large $N$, set $Q := 2N$, and note $\sigma_N^2 := \frac{1}{Q^2} \sum_{\xi \in \mathbb{Z}/Q\mathbb{Z}} |\widehat{e_N}(\xi)|^2 = \frac{1}{Q} \sum_{n=0}^{Q-1} e_N(n)^2 \ge \frac{1}{8} c \log N$. By Parseval / discrete Fourier inversion,
-   $$\frac{1}{Q} \sum_{n=0}^{Q-1} e_N(n)^{2m} = \frac{1}{Q^{2m}} \sum_{\xi_1 + \dots + \xi_{2m} \equiv 0 \pmod Q} \widehat{e_N}(\xi_1) \cdots \widehat{e_N}(\xi_{2m}).$$
-   Call a $2m$-tuple $(\xi_1, \dots, \xi_{2m})$ a *distinct $\pm$-pairing* if there is a perfect matching of $\{1, \dots, 2m\}$ into $m$ pairs $\{i_r, j_r\}$ such that $\xi_{i_r} = -\xi_{j_r} \pmod Q$, $\xi_{i_r} \notin \{0, N\}$, and the $m$ unordered sets $\{\xi_{i_r}, -\xi_{i_r}\}$ are pairwise distinct. Because $e_N$ is real-valued, $\widehat{e_N}(-\xi) = \overline{\widehat{e_N}(\xi)}$, so each distinct $\pm$-pairing contributes $\prod_{r=1}^m |\widehat{e_N}(\xi_{i_r})|^2 \ge 0$, and each distinct $\pm$-pairing corresponds to a unique matching.
+**1. Unweighted $`L^2`$ scale extraction via Abel summation:** Suppose toward a contradiction that $`\sum_{n \le X} e(n)^2 < \frac{1}{3} c X \log X`$ for all $`X \ge X_0`$. Summation by parts gives
 
-   Suppose (1) fails, so $\|\widehat{e_N}\|_\infty \le \frac{N}{20 \varepsilon_N}$. Since $\sigma_N^2 \ge \frac{1}{8} c \log N$ and $\varepsilon_N \ge \frac{1}{2\sqrt{c \log N}}$ (from $\frac{1}{4} c \log N \le \frac{1}{N}\sum e_N(n)^2 \le \varepsilon_N^2 c^2 (\log N)^2$), we have $m = \lceil 48 c \varepsilon_N^2 \log N \rceil \le 50 c \varepsilon_N^2 \log N$, hence
-   $$2 m \frac{\|\widehat{e_N}\|_\infty^2}{Q^2} \le 100 c \varepsilon_N^2 \log N \cdot \frac{1}{1600 \varepsilon_N^2} = \frac{c \log N}{16} \le \frac{1}{2} \sigma_N^2.$$
-   Choosing $\xi_{i_1}, \dots, \xi_{i_m}$ sequentially (excluding $\{0, N\}$ and at most $2(r - 1)$ previous $\pm \xi_{i_s}$ at step $r$), each factor has remaining sum $\ge Q^2 \sigma_N^2 - 2 m \|\widehat{e_N}\|_\infty^2 \ge \frac{1}{2} Q^2 \sigma_N^2 \ge Q^2 \frac{c \log N}{16}$. Summing over all $(2m - 1)!!$ matchings gives
-   $$W_{2m}^{\text{distinct}} \ge (2m - 1)!! \left(\frac{c \log N}{16}\right)^m.$$
-   Using $(2m - 1)!! \ge (2m / e)^m$ for all $m \ge 1$ and $m \ge 48 c \varepsilon_N^2 \log N$,
-   $$W_{2m}^{\text{distinct}} \ge \left(\frac{2 m c \log N}{16 e}\right)^m \ge \left(\frac{6}{e} \, \varepsilon_N^2 c^2 (\log N)^2\right)^m > 2^m (\varepsilon_N c \log N)^{2m}.$$
-   Meanwhile, the total empirical $2m$-th moment satisfies $\frac{1}{Q}\sum_{n=0}^{Q-1} e_N(n)^{2m} \le \frac{1}{2}(\varepsilon_N c \log N)^{2m} < 2^{-m} W_{2m}^{\text{distinct}}$. Subtracting $W_{2m}^{\text{distinct}}$ yields (2). $\blacksquare$
+```math
+\sum_{n=0}^{\infty} e(n)^2 e^{-2n/N} = \int_0^\infty \left(\sum_{n \le x} e(n)^2\right) \frac{2}{N} e^{-2x/N}\, dx \le \left(\frac{1}{3} + o(1)\right) \frac{c N \log N}{2},
+```
+
+contradicting Theorem 3 ($`H = 1`$), which forces $`\sum_{n=0}^\infty e(n)^2 e^{-2n/N} \ge (1 - o(1)) \frac{c N \log N}{2}`$. Thus infinitely many $`N \to \infty`$ satisfy $`\sum_{n \le N} e(n)^2 \ge \frac{1}{3} c N \log N`$. Removing $`n < N^{1/2}`$ (at most $`O(N^{1/2} (\log N)^2) = o(N \log N)`$) yields $`\sum_{N^{1/2} \le n \le N} e(n)^2 \ge \frac{1}{4} c N \log N`$ for infinitely many $`N`$.
+
+**2. Wick distinct-pairing lower bound:** Fix such a large $`N`$, set $`Q := 2N`$, and note $`\sigma_N^2 := \frac{1}{Q^2} \sum_{\xi \in \mathbb{Z}/Q\mathbb{Z}} |\widehat{e_N}(\xi)|^2 = \frac{1}{Q} \sum_{n=0}^{Q-1} e_N(n)^2 \ge \frac{1}{8} c \log N`$. By Parseval / discrete Fourier inversion,
+
+```math
+\frac{1}{Q} \sum_{n=0}^{Q-1} e_N(n)^{2m} = \frac{1}{Q^{2m}} \sum_{\xi_1 + \dots + \xi_{2m} \equiv 0 \pmod Q} \widehat{e_N}(\xi_1) \cdots \widehat{e_N}(\xi_{2m}).
+```
+
+Call a $`2m`$-tuple $`(\xi_1, \dots, \xi_{2m})`$ a *distinct $`\pm`$-pairing* if there is a perfect matching of $`\{1, \dots, 2m\}`$ into $`m`$ pairs $`\{i_r, j_r\}`$ such that $`\xi_{i_r} = -\xi_{j_r} \pmod Q`$, $`\xi_{i_r} \notin \{0, N\}`$, and the $`m`$ unordered sets $`\{\xi_{i_r}, -\xi_{i_r}\}`$ are pairwise distinct. Because $`e_N`$ is real-valued, $`\widehat{e_N}(-\xi) = \overline{\widehat{e_N}(\xi)}`$, so each distinct $`\pm`$-pairing contributes $`\prod_{r=1}^m |\widehat{e_N}(\xi_{i_r})|^2 \ge 0`$, and each distinct $`\pm`$-pairing corresponds to a unique matching.
+
+Suppose (1) fails, so $`\|\widehat{e_N}\|_\infty \le \frac{N}{20 \varepsilon_N}`$. Since $`\sigma_N^2 \ge \frac{1}{8} c \log N`$ and $`\varepsilon_N \ge \frac{1}{2\sqrt{c \log N}}`$ (from $`\frac{1}{4} c \log N \le \frac{1}{N}\sum e_N(n)^2 \le \varepsilon_N^2 c^2 (\log N)^2`$), we have $`m = \lceil 48 c \varepsilon_N^2 \log N \rceil \le 50 c \varepsilon_N^2 \log N`$, hence
+
+```math
+2 m \frac{\|\widehat{e_N}\|_\infty^2}{Q^2} \le 100 c \varepsilon_N^2 \log N \cdot \frac{1}{1600 \varepsilon_N^2} = \frac{c \log N}{16} \le \frac{1}{2} \sigma_N^2.
+```
+
+Choosing $`\xi_{i_1}, \dots, \xi_{i_m}`$ sequentially (excluding $`\{0, N\}`$ and at most $`2(r - 1)`$ previous $`\pm \xi_{i_s}`$ at step $`r`$), each factor has remaining sum $`\ge Q^2 \sigma_N^2 - 2 m \|\widehat{e_N}\|_\infty^2 \ge \frac{1}{2} Q^2 \sigma_N^2 \ge Q^2 \frac{c \log N}{16}`$. Summing over all $`(2m - 1)!!`$ matchings gives
+
+```math
+W_{2m}^{\text{distinct}} \ge (2m - 1)!! \left(\frac{c \log N}{16}\right)^m.
+```
+
+Using $`(2m - 1)!! \ge (2m / e)^m`$ for all $`m \ge 1`$ and $`m \ge 48 c \varepsilon_N^2 \log N`$,
+
+```math
+W_{2m}^{\text{distinct}} \ge \left(\frac{2 m c \log N}{16 e}\right)^m \ge \left(\frac{6}{e} \, \varepsilon_N^2 c^2 (\log N)^2\right)^m > 2^m (\varepsilon_N c \log N)^{2m}.
+```
+
+Meanwhile, the total empirical $`2m`$-th moment satisfies $`\frac{1}{Q}\sum_{n=0}^{Q-1} e_N(n)^{2m} \le \frac{1}{2}(\varepsilon_N c \log N)^{2m} < 2^{-m} W_{2m}^{\text{distinct}}`$. Subtracting $`W_{2m}^{\text{distinct}}`$ yields (2). $`\blacksquare`$
 
 ---
 
 ## Theorem 8 (Impossibility of Deterministic Core + Independent Random Layer Hybrids)
 
-Extending Theorem C of `HANDOFF_from_parallel_run.md` (which proves that purely independent random sets with $p_a \le 1 - \delta$ fail Erdős Problem #66 almost surely) via symmetric high/low private-variable decoupling, we prove that **no** hybrid set formed by overlaying an independent random layer onto an arbitrary deterministic core can solve Erdős Problem #66 — ruling out adding an independent random repair or filler layer on top of Theorem 2C, Theorem 2D, Theorem 6, or any other deterministic backbone.
+Extending Theorem C of `HANDOFF_from_parallel_run.md` (which proves that purely independent random sets with $`p_a \le 1 - \delta`$ fail Erdős Problem #66 almost surely) via symmetric high/low private-variable decoupling, we prove that **no** hybrid set formed by overlaying an independent random layer onto an arbitrary deterministic core can solve Erdős Problem #66 — ruling out adding an independent random repair or filler layer on top of Theorem 2C, Theorem 2D, Theorem 6, or any other deterministic backbone.
 
-**Theorem 8.** Let $A_{\mathrm{det}} \subseteq \mathbb{N}_0$ be an arbitrary deterministic subset, and let $(x_a)_{a \in \mathbb{N}_0}$ be independent $\{0, 1\}$-valued random variables with $x_a \equiv 1$ for $a \in A_{\mathrm{det}}$ and $p_a := \mathbb{P}(x_a = 1) \le 1 - \delta$ for all sufficiently large $a \notin A_{\mathrm{det}}$ (for a fixed $\delta \in (0, 1)$). Set $A := \{a \in \mathbb{N}_0 : x_a = 1\} = A_{\mathrm{det}} \cup A_{\mathrm{rand}}$, $R(n) := (1_A * 1_A)(n)$, and define the expected non-deterministic unordered representation count
-$$\nu_n := \sum_{\substack{0 \le a < n/2 \\ \{a, n - a\} \not\subseteq A_{\mathrm{det}}}} p_a p_{n - a}.$$
-Suppose there exist constants $\rho > 0$ and $\gamma > 0$ such that for infinitely many integers $M_0 \ge 1$,
-$$\Big| \big\{ n \in [2 M_0, 4 M_0) : \nu_n \ge \rho \log n \big\} \Big| \ge 2 \gamma M_0.$$
-Then, almost surely, $R(n) / \log n$ does not converge to any limit in $(0, \infty)$.
+**Theorem 8.** Let $`A_{\mathrm{det}} \subseteq \mathbb{N}_0`$ be an arbitrary deterministic subset, and let $`(x_a)_{a \in \mathbb{N}_0}`$ be independent $`\{0, 1\}`$-valued random variables with $`x_a \equiv 1`$ for $`a \in A_{\mathrm{det}}`$ and $`p_a := \mathbb{P}(x_a = 1) \le 1 - \delta`$ for all sufficiently large $`a \notin A_{\mathrm{det}}`$ (for a fixed $`\delta \in (0, 1)`$). Set $`A := \{a \in \mathbb{N}_0 : x_a = 1\} = A_{\mathrm{det}} \cup A_{\mathrm{rand}}`$, $`R(n) := (1_A * 1_A)(n)`$, and define the expected non-deterministic unordered representation count
 
-*(Note: Setting $A_{\mathrm{det}} = \emptyset$ recovers Theorem C of `HANDOFF_from_parallel_run.md`; for the quantitative Corollary C1 there, note that the step $\varepsilon = \sqrt{\delta / (160 c)} < 1/10$ requires $c > \frac{5}{8}\delta$, so the unconditional quantitative gap is $c - \liminf R(n)/\log n \ge \min(c/11, \sqrt{\delta c / 160})$.)*
+```math
+\nu_n := \sum_{\substack{0 \le a < n/2 \\ \{a, n - a\} \not\subseteq A_{\mathrm{det}}}} p_a p_{n - a}.
+```
+
+Suppose there exist constants $`\rho > 0`$ and $`\gamma > 0`$ such that for infinitely many integers $`M_0 \ge 1`$,
+
+```math
+\Big| \big\{ n \in [2 M_0, 4 M_0) : \nu_n \ge \rho \log n \big\} \Big| \ge 2 \gamma M_0.
+```
+
+Then, almost surely, $`R(n) / \log n`$ does not converge to any limit in $`(0, \infty)`$.
+
+*(Note: Setting $`A_{\mathrm{det}} = \emptyset`$ recovers Theorem C of `HANDOFF_from_parallel_run.md`; for the quantitative Corollary C1 there, note that the step $`\varepsilon = \sqrt{\delta / (160 c)} < 1/10`$ requires $`c > \frac{5}{8}\delta`$, so the unconditional quantitative gap is $`c - \liminf R(n)/\log n \ge \min(c/11, \sqrt{\delta c / 160})`$.)*
 
 ### Proof
 
-1. **Kolmogorov 0–1 reduction and Tauberian mean:** Changing $x_0, \dots, x_{m-1}$ alters $R(n)$ by at most $2m$, so $\Omega^* := \{\lim R(n)/\log n \in (0, \infty)\}$ and the limit $L$ are tail-measurable. Suppose toward a contradiction that $\mathbb{P}(\Omega^*) > 0$; then $\mathbb{P}(\Omega^*) = 1$ and $L = c$ a.s. for some constant $c > 0$. Writing $R(n) = 2 U(n) + x_{n/2}$ with $U(n) := \sum_{0 \le a < n/2} x_a x_{n-a}$, we have $U(n)/\log n \to c/2$ in probability. Because $U(n)$ is a sum of independent $\{0,1\}$-valued variables (degenerate when $\{a, n-a\} \subseteq A_{\mathrm{det}}$), its mean $\mu_n := \sum_{0 \le a < n/2} p_a p_{n-a}$ satisfies $\mathrm{Var}(U(n)) \le \mu_n$, so Chebyshev's inequality forces $\mu_n = (\frac{c}{2} + o(1))\log n$. Consequently $P(x) := \sum_{0 \le a \le x} p_a$ satisfies $P(x)^2 \le \sum_{n \le 2x}(2\mu_n + 1) = (2c + o(1)) x \log x$, hence $P(x) \le (\sqrt{2c} + o(1))\sqrt{x \log x}$. Fix $a_0 \ge 1$ such that $p_a \le 1 - \delta$ for all $a \ge a_0$ with $a \notin A_{\mathrm{det}}$.
+**1. Kolmogorov 0–1 reduction and Tauberian mean:** Changing $`x_0, \dots, x_{m-1}`$ alters $`R(n)`$ by at most $`2m`$, so $`\Omega^* := \{\lim R(n)/\log n \in (0, \infty)\}`$ and the limit $`L`$ are tail-measurable. Suppose toward a contradiction that $`\mathbb{P}(\Omega^*) > 0`$; then $`\mathbb{P}(\Omega^*) = 1`$ and $`L = c`$ a.s. for some constant $`c > 0`$. Writing $`R(n) = 2 U(n) + x_{n/2}`$ with $`U(n) := \sum_{0 \le a < n/2} x_a x_{n-a}`$, we have $`U(n)/\log n \to c/2`$ in probability. Because $`U(n)`$ is a sum of independent $`\{0,1\}`$-valued variables (degenerate when $`\{a, n-a\} \subseteq A_{\mathrm{det}}`$), its mean $`\mu_n := \sum_{0 \le a < n/2} p_a p_{n-a}`$ satisfies $`\mathrm{Var}(U(n)) \le \mu_n`$, so Chebyshev's inequality forces $`\mu_n = (\frac{c}{2} + o(1))\log n`$. Consequently $`P(x) := \sum_{0 \le a \le x} p_a`$ satisfies $`P(x)^2 \le \sum_{n \le 2x}(2\mu_n + 1) = (2c + o(1)) x \log x`$, hence $`P(x) \le (\sqrt{2c} + o(1))\sqrt{x \log x}`$. Fix $`a_0 \ge 1`$ such that $`p_a \le 1 - \delta`$ for all $`a \ge a_0`$ with $`a \notin A_{\mathrm{det}}`$.
 
-2. **Exact dyadic partition and light boundary window:** Let $M_0$ be large from the given infinite sequence where $H := \{n \in [2 M_0, 4 M_0) : \nu_n \ge \rho \log n\}$ satisfies $|H| \ge 2 \gamma M_0$. Put $L := \lfloor M_0^{1/16} \rfloor$, and partition $[M_0, 2 M_0)$ into $L$ consecutive integer intervals $J_i = [M_i - h_i, M_i)$ ($i = 1, \dots, L$) of lengths $h_i \in \{\lfloor M_0/L \rfloor, \lceil M_0/L \rceil\}$. Then the intervals $I_i := [2 M_i - 2 h_i, 2 M_i)$ ($i = 1, \dots, L$) exactly partition $[2 M_0, 4 M_0)$. Set $S_i := \sum_{u \in [M_i - 2 h_i, M_i + 2 h_i)} p_u$. For large $M_0$, each integer $u$ lies in at most $5$ intervals $[M_i - 2 h_i, M_i + 2 h_i)$, so $\sum_{i=1}^L S_i \le 5 P(3 M_0)$. Letting $B_{\mathrm{heavy}} := \{i : S_i > \frac{20}{\gamma L} P(3 M_0)\}$, Markov's inequality gives $|B_{\mathrm{heavy}}| < \frac{\gamma}{4} L$. Since $\sum_{i=1}^L |I_i \cap H| / |I_i| \ge (1 - o(1)) \gamma L$, there exists $i^* \notin B_{\mathrm{heavy}}$ with $|I_{i^*} \cap H| \ge \frac{\gamma}{2} |I_{i^*}|$. Fix $M := M_{i^*}$, $h := h_{i^*}$, $M' := M - 2h$, and $I := I_{i^*} = [2M - 2h, 2M)$ ($|I| = 2h \sim 2 M_0 / L$), so $S_{i^*} \le \frac{20}{\gamma L} P(3 M_0) = O(\gamma^{-1} L^{-1} \sqrt{M_0 \log M_0})$.
+**2. Exact dyadic partition and light boundary window:** Let $`M_0`$ be large from the given infinite sequence where $`H := \{n \in [2 M_0, 4 M_0) : \nu_n \ge \rho \log n\}`$ satisfies $`|H| \ge 2 \gamma M_0`$. Put $`L := \lfloor M_0^{1/16} \rfloor`$, and partition $`[M_0, 2 M_0)`$ into $`L`$ consecutive integer intervals $`J_i = [M_i - h_i, M_i)`$ ($`i = 1, \dots, L`$) of lengths $`h_i \in \{\lfloor M_0/L \rfloor, \lceil M_0/L \rceil\}`$. Then the intervals $`I_i := [2 M_i - 2 h_i, 2 M_i)`$ ($`i = 1, \dots, L`$) exactly partition $`[2 M_0, 4 M_0)`$. Set $`S_i := \sum_{u \in [M_i - 2 h_i, M_i + 2 h_i)} p_u`$. For large $`M_0`$, each integer $`u`$ lies in at most $`5`$ intervals $`[M_i - 2 h_i, M_i + 2 h_i)`$, so $`\sum_{i=1}^L S_i \le 5 P(3 M_0)`$. Letting $`B_{\mathrm{heavy}} := \{i : S_i > \frac{20}{\gamma L} P(3 M_0)\}`$, Markov's inequality gives $`|B_{\mathrm{heavy}}| < \frac{\gamma}{4} L`$. Since $`\sum_{i=1}^L |I_i \cap H| / |I_i| \ge (1 - o(1)) \gamma L`$, there exists $`i^* \notin B_{\mathrm{heavy}}`$ with $`|I_{i^*} \cap H| \ge \frac{\gamma}{2} |I_{i^*}|`$. Fix $`M := M_{i^*}`$, $`h := h_{i^*}`$, $`M' := M - 2h`$, and $`I := I_{i^*} = [2M - 2h, 2M)`$ ($`|I| = 2h \sim 2 M_0 / L`$), so $`S_{i^*} \le \frac{20}{\gamma L} P(3 M_0) = O(\gamma^{-1} L^{-1} \sqrt{M_0 \log M_0})`$.
 
-3. **Splitting $\nu_n$ into high-random and low-random branches:** For every $n \in I$, put $E_n := \sum_{M' \le a < n/2} x_a x_{n-a}$. Whenever $M' \le a < n/2$ and $n < 2M$, both $a$ and $n - a$ lie in $[M - 2h, M + 2h)$, so $\sum_{n \in I} \mathbb{E}[E_n] \le S_{i^*}^2 = O(\gamma^{-2} L^{-2} M_0 \log M_0)$. Dividing by $|I \cap H| \ge \frac{\gamma}{2}|I|$ gives $\frac{1}{|I \cap H|} \sum_{n \in I \cap H} \mathbb{E}[E_n] = O(\gamma^{-3} L^{-1} \log M_0) = o(1)$. By Markov, the subset $H' := \{n \in I \cap H : \mathbb{E}[E_n] \le 1\}$ has size $|H'| \ge \frac{3}{4}|I \cap H| \ge \frac{3\gamma}{8}|I|$. For every $n \in H'$ and $a \in [a_0, M')$, we have $n - a \in (M, 2M)$, and
-   $$\nu_n^{\mathrm{hi}} + \nu_n^{\mathrm{lo}} \ge \nu_n - \mathbb{E}[E_n] - a_0 \ge \frac{3}{4} \rho \log M_0 \qquad (M_0 \text{ large}),$$
-   where $\nu_n^{\mathrm{hi}} := \sum_{a \in [a_0, M'),\, n-a \notin A_{\mathrm{det}}} p_a p_{n-a}$ and $\nu_n^{\mathrm{lo}} := \sum_{a \in [a_0, M') \setminus A_{\mathrm{det}}} p_a p_{n-a}$. Hence at least one of $H_{\mathrm{hi}} := \{n \in H' : \nu_n^{\mathrm{hi}} \ge \frac{3}{8}\rho \log M_0\}$ or $H_{\mathrm{lo}} := \{n \in H' : \nu_n^{\mathrm{lo}} \ge \frac{3}{8}\rho \log M_0\}$ has size $\ge \frac{3\gamma}{16}|I|$.
+**3. Splitting $`\nu_n`$ into high-random and low-random branches:** For every $`n \in I`$, put $`E_n := \sum_{M' \le a < n/2} x_a x_{n-a}`$. Whenever $`M' \le a < n/2`$ and $`n < 2M`$, both $`a`$ and $`n - a`$ lie in $`[M - 2h, M + 2h)`$, so $`\sum_{n \in I} \mathbb{E}[E_n] \le S_{i^*}^2 = O(\gamma^{-2} L^{-2} M_0 \log M_0)`$. Dividing by $`|I \cap H| \ge \frac{\gamma}{2}|I|`$ gives $`\frac{1}{|I \cap H|} \sum_{n \in I \cap H} \mathbb{E}[E_n] = O(\gamma^{-3} L^{-1} \log M_0) = o(1)`$. By Markov, the subset $`H' := \{n \in I \cap H : \mathbb{E}[E_n] \le 1\}`$ has size $`|H'| \ge \frac{3}{4}|I \cap H| \ge \frac{3\gamma}{8}|I|`$. For every $`n \in H'`$ and $`a \in [a_0, M')`$, we have $`n - a \in (M, 2M)`$, and
 
-4. **Symmetric single-threshold private-variable decoupling:** Set $K := \lfloor M_0^{3/8} \rfloor$.
-   - **Branch (HI)** ($|H_{\mathrm{hi}}| \ge \frac{3\gamma}{16}|I|$): Let $F$ be a uniformly random $K$-subset of $H_{\mathrm{hi}}$, independent of $(x_a)$. Split at the single threshold $M$: every pair $(a, n-a)$ with $a < n/2$ either has $a, n-a \in [M', M)$ (counted in $D_n := \sum_{a < n/2;\, a, n-a \in [M', M)} x_a x_{n-a} \le E_n$) or $a < M \le n - a < 2M$. Put $B := A \cap [0, M)$, $V_n := \{v \in [M, 2M) \setminus A_{\mathrm{det}} : n - v \in B\}$, $S := \bigcup_{n \neq n' \in F} (V_n \cap V_{n'})$, and $\mathcal{G} := \sigma(F,\; (x_a)_{a < M},\; (x_v \cdot 1_{v \in S})_{v \in [M, 2M)})$. Then $U(n) = R_n^{\mathrm{bdry}} + \mathrm{Sh}_n + T_n^{\mathrm{det}} + \mathrm{Pr}_n$, where $R_n^{\mathrm{bdry}} := D_n$, $\mathrm{Sh}_n := \sum_{v \in V_n \cap S} x_v$, $T_n^{\mathrm{det}} := \sum_{a \le n - M,\, n-a \in A_{\mathrm{det}}} x_a$, and $\mathrm{Pr}_n := \sum_{v \in V_n \setminus S} x_v$. All terms except $\mathrm{Pr}_n$ are $\mathcal{G}$-measurable, and conditionally on $\mathcal{G}$ the variables $(\mathrm{Pr}_n)_{n \in F}$ are independent sums of independent $\mathrm{Bernoulli}(p_v)$ variables with $p_v \le 1 - \delta$ (since $v \ge M \ge a_0$ and $v \notin A_{\mathrm{det}}$).
-   - **Branch (LO)** ($|H_{\mathrm{lo}}| \ge \frac{3\gamma}{16}|I|$): Let $F$ be a uniformly random $K$-subset of $H_{\mathrm{lo}}$, independent of $(x_a)$. Split at the single threshold $M' = M - 2h$: every pair $(a, n-a)$ with $a < n/2$ has either $a \ge M'$ (counted in $E_n$, which depends only on $(x_v)_{v \ge M'}$), $a < a_0$, or $a \in [a_0, M')$ with $n - a \in (M, 2M) \subset [M', \infty)$. Put $B_{\mathrm{hi}} := A \cap [M', 2M)$, $W_n := \{a \in [a_0, M') \setminus A_{\mathrm{det}} : n - a \in B_{\mathrm{hi}}\}$, $S_{\mathrm{lo}} := \bigcup_{n \neq n' \in F} (W_n \cap W_{n'})$, and $\mathcal{G} := \sigma(F,\; (x_v)_{v \ge M'},\; (x_a)_{a < a_0},\; (x_a \cdot 1_{a \in S_{\mathrm{lo}}})_{a \in [a_0, M')})$. Then $U(n) = R_n^{\mathrm{bdry}} + \mathrm{Sh}_n + T_n^{\mathrm{det}} + \mathrm{Pr}_n$, where $R_n^{\mathrm{bdry}} := E_n + \sum_{a < a_0} x_a x_{n-a}$, $\mathrm{Sh}_n := \sum_{a \in W_n \cap S_{\mathrm{lo}}} x_a$, $T_n^{\mathrm{det}} := \sum_{a \in [a_0, M') \cap A_{\mathrm{det}}} x_{n-a}$, and $\mathrm{Pr}_n := \sum_{a \in W_n \setminus S_{\mathrm{lo}}} x_a$. Again every term except $\mathrm{Pr}_n$ is $\mathcal{G}$-measurable, and conditionally on $\mathcal{G}$ the variables $(\mathrm{Pr}_n)_{n \in F}$ are independent sums of independent $\mathrm{Bernoulli}(p_a)$ variables with $p_a \le 1 - \delta$ (since $a \ge a_0$ and $a \notin A_{\mathrm{det}}$).
+```math
+\nu_n^{\mathrm{hi}} + \nu_n^{\mathrm{lo}} \ge \nu_n - \mathbb{E}[E_n] - a_0 \ge \frac{3}{4} \rho \log M_0 \qquad (M_0 \text{ large}),
+```
 
-5. **Good rows and conditional $\chi^2$-KL tilt:** In either branch, let $m_n := \mathbb{E}[\mathrm{Pr}_n \mid \mathcal{G}]$ and let $\tilde{m}_n$ be the corresponding sum over all of $V_n$ (resp. $W_n$). Set $Z_n := T_n^{\mathrm{det}} + \tilde{m}_n$, which equals $\sum_{a \le n - M} p_{n-a} x_a$ in Branch (HI) and $\sum_{a \in [a_0, M')} p_a x_{n-a}$ in Branch (LO) (since $p_u = 1$ on $A_{\mathrm{det}}$). Thus $Z_n$ and $\tilde{m}_n$ are each sums of independent $[0, 1]$-valued variables with $\mathbb{E}[Z_n] \le \mu_n$, $\mathrm{Var}(Z_n) \le \mu_n$, $\mathbb{E}[\tilde{m}_n] \ge \frac{3}{8}\rho \log M_0$, and $\mathrm{Var}(\tilde{m}_n) \le \mu_n$. Furthermore, in both branches the three indices appearing in any shared collision ($n-v, n'-v, v$ in HI; $n-a, n'-a, a$ in LO) are pairwise distinct, yielding
-   $$\mathbb{E}[\tilde{m}_n - m_n] = \mathbb{E}[\mathrm{Sh}_n] \le \frac{K}{|H_\bullet|} \mu_n P(2M) = O\!\left(\frac{K L (\log M_0)^{3/2}}{\gamma \sqrt{M_0}}\right) = O\!\left(\frac{(\log M_0)^{3/2}}{\gamma M_0^{1/16}}\right) \to 0.$$
-   Put $\rho_0 := \min(\frac{1}{2}, \frac{\rho}{2c}) > 0$ and fix $\varepsilon_0 > 0$ with $5\varepsilon_0 \le \frac{1}{3}\rho_0$ and $\frac{300 c \varepsilon_0^2}{\delta \rho_0} \le \frac{1}{8}$. Call $n \in F$ *good* ($\mathcal{G}$-measurable) if: (i) $R_n^{\mathrm{bdry}} \le \varepsilon_0 \mu_n$, (ii) $\mathrm{Sh}_n = 0$, (iii) $Z_n \le (1 + \varepsilon_0)\mu_n$, and (iv) $\frac{2}{3}\rho_0 \mu_n \le m_n \le 2\mu_n$. By Markov (on (i), (ii), and $\tilde{m}_n - m_n$) and Chebyshev (on $Z_n$ and $\tilde{m}_n$), each row $n \in F$ fails to be good with probability $o(1)$, so the good set $G \subseteq F$ satisfies $\mathbb{P}(|G| \ge K/2) = 1 - o(1)$.
+where $`\nu_n^{\mathrm{hi}} := \sum_{a \in [a_0, M'),\, n-a \notin A_{\mathrm{det}}} p_a p_{n-a}`$ and $`\nu_n^{\mathrm{lo}} := \sum_{a \in [a_0, M') \setminus A_{\mathrm{det}}} p_a p_{n-a}`$. Hence at least one of $`H_{\mathrm{hi}} := \{n \in H' : \nu_n^{\mathrm{hi}} \ge \frac{3}{8}\rho \log M_0\}`$ or $`H_{\mathrm{lo}} := \{n \in H' : \nu_n^{\mathrm{lo}} \ge \frac{3}{8}\rho \log M_0\}`$ has size $`\ge \frac{3\gamma}{16}|I|`$.
 
-   For any good $n \in G$, put $\lambda := 1 - \frac{5\varepsilon_0 \mu_n}{m_n} \in [\frac{1}{2}, 1)$ and let $Q$ tilt each private probability $p_u \mapsto \lambda p_u$. Under $Q$, $\mathbb{E}_Q[\mathrm{Pr}_n] = m_n - 5\varepsilon_0 \mu_n$ and $\mathrm{Var}_Q(\mathrm{Pr}_n) \le m_n \le 2\mu_n$, so Chebyshev gives $Q(\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n) \ge 1 - \frac{2\mu_n}{(\varepsilon_0 \mu_n)^2} \ge \frac{1}{2}$ for large $M_0$. Since $p_u \le 1 - \delta$ on all private variables,
-   $$D(Q \| P) \le \frac{(1 - \lambda)^2 m_n}{\delta} = \frac{25 \varepsilon_0^2 \mu_n^2}{\delta m_n} \le \frac{75 \varepsilon_0^2 \mu_n}{2 \delta \rho_0}.$$
-   By the change-of-measure inequality $P(E) \ge Q(E) \exp\!\big(-(D(Q\|P) + e^{-1})/Q(E)\big)$,
-   $$\mathbb{P}\big(\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n \mid \mathcal{G}\big) \ge \frac{1}{2} \exp\!\left(-2 - \frac{75 \varepsilon_0^2 \mu_n}{\delta \rho_0}\right) \ge M_0^{-\theta}$$
-   for large $M_0$, where $\theta := \frac{40 c \varepsilon_0^2}{\delta \rho_0} \le \frac{1}{60} < \frac{1}{8}$. On $\{\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n\}$ for $n \in G$, since $T_n^{\mathrm{det}} + m_n \le Z_n \le (1 + \varepsilon_0)\mu_n$, we obtain $U(n) \le \varepsilon_0 \mu_n + (1 + \varepsilon_0)\mu_n - 4\varepsilon_0 \mu_n = (1 - 2\varepsilon_0)\mu_n$. By conditional independence across $n \in G$,
-   $$\mathbb{P}\big(\exists\, n \in [2 M_0, 4 M_0) : U(n) \le (1 - 2\varepsilon_0)\mu_n\big) \ge 1 - o(1) - \exp\!\left(-\tfrac{1}{2} M_0^{3/8 - 1/8}\right) = 1 - o(1).$$
-   Applying reverse Fatou along the infinite sequence of scales $M_0$ yields $\liminf R(n)/\log n \le (1 - 2\varepsilon_0) c < c$ almost surely, contradicting $L = c$ a.s. $\blacksquare$
+**4. Symmetric single-threshold private-variable decoupling:** Set $`K := \lfloor M_0^{3/8} \rfloor`$.
+
+— **Branch (HI)** ($`|H_{\mathrm{hi}}| \ge \frac{3\gamma}{16}|I|`$): Let $`F`$ be a uniformly random $`K`$-subset of $`H_{\mathrm{hi}}`$, independent of $`(x_a)`$. Split at the single threshold $`M`$: every pair $`(a, n-a)`$ with $`a < n/2`$ either has $`a, n-a \in [M', M)`$ (counted in $`D_n := \sum_{a < n/2;\, a, n-a \in [M', M)} x_a x_{n-a} \le E_n`$) or $`a < M \le n - a < 2M`$. Put $`B := A \cap [0, M)`$, $`V_n := \{v \in [M, 2M) \setminus A_{\mathrm{det}} : n - v \in B\}`$, $`S := \bigcup_{n \neq n' \in F} (V_n \cap V_{n'})`$, and $`\mathcal{G} := \sigma(F,\; (x_a)_{a < M},\; (x_v \cdot 1_{v \in S})_{v \in [M, 2M)})`$. Then $`U(n) = R_n^{\mathrm{bdry}} + \mathrm{Sh}_n + T_n^{\mathrm{det}} + \mathrm{Pr}_n`$, where $`R_n^{\mathrm{bdry}} := D_n`$, $`\mathrm{Sh}_n := \sum_{v \in V_n \cap S} x_v`$, $`T_n^{\mathrm{det}} := \sum_{a \le n - M,\, n-a \in A_{\mathrm{det}}} x_a`$, and $`\mathrm{Pr}_n := \sum_{v \in V_n \setminus S} x_v`$. All terms except $`\mathrm{Pr}_n`$ are $`\mathcal{G}`$-measurable, and conditionally on $`\mathcal{G}`$ the variables $`(\mathrm{Pr}_n)_{n \in F}`$ are independent sums of independent $`\mathrm{Bernoulli}(p_v)`$ variables with $`p_v \le 1 - \delta`$ (since $`v \ge M \ge a_0`$ and $`v \notin A_{\mathrm{det}}`$).
+
+— **Branch (LO)** ($`|H_{\mathrm{lo}}| \ge \frac{3\gamma}{16}|I|`$): Let $`F`$ be a uniformly random $`K`$-subset of $`H_{\mathrm{lo}}`$, independent of $`(x_a)`$. Split at the single threshold $`M' = M - 2h`$: every pair $`(a, n-a)`$ with $`a < n/2`$ has either $`a \ge M'`$ (counted in $`E_n`$, which depends only on $`(x_v)_{v \ge M'}`$), $`a < a_0`$, or $`a \in [a_0, M')`$ with $`n - a \in (M, 2M) \subset [M', \infty)`$. Put $`B_{\mathrm{hi}} := A \cap [M', 2M)`$, $`W_n := \{a \in [a_0, M') \setminus A_{\mathrm{det}} : n - a \in B_{\mathrm{hi}}\}`$, $`S_{\mathrm{lo}} := \bigcup_{n \neq n' \in F} (W_n \cap W_{n'})`$, and $`\mathcal{G} := \sigma(F,\; (x_v)_{v \ge M'},\; (x_a)_{a < a_0},\; (x_a \cdot 1_{a \in S_{\mathrm{lo}}})_{a \in [a_0, M')})`$. Then $`U(n) = R_n^{\mathrm{bdry}} + \mathrm{Sh}_n + T_n^{\mathrm{det}} + \mathrm{Pr}_n`$, where $`R_n^{\mathrm{bdry}} := E_n + \sum_{a < a_0} x_a x_{n-a}`$, $`\mathrm{Sh}_n := \sum_{a \in W_n \cap S_{\mathrm{lo}}} x_a`$, $`T_n^{\mathrm{det}} := \sum_{a \in [a_0, M') \cap A_{\mathrm{det}}} x_{n-a}`$, and $`\mathrm{Pr}_n := \sum_{a \in W_n \setminus S_{\mathrm{lo}}} x_a`$. Again every term except $`\mathrm{Pr}_n`$ is $`\mathcal{G}`$-measurable, and conditionally on $`\mathcal{G}`$ the variables $`(\mathrm{Pr}_n)_{n \in F}`$ are independent sums of independent $`\mathrm{Bernoulli}(p_a)`$ variables with $`p_a \le 1 - \delta`$ (since $`a \ge a_0`$ and $`a \notin A_{\mathrm{det}}`$).
+
+**5. Good rows and conditional $`\chi^2`$-KL tilt:** In either branch, let $`m_n := \mathbb{E}[\mathrm{Pr}_n \mid \mathcal{G}]`$ and let $`\tilde{m}_n`$ be the corresponding sum over all of $`V_n`$ (resp. $`W_n`$). Set $`Z_n := T_n^{\mathrm{det}} + \tilde{m}_n`$, which equals $`\sum_{a \le n - M} p_{n-a} x_a`$ in Branch (HI) and $`\sum_{a \in [a_0, M')} p_a x_{n-a}`$ in Branch (LO) (since $`p_u = 1`$ on $`A_{\mathrm{det}}`$). Thus $`Z_n`$ and $`\tilde{m}_n`$ are each sums of independent $`[0, 1]`$-valued variables with $`\mathbb{E}[Z_n] \le \mu_n`$, $`\mathrm{Var}(Z_n) \le \mu_n`$, $`\mathbb{E}[\tilde{m}_n] \ge \frac{3}{8}\rho \log M_0`$, and $`\mathrm{Var}(\tilde{m}_n) \le \mu_n`$. Furthermore, in both branches the three indices appearing in any shared collision ($`n-v, n'-v, v`$ in HI; $`n-a, n'-a, a`$ in LO) are pairwise distinct, yielding
+
+```math
+\mathbb{E}[\tilde{m}_n - m_n] = \mathbb{E}[\mathrm{Sh}_n] \le \frac{K}{|H_\bullet|} \mu_n P(2M) = O\!\left(\frac{K L (\log M_0)^{3/2}}{\gamma \sqrt{M_0}}\right) = O\!\left(\frac{(\log M_0)^{3/2}}{\gamma M_0^{1/16}}\right) \to 0.
+```
+
+Put $`\rho_0 := \min(\frac{1}{2}, \frac{\rho}{2c}) > 0`$ and fix $`\varepsilon_0 > 0`$ with $`5\varepsilon_0 \le \frac{1}{3}\rho_0`$ and $`\frac{300 c \varepsilon_0^2}{\delta \rho_0} \le \frac{1}{8}`$. Call $`n \in F`$ *good* ($`\mathcal{G}`$-measurable) if: (i) $`R_n^{\mathrm{bdry}} \le \varepsilon_0 \mu_n`$, (ii) $`\mathrm{Sh}_n = 0`$, (iii) $`Z_n \le (1 + \varepsilon_0)\mu_n`$, and (iv) $`\frac{2}{3}\rho_0 \mu_n \le m_n \le 2\mu_n`$. By Markov (on (i), (ii), and $`\tilde{m}_n - m_n`$) and Chebyshev (on $`Z_n`$ and $`\tilde{m}_n`$), each row $`n \in F`$ fails to be good with probability $`o(1)`$, so the good set $`G \subseteq F`$ satisfies $`\mathbb{P}(|G| \ge K/2) = 1 - o(1)`$.
+
+For any good $`n \in G`$, put $`\lambda := 1 - \frac{5\varepsilon_0 \mu_n}{m_n} \in [\frac{1}{2}, 1)`$ and let $`Q`$ tilt each private probability $`p_u \mapsto \lambda p_u`$. Under $`Q`$, $`\mathbb{E}_Q[\mathrm{Pr}_n] = m_n - 5\varepsilon_0 \mu_n`$ and $`\mathrm{Var}_Q(\mathrm{Pr}_n) \le m_n \le 2\mu_n`$, so Chebyshev gives $`Q(\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n) \ge 1 - \frac{2\mu_n}{(\varepsilon_0 \mu_n)^2} \ge \frac{1}{2}`$ for large $`M_0`$. Since $`p_u \le 1 - \delta`$ on all private variables,
+
+```math
+D(Q \| P) \le \frac{(1 - \lambda)^2 m_n}{\delta} = \frac{25 \varepsilon_0^2 \mu_n^2}{\delta m_n} \le \frac{75 \varepsilon_0^2 \mu_n}{2 \delta \rho_0}.
+```
+
+By the change-of-measure inequality $`P(E) \ge Q(E) \exp\!\big(-(D(Q\|P) + e^{-1})/Q(E)\big)`$,
+
+```math
+\mathbb{P}\big(\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n \mid \mathcal{G}\big) \ge \frac{1}{2} \exp\!\left(-2 - \frac{75 \varepsilon_0^2 \mu_n}{\delta \rho_0}\right) \ge M_0^{-\theta}
+```
+
+for large $`M_0`$, where $`\theta := \frac{40 c \varepsilon_0^2}{\delta \rho_0} \le \frac{1}{60} < \frac{1}{8}`$. On $`\{\mathrm{Pr}_n \le m_n - 4\varepsilon_0 \mu_n\}`$ for $`n \in G`$, since $`T_n^{\mathrm{det}} + m_n \le Z_n \le (1 + \varepsilon_0)\mu_n`$, we obtain $`U(n) \le \varepsilon_0 \mu_n + (1 + \varepsilon_0)\mu_n - 4\varepsilon_0 \mu_n = (1 - 2\varepsilon_0)\mu_n`$. By conditional independence across $`n \in G`$,
+
+```math
+\mathbb{P}\big(\exists\, n \in [2 M_0, 4 M_0) : U(n) \le (1 - 2\varepsilon_0)\mu_n\big) \ge 1 - o(1) - \exp\!\left(-\tfrac{1}{2} M_0^{3/8 - 1/8}\right) = 1 - o(1).
+```
+
+Applying reverse Fatou along the infinite sequence of scales $`M_0`$ yields $`\liminf R(n)/\log n \le (1 - 2\varepsilon_0) c < c`$ almost surely, contradicting $`L = c`$ a.s. $`\blacksquare`$
 
 ---
 
-## Theorem 9 (Unconditional Strict $L^2$ and $L^\infty$ Improvement over Erdős–Sárközy / Horváth and Exact Wick-Threshold Negative Covariance)
+## Theorem 9 (Unconditional Strict $`L^2`$ and $`L^\infty`$ Improvement over Erdős–Sárközy / Horváth and Exact Wick-Threshold Negative Covariance)
 
-Using the shifted-Euler radial Leibniz identity $2 F(z) \cdot \big(z F'(z) - \frac{N}{4} F(z)\big) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))$, the exact scale-invariant second-difference identity for $\Phi(\tau) := \tau G_2(\tau)$, and a circle-Parseval subtraction bound with the boundary-canceling holomorphic prefactor $(1 - N\frac{w-z}{z})^{1/4}$, we strictly break the classical Parseval / Erdős–Sárközy (1985) / Horváth (2002) constant $1$ **unconditionally in both $L^2$ mean-square and $L^\infty$** — completely without inverse structure theorems. At the shifted-Euler point $t = \frac{1}{4}$, $F(r e^{i\theta})$ and $G_{1/4}(r e^{i\theta}) := r e^{i\theta} F'(r e^{i\theta}) - \frac{N}{4} F(r e^{i\theta})$ are exactly orthogonal, raising the flat-spectrum mismatch ceiling from $\frac{3}{2}$ all the way to the exact random-set Wick threshold $2$ and forcing strictly negative spectral-derivative covariance for **every** set $A \subseteq \mathbb{N}$ beating Erdős's 1956 random $L^2$ constant $\Gamma = 2$.
+Using the shifted-Euler radial Leibniz identity $`2 F(z) \cdot \big(z F'(z) - \frac{N}{4} F(z)\big) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))`$, the exact scale-invariant second-difference identity for $`\Phi(\tau) := \tau G_2(\tau)`$, and a circle-Parseval subtraction bound with the boundary-canceling holomorphic prefactor $`(1 - N\frac{w-z}{z})^{1/4}`$, we strictly break the classical Parseval / Erdős–Sárközy (1985) / Horváth (2002) constant $`1`$ **unconditionally in both $`L^2`$ mean-square and $`L^\infty`$** — completely without inverse structure theorems. At the shifted-Euler point $`t = \frac{1}{4}`$, $`F(r e^{i\theta})`$ and $`G_{1/4}(r e^{i\theta}) := r e^{i\theta} F'(r e^{i\theta}) - \frac{N}{4} F(r e^{i\theta})`$ are exactly orthogonal, raising the flat-spectrum mismatch ceiling from $`\frac{3}{2}`$ all the way to the exact random-set Wick threshold $`2`$ and forcing strictly negative spectral-derivative covariance for **every** set $`A \subseteq \mathbb{N}`$ beating Erdős's 1956 random $`L^2`$ constant $`\Gamma = 2`$.
 
-**Theorem 9.** For **every** subset $A \subseteq \mathbb{N}$ and **every** real constant $c > 0$, setting $e(n) := (1_A * 1_A)(n) - c \log n$ for $n \ge 1$ and $e(0) := 1_A(0)$,
-$$\Gamma := \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} e(n)^2 e^{-2n / N}}{\frac{c}{2} N \log N} \;\ge\; 1.0208 \;>\; 1,$$
+**Theorem 9.** For **every** subset $`A \subseteq \mathbb{N}`$ and **every** real constant $`c > 0`$, setting $`e(n) := (1_A * 1_A)(n) - c \log n`$ for $`n \ge 1`$ and $`e(0) := 1_A(0)`$,
+
+```math
+\Gamma := \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} e(n)^2 e^{-2n / N}}{\frac{c}{2} N \log N} \;\ge\; 1.0208 \;>\; 1,
+```
+
 and consequently
-$$\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^{X} \big((1_A * 1_A)(n) - c \log n\big)^2 \;\ge\; 1.0208 \;>\; 1,$$
-$$\limsup_{n \to \infty} \frac{\big|(1_A * 1_A)(n) - c \log n\big|}{\sqrt{c \log n}} \;\ge\; 1.01034 \;>\; 1.$$
-Moreover, if $\Gamma < 2$, then there exists a sequence $N_k \to \infty$ (with $r_k := e^{-1/N_k}$ and $J_0^{(k)} := \{\theta \in [-\pi, \pi] : |\theta| \ge 2(\log N_k)^3 / N_k\}$) along which the spectral density $g_k(\theta) := |F(r_k e^{i\theta})|^2$ and shifted derivative $h_k(\theta) := |r_k e^{i\theta} F'(r_k e^{i\theta}) - \frac{N_k}{4} F(r_k e^{i\theta})|^2$ have strictly negative covariance:
-$$\frac{1}{2\pi}\int_{J_0^{(k)}} g_k(\theta) h_k(\theta)\, d\theta - \left(\frac{1}{2\pi}\int_{J_0^{(k)}} g_k(\theta)\, d\theta\right)\left(\frac{1}{2\pi}\int_{J_0^{(k)}} h_k(\theta)\, d\theta\right) \;\le\; -\left(\frac{2 - \Gamma}{16} - o(1)\right) N_k^2 \Sigma(r_k)^2 \;<\; 0.$$
-*(Remark: For a general regularly varying target $g(n) \sim c n^\alpha (\log n)^\beta$ with $0 \le \alpha < 1$, the centered operator $G_{t_*} = z F' - t_* N F$ at the exact orthogonality point $t_* = \frac{1 + \alpha}{4}$ yields flat-spectrum ceiling $\frac{2}{1 + \alpha} > 1$.)*
+
+```math
+\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^{X} \big((1_A * 1_A)(n) - c \log n\big)^2 \;\ge\; 1.0208 \;>\; 1,
+```
+
+```math
+\limsup_{n \to \infty} \frac{\big|(1_A * 1_A)(n) - c \log n\big|}{\sqrt{c \log n}} \;\ge\; 1.01034 \;>\; 1.
+```
+
+Moreover, if $`\Gamma < 2`$, then there exists a sequence $`N_k \to \infty`$ (with $`r_k := e^{-1/N_k}`$ and $`J_0^{(k)} := \{\theta \in [-\pi, \pi] : |\theta| \ge 2(\log N_k)^3 / N_k\}`$) along which the spectral density $`g_k(\theta) := |F(r_k e^{i\theta})|^2`$ and shifted derivative $`h_k(\theta) := |r_k e^{i\theta} F'(r_k e^{i\theta}) - \frac{N_k}{4} F(r_k e^{i\theta})|^2`$ have strictly negative covariance:
+
+```math
+\frac{1}{2\pi}\int_{J_0^{(k)}} g_k(\theta) h_k(\theta)\, d\theta - \left(\frac{1}{2\pi}\int_{J_0^{(k)}} g_k(\theta)\, d\theta\right)\left(\frac{1}{2\pi}\int_{J_0^{(k)}} h_k(\theta)\, d\theta\right) \;\le\; -\left(\frac{2 - \Gamma}{16} - o(1)\right) N_k^2 \Sigma(r_k)^2 \;<\; 0.
+```
+
+*(Remark: For a general regularly varying target $`g(n) \sim c n^\alpha (\log n)^\beta`$ with $`0 \le \alpha < 1`$, the centered operator $`G_{t_*} = z F' - t_* N F`$ at the exact orthogonality point $`t_* = \frac{1 + \alpha}{4}`$ yields flat-spectrum ceiling $`\frac{2}{1 + \alpha} > 1`$.)*
 
 ### Proof
 
-Define $G_2(\tau) := \sum_{n=0}^{\infty} e(n)^2 e^{-n \tau}$ for $\tau > 0$, $\sigma(\tau) := \sqrt{\frac{c}{\tau} \log\frac{1}{\tau}}$, $\Gamma(\tau) := G_2(\tau)/\sigma(\tau)^2$, and $\Gamma := \limsup_{\tau \to 0^+} \Gamma(\tau)$. Note that $\tau = 2/N$ gives $\sigma(2/N)^2 = (1 + o(1)) \frac{c}{2} N \log N$. If $\Gamma = \infty$, all inequalities hold trivially; assume $\Gamma < \infty$.
+Define $`G_2(\tau) := \sum_{n=0}^{\infty} e(n)^2 e^{-n \tau}`$ for $`\tau > 0`$, $`\sigma(\tau) := \sqrt{\frac{c}{\tau} \log\frac{1}{\tau}}`$, $`\Gamma(\tau) := G_2(\tau)/\sigma(\tau)^2`$, and $`\Gamma := \limsup_{\tau \to 0^+} \Gamma(\tau)`$. Note that $`\tau = 2/N`$ gives $`\sigma(2/N)^2 = (1 + o(1)) \frac{c}{2} N \log N`$. If $`\Gamma = \infty`$, all inequalities hold trivially; assume $`\Gamma < \infty`$.
 
-1. **Deduction of the Cesàro and $L^\infty$ bounds from $\Gamma$:** If $\sum_{n=1}^X e(n)^2 \le L c X \log X$ for all $X \ge X_0$, then Abel summation gives $G_2(\tau) = e(0)^2 + \tau \int_0^\infty (\sum_{n \le x} e(n)^2) e^{-x\tau} dx \le (L + o(1)) \frac{c}{\tau}\log\frac{1}{\tau}$ as $\tau \to 0^+$, so $\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^X e(n)^2 \ge \Gamma$ and hence $\limsup_{n\to\infty} |e(n)| / \sqrt{c\log n} \ge \sqrt{\Gamma}$. It therefore suffices to prove $\Gamma \ge 1.0208$ and the covariance bound for $\Gamma < 2$.
+**1. Deduction of the Cesàro and $`L^\infty`$ bounds from $`\Gamma`$:** If $`\sum_{n=1}^X e(n)^2 \le L c X \log X`$ for all $`X \ge X_0`$, then Abel summation gives $`G_2(\tau) = e(0)^2 + \tau \int_0^\infty (\sum_{n \le x} e(n)^2) e^{-x\tau} dx \le (L + o(1)) \frac{c}{\tau}\log\frac{1}{\tau}`$ as $`\tau \to 0^+`$, so $`\limsup_{X \to \infty} \frac{1}{c X \log X} \sum_{n=1}^X e(n)^2 \ge \Gamma`$ and hence $`\limsup_{n\to\infty} |e(n)| / \sqrt{c\log n} \ge \sqrt{\Gamma}`$. It therefore suffices to prove $`\Gamma \ge 1.0208`$ and the covariance bound for $`\Gamma < 2`$.
 
-2. **Automatic Tauberian asymptotics and $\liminf \ge 1$:** Let $F(z) := \sum_{a \in A} z^a$, $M(z) := \sum_{n=1}^\infty (c \log n) z^n$, and $E(z) := F(z)^2 - M(z) = \sum_{n=0}^\infty e(n) z^n$ ($|z| < 1$). By Cauchy–Schwarz, for $r = e^{-1/N}$, $|E(r)| \le G_2(1/N)^{1/2} (1 - r)^{-1/2} = O(N \sqrt{\log N}) = o(N \log N)$, while $M(r) = (1 + o(1)) c N \log N$. Thus $F(e^{-s}) = (1 + o(1))\sqrt{\frac{c}{s}\log\frac{1}{s}}$ as $s \to 0^+$. Since $1_A \ge 0$, Karamata's Tauberian theorem yields $A(x) := |A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}$. Integrating by parts with $r = e^{-1/N}$ and $\Sigma(r) := \sigma(2/N) = (1 + o(1)) F(r^2)$ gives
-   $$\sum_{a \in A} a r^{2a} = (1 + o(1)) \frac{1}{4} N \Sigma(r), \qquad \sum_{a \in A} a^2 r^{2a} = (1 + o(1)) \frac{3}{16} N^2 \Sigma(r),$$
-   whence
-   $$\sum_{a \in A} \left(a - \frac{N}{4}\right)^2 r^{2a} = \left(\frac{3}{16} - \frac{1}{8} + \frac{1}{16} + o(1)\right) N^2 \Sigma(r) = \left(\frac{1}{8} + o(1)\right) N^2 \Sigma(r),$$
-   and $\sum_{a \in A} a r^a = O(N^{3/2}\sqrt{\log N})$. Moreover, since $(1 - z) M(z) = c \sum_{n=2}^\infty \log(1 + \frac{1}{n-1}) z^n = O(\log N)$ on $|z| = r$, we have $|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}$ and $\frac{1}{2\pi}\int_{-\pi}^{\pi} |M(r e^{i\theta})| d\theta \ll (\log N)^2 = o(\Sigma(r))$. As in Theorem 3 ($H = 1$), $|E| \ge |F|^2 - |M|$ and Cauchy–Schwarz yield $G_2(\tau) = \|E_{e^{-\tau/2}}\|_2^2 \ge (F(e^{-\tau}) - o(\sigma(\tau)))^2 = (1 - o(1))\sigma(\tau)^2$, so $\liminf_{\tau \to 0^+} \Gamma(\tau) \ge 1$ (and $\Gamma \ge 1$).
+**2. Automatic Tauberian asymptotics and $`\liminf \ge 1`$:** Let $`F(z) := \sum_{a \in A} z^a`$, $`M(z) := \sum_{n=1}^\infty (c \log n) z^n`$, and $`E(z) := F(z)^2 - M(z) = \sum_{n=0}^\infty e(n) z^n`$ ($`|z| < 1`$). By Cauchy–Schwarz, for $`r = e^{-1/N}`$, $`|E(r)| \le G_2(1/N)^{1/2} (1 - r)^{-1/2} = O(N \sqrt{\log N}) = o(N \log N)`$, while $`M(r) = (1 + o(1)) c N \log N`$. Thus $`F(e^{-s}) = (1 + o(1))\sqrt{\frac{c}{s}\log\frac{1}{s}}`$ as $`s \to 0^+`$. Since $`1_A \ge 0`$, Karamata's Tauberian theorem yields $`A(x) := |A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}`$. Integrating by parts with $`r = e^{-1/N}`$ and $`\Sigma(r) := \sigma(2/N) = (1 + o(1)) F(r^2)`$ gives
 
-3. **Exact centered second-difference extraction via $\Phi(\tau) := \tau G_2(\tau)$:** Because $G_2(\tau) < \infty$ for all $\tau > 0$, the function $\Phi(\tau) := \tau G_2(\tau) = \sum_{n=0}^\infty e(n)^2 \tau e^{-n\tau} = \Gamma(\tau) c \log\frac{1}{\tau}$ is smooth on $(0, \infty)$ with exact derivatives
-   $$\Phi'(\tau) = \sum_{n=0}^\infty e(n)^2 (1 - n\tau) e^{-n\tau}, \qquad \Phi''(\tau) = \tau \sum_{n=0}^\infty \left(n - \frac{1}{\tau}\right)^2 e(n)^2 e^{-n\tau} - \frac{1}{\tau} G_2(\tau) = \frac{c\log(1/\tau)}{\tau^2} \big(R(\tau) - \Gamma(\tau)\big),$$
-   where $R(\tau) := \frac{\sum_{n=0}^\infty (n - 1/\tau)^2 e(n)^2 e^{-n\tau}}{(c/\tau^3)\log(1/\tau)} \ge 0$. Fix any $\beta \in (0, 1)$, let $\tau_1 > 0$ be small, and put $h := \beta \tau_1$. By Taylor's theorem,
-   $$\Phi(\tau_1 + h) - 2\Phi(\tau_1) + \Phi(\tau_1 - h) = \int_{-h}^{h} (h - |t|)\,\Phi''(\tau_1 + t)\, dt \;\ge\; m(\tau_1, \beta) \int_{-h}^{h} (h - |t|)\,\frac{c\log\frac{1}{\tau_1 + t}}{(\tau_1 + t)^2}\, dt,$$
-   where $m(\tau_1, \beta) := \min_{\tau \in [(1-\beta)\tau_1, (1+\beta)\tau_1]} (R(\tau) - \Gamma(\tau))$ and the integrand weight is strictly positive on $(-h, h)$ for $\tau_1 < (1+\beta)^{-1}$. Since $\Phi(\tau_1 \pm h) \le (\Gamma + o(1)) c \log(1/\tau_1)$ and $\Phi(\tau_1) \ge (1 - o(1)) c \log(1/\tau_1)$, the LHS is at most $(2\Gamma - 2 + o(1)) c \log(1/\tau_1)$, while the exact integral $\int_{-h}^h (h - |t|)(\tau_1 + t)^{-2} dt = -\log(\tau_1 + h) + 2\log\tau_1 - \log(\tau_1 - h) = \log\frac{1}{1 - \beta^2} > 0$ gives $\int_{-h}^h (h - |t|)\frac{c\log(1/(\tau_1+t))}{(\tau_1+t)^2} dt = (1 + o(1)) c \log(1/\tau_1) \log\frac{1}{1 - \beta^2}$. Whether $m(\tau_1, \beta) \le 0$ or $m(\tau_1, \beta) > 0$, it follows that
-   $$m(\tau_1, \beta) \;\le\; \frac{2(\Gamma - 1)}{\log\frac{1}{1 - \beta^2}} + o(1) \qquad (\tau_1 \to 0^+).$$
-   Letting $\beta \to 1^-$ gives $\liminf_{\tau \to 0^+} (R(\tau) - \Gamma(\tau)) \le 0$, producing a sequence $\tau_k \to 0^+$ with $R(\tau_k) \le \Gamma(\tau_k) + o(1) \le \Gamma + o(1)$. Setting $N_k := 2/\tau_k \to \infty$ and $r_k := e^{-1/N_k}$, we obtain
-   $$\sum_{n=0}^{\infty} \left(n - \frac{N_k}{2}\right)^2 e(n)^2 r_k^{2n} = R(\tau_k)\frac{c}{\tau_k^3}\log\frac{1}{\tau_k} \;\le\; \left(\frac{1}{4}\Gamma(\tau_k) + o(1)\right) N_k^2 \Sigma(r_k)^2.$$
+```math
+\sum_{a \in A} a r^{2a} = (1 + o(1)) \frac{1}{4} N \Sigma(r), \qquad \sum_{a \in A} a^2 r^{2a} = (1 + o(1)) \frac{3}{16} N^2 \Sigma(r),
+```
 
-4. **Minor-arc cutoff, shifted-Euler Leibniz identity, and boundary-canceling circle-Parseval bound:** Suppress the subscript $k$ ($N = N_k, r = r_k$), fix $\alpha := \frac{19}{20} = 0.95$, and set $\rho := \alpha / N$, $\eta_0 := (\log N)^3 / N$, and $J_0 := \{\theta \in [-\pi, \pi] : |\theta| \ge 2\eta_0\}$. Define $g(z) := |F(z)|^2$, $g(\theta) := g(r e^{i\theta})$, $G_{1/4}(z) := z F'(z) - \frac{N}{4} F(z)$, and $h(\theta) := |G_{1/4}(r e^{i\theta})|^2$.
-   - Writing $b_n := n\log n - (n-1)\log(n-1)$ ($n \ge 2$, $b_1 := 0$), we have $b_n - b_{n-1} = O(n^{-1})$ ($n \ge 3$), so $|(1-z)^2 z M'(z)| = O(\log N)$ on $|z| = r$, whence $|z M'(r e^{i\theta})| \ll \frac{\log N}{\theta^2}$ and $\frac{1}{2\pi}\int_{J_0} |z M'(r e^{i\theta})|^2 d\theta \ll \frac{(\log N)^2}{\eta_0^3} = \frac{N^3}{(\log N)^7} = o(N^2 \Sigma(r)^2)$. Likewise $\frac{1}{2\pi}\int_{J_0} |\frac{N}{2} M(r e^{i\theta})|^2 d\theta \ll N^2 \frac{(\log N)^2}{\eta_0} = \frac{N^3}{\log N} = o(N^2 \Sigma(r)^2)$, and uniformly for all $s \in [r - \rho, r + \rho]$, $\frac{1}{2\pi}\int_{|\phi| \ge \eta_0} |M(s e^{i\phi})|^2 d\phi \ll \frac{(\log N)^2}{\eta_0} = \frac{N}{\log N} = o(\Sigma(s)^2)$.
-   - Removing $|\theta| < 2\eta_0$ removes at most $2\eta_0 F(r)^2 = O((\log N)^4) = o(\Sigma(r))$ from $\frac{1}{2\pi}\int g$ and at most $2\eta_0 (2(\sum a r^a)^2 + \frac{N^2}{8} F(r)^2) = O(N^2 (\log N)^4) = o(N^2 \Sigma(r))$ from $\frac{1}{2\pi}\int h$, leaving $\frac{1}{2\pi}\int_{J_0} g = (1 + o(1))\Sigma(r)$ and $\frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)$.
-   - Applying $(z\frac{d}{dz} - \frac{N}{2})$ to $F(z)^2 = M(z) + E(z)$ gives $2 F(z) \cdot G_{1/4}(z) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))$, so Step 3 and the minor-arc $M$ bounds yield
-     $$4 \cdot \frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta = \frac{1}{2\pi}\int_{J_0} \left|\left(z\frac{d}{dz} - \frac{N}{2}\right)\big(M(r e^{i\theta}) + E(r e^{i\theta})\big)\right|^2 d\theta \;\le\; \left(\frac{1}{4}\Gamma(\tau_k) + o(1)\right) N^2 \Sigma(r)^2.$$
-     Dividing by $4$ and subtracting $\Sigma(r) \cdot \frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)^2$ immediately establishes the stated negative covariance bound $\mathrm{Cov}_{J_0}(g, h) \le -(\frac{2 - \Gamma}{16} - o(1)) N^2 \Sigma(r)^2 < 0$ whenever $\Gamma < 2$.
-   - Uniformly for all $s \in [r - \rho, r + \rho]$, Minkowski's inequality on $|F(s e^{i\phi})|^2 = |M(s e^{i\phi}) + E(s e^{i\phi})|$ gives $\|g(s e^{i\cdot})\|_{L^2(|\phi| \ge \eta_0)} \le (\sqrt{\Gamma} + o(1))\Sigma(s)$, whence (putting $\eta := \sqrt{\Gamma - 1}$)
-     $$\frac{1}{2\pi} \int_{|\phi| \ge \eta_0} \big(g(s e^{i\phi}) - \Sigma(s)\big)^2 \, d\phi \;\le\; \big(\eta^2 + o(1)\big) \Sigma(s)^2.$$
-   - For each $\theta \in J_0$, set $z := r e^{i\theta}$ and define on the closed disk $|w - z| \le \rho$ the function $\widetilde{F}(w) := \big(1 - N\frac{w - z}{z}\big)^{1/4} F(w)$ (principal branch). For $N \ge 100$, $|N\frac{w - z}{z}| \le \frac{\alpha}{r} = \frac{19}{20} e^{1/N} < 0.96 < 1$ and $|w| \le r + \rho = 1 - \frac{1 - \alpha}{N} + O(N^{-2}) < 1$, so $\widetilde{F}$ is holomorphic on a neighborhood of $|w - z| \le \rho$ with $\widetilde{F}(z) = F(z)$ and $z \widetilde{F}'(z) = z F'(z) - \frac{N}{4} F(z) = G_{1/4}(z)$. Parseval on the circle $w = z + \rho e^{i(\theta + u)} = e^{i\theta}(r + \rho e^{iu})$ ($u \in [0, 2\pi]$) yields
-     $$0 \le h(\theta) \le \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} g\big(e^{i\theta}(r + \rho e^{iu})\big)\, du - g(r e^{i\theta})\right).$$
-     Set $s(u) := |r + \rho e^{iu}|$; then $-2\log s(u) = \frac{2(1 - \alpha\cos u)}{N} + O(N^{-2})$, $\Sigma(s(u)) = \frac{1 + o(1)}{\sqrt{1 - \alpha\cos u}} \Sigma(r)$, and $|1 - \frac{\alpha}{r} e^{iu}|^{1/2} = (1 + O(N^{-1}))|1 - \alpha e^{iu}|^{1/2}$ uniformly in $u \in [0, 2\pi]$. Since $|\arg(r + \rho e^{iu})| = O(N^{-1}) < \eta_0$, for each fixed $u$ the shifted arc $\{\theta + \arg(r + \rho e^{iu}) : \theta \in J_0\}$ lies inside $\{|\phi| \ge \eta_0\}$. Writing $g(e^{i\theta}(r + \rho e^{iu})) = \Sigma(s(u)) + \Delta_u(\theta)$ and $g(r e^{i\theta}) = \Sigma(r) + \Delta_0(\theta)$, we have $\|\Delta_u\|_{L^2(J_0)} \le \frac{\eta + o(1)}{\sqrt{1 - \alpha\cos u}}\Sigma(r)$ and
-     $$h(\theta) \;\le\; (1 + o(1)) c_\alpha N^2 \Sigma(r) \;+\; \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} \Delta_u(\theta)\, du - \Delta_0(\theta)\right),$$
-     where $I_\alpha := \frac{1}{2\pi}\int_0^{2\pi} \frac{|1 - \alpha e^{iu}|^{1/2}}{\sqrt{1 - \alpha\cos u}}\, du = \frac{1}{\pi}\int_0^\pi \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}\, du$ and $c_\alpha := (I_\alpha - 1)/\alpha^2$.
+whence
 
-5. **Coupled $\Delta_0^-$ Leibniz contradiction:** Decompose $\Delta_0 = \Delta_0^+ - \Delta_0^-$ ($\Delta_0^\pm \ge 0$), set $q_k := \|\Delta_0\|_{L^2(J_0)} / \Sigma(r) \le \eta + o(1)$, and put $p_k := \|\Delta_0^-\|_{L^2(J_0)} / (q_k \Sigma(r)) \in [0, 1]$ if $q_k > 0$ (else $p_k := 0$). Then $\|\Delta_0^-\|_{L^2(J_0)} \le p_k(\eta + o(1))\Sigma(r)$ and $\|\Delta_0^+\|_{L^2(J_0)} \le \sqrt{1 - p_k^2}(\eta + o(1))\Sigma(r)$. Letting $A_k := \frac{1}{2\pi}|\{\theta \in J_0 : \Delta_0(\theta) < 0\}| \in [0, 1]$, Cauchy–Schwarz on $\{\Delta_0 < 0\}$ and $\{\Delta_0 \ge 0\}$ together with $\frac{1}{2\pi}\int_{J_0}(\Delta_0^+ - \Delta_0^-) = o(\Sigma(r))$ yields
-   $$\frac{1}{2\pi}\int_{J_0} \Delta_0^-(\theta)\, d\theta \;\le\; \Big(\min\big(\sqrt{A_k}\, p_k,\; \sqrt{1 - A_k}\sqrt{1 - p_k^2}\big) + o(1)\Big) \eta \Sigma(r) \;\le\; \big(p_k \sqrt{1 - p_k^2} + o(1)\big) \eta \Sigma(r).$$
-   Since $h(\theta) \ge 0$ and $\Delta_0^-(\theta)(-\Delta_0(\theta)) = \Delta_0^-(\theta)^2$, dropping $\int_{J_0} \Delta_0^+ h \ge 0$ and applying Minkowski's integral inequality to $\frac{1}{2\pi}\int_0^{2\pi} |1 - \frac{\alpha}{r} e^{iu}|^{1/2} \Delta_u(\theta)\, du$ gives
-   $$\frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta \ge \Sigma(r)\frac{1}{2\pi}\int_{J_0} h - \frac{1}{2\pi}\int_{J_0} \Delta_0^- h \ge \left(\frac{1}{8} - c_\alpha p_k \sqrt{1 - p_k^2}\, \eta - \frac{p_k I_\alpha + p_k^2}{\alpha^2} \eta^2 - o(1)\right) N^2 \Sigma(r)^2.$$
-   Combining with $4 \cdot \frac{1}{2\pi}\int_{J_0} g h \le (\frac{1}{4}\Gamma + o(1)) N^2 \Sigma(r)^2$ and passing to a convergent subsequence $p_k \to p \in [0, 1]$ gives
-   $$\frac{1}{2} - \frac{1}{4}\Gamma \;\le\; 4 \sup_{p \in [0, 1]} \left(c_\alpha p \sqrt{1 - p^2}\, \sqrt{\Gamma - 1} + \frac{p I_\alpha + p^2}{\alpha^2} (\Gamma - 1)\right).$$
-   Setting $f(u) := \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}$ on $[0, \pi]$, writing $t = \cos u$, logarithmic differentiation gives $\frac{d}{dt}\log\!\left(\frac{(1+\alpha^2-2\alpha t)^{1/4}}{(1-\alpha t)^{1/2}}\right) = \frac{\alpha^2(\alpha - t)}{2(1+\alpha^2-2\alpha t)(1-\alpha t)}$, so $f$ is strictly increasing on $[0, \arccos\alpha]$ and strictly decreasing on $[\arccos\alpha, \pi]$. At $\alpha = 19/20$, the resulting certified monotone Riemann upper bound gives $1.258439 \le I_{19/20} \le 1.258448 < 1.2585$ (verified in `verify_theorem9_sharp.py`), and at $\Gamma = 1.0208$ the certified interval upper bound over all $p \in [0, 1]$ yields $\mathrm{LHS} = 0.244800 > 0.244369 \ge \mathrm{RHS}$, a contradiction. Hence $\Gamma \ge 1.0208$ and $\sqrt{\Gamma} \ge 1.01034$. $\blacksquare$
+```math
+\sum_{a \in A} \left(a - \frac{N}{4}\right)^2 r^{2a} = \left(\frac{3}{16} - \frac{1}{8} + \frac{1}{16} + o(1)\right) N^2 \Sigma(r) = \left(\frac{1}{8} + o(1)\right) N^2 \Sigma(r),
+```
+
+and $`\sum_{a \in A} a r^a = O(N^{3/2}\sqrt{\log N})`$. Moreover, since $`(1 - z) M(z) = c \sum_{n=2}^\infty \log(1 + \frac{1}{n-1}) z^n = O(\log N)`$ on $`|z| = r`$, we have $`|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}`$ and $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |M(r e^{i\theta})| d\theta \ll (\log N)^2 = o(\Sigma(r))`$. As in Theorem 3 ($`H = 1`$), $`|E| \ge |F|^2 - |M|`$ and Cauchy–Schwarz yield $`G_2(\tau) = \|E_{e^{-\tau/2}}\|_2^2 \ge (F(e^{-\tau}) - o(\sigma(\tau)))^2 = (1 - o(1))\sigma(\tau)^2`$, so $`\liminf_{\tau \to 0^+} \Gamma(\tau) \ge 1`$ (and $`\Gamma \ge 1`$).
+
+**3. Exact centered second-difference extraction via $`\Phi(\tau) := \tau G_2(\tau)`$:** Because $`G_2(\tau) < \infty`$ for all $`\tau > 0`$, the function $`\Phi(\tau) := \tau G_2(\tau) = \sum_{n=0}^\infty e(n)^2 \tau e^{-n\tau} = \Gamma(\tau) c \log\frac{1}{\tau}`$ is smooth on $`(0, \infty)`$ with exact derivatives
+
+```math
+\Phi'(\tau) = \sum_{n=0}^\infty e(n)^2 (1 - n\tau) e^{-n\tau}, \qquad \Phi''(\tau) = \tau \sum_{n=0}^\infty \left(n - \frac{1}{\tau}\right)^2 e(n)^2 e^{-n\tau} - \frac{1}{\tau} G_2(\tau) = \frac{c\log(1/\tau)}{\tau^2} \big(R(\tau) - \Gamma(\tau)\big),
+```
+
+where $`R(\tau) := \frac{\sum_{n=0}^\infty (n - 1/\tau)^2 e(n)^2 e^{-n\tau}}{(c/\tau^3)\log(1/\tau)} \ge 0`$. Fix any $`\beta \in (0, 1)`$, let $`\tau_1 > 0`$ be small, and put $`h := \beta \tau_1`$. By Taylor's theorem,
+
+```math
+\Phi(\tau_1 + h) - 2\Phi(\tau_1) + \Phi(\tau_1 - h) = \int_{-h}^{h} (h - |t|)\,\Phi''(\tau_1 + t)\, dt \;\ge\; m(\tau_1, \beta) \int_{-h}^{h} (h - |t|)\,\frac{c\log\frac{1}{\tau_1 + t}}{(\tau_1 + t)^2}\, dt,
+```
+
+where $`m(\tau_1, \beta) := \min_{\tau \in [(1-\beta)\tau_1, (1+\beta)\tau_1]} (R(\tau) - \Gamma(\tau))`$ and the integrand weight is strictly positive on $`(-h, h)`$ for $`\tau_1 < (1+\beta)^{-1}`$. Since $`\Phi(\tau_1 \pm h) \le (\Gamma + o(1)) c \log(1/\tau_1)`$ and $`\Phi(\tau_1) \ge (1 - o(1)) c \log(1/\tau_1)`$, the LHS is at most $`(2\Gamma - 2 + o(1)) c \log(1/\tau_1)`$, while the exact integral $`\int_{-h}^h (h - |t|)(\tau_1 + t)^{-2} dt = -\log(\tau_1 + h) + 2\log\tau_1 - \log(\tau_1 - h) = \log\frac{1}{1 - \beta^2} > 0`$ gives $`\int_{-h}^h (h - |t|)\frac{c\log(1/(\tau_1+t))}{(\tau_1+t)^2} dt = (1 + o(1)) c \log(1/\tau_1) \log\frac{1}{1 - \beta^2}`$. Whether $`m(\tau_1, \beta) \le 0`$ or $`m(\tau_1, \beta) > 0`$, it follows that
+
+```math
+m(\tau_1, \beta) \;\le\; \frac{2(\Gamma - 1)}{\log\frac{1}{1 - \beta^2}} + o(1) \qquad (\tau_1 \to 0^+).
+```
+
+Letting $`\beta \to 1^-`$ gives $`\liminf_{\tau \to 0^+} (R(\tau) - \Gamma(\tau)) \le 0`$, producing a sequence $`\tau_k \to 0^+`$ with $`R(\tau_k) \le \Gamma(\tau_k) + o(1) \le \Gamma + o(1)`$. Setting $`N_k := 2/\tau_k \to \infty`$ and $`r_k := e^{-1/N_k}`$, we obtain
+
+```math
+\sum_{n=0}^{\infty} \left(n - \frac{N_k}{2}\right)^2 e(n)^2 r_k^{2n} = R(\tau_k)\frac{c}{\tau_k^3}\log\frac{1}{\tau_k} \;\le\; \left(\frac{1}{4}\Gamma(\tau_k) + o(1)\right) N_k^2 \Sigma(r_k)^2.
+```
+
+**4. Minor-arc cutoff, shifted-Euler Leibniz identity, and boundary-canceling circle-Parseval bound:** Suppress the subscript $`k`$ ($`N = N_k, r = r_k`$), fix $`\alpha := \frac{19}{20} = 0.95`$, and set $`\rho := \alpha / N`$, $`\eta_0 := (\log N)^3 / N`$, and $`J_0 := \{\theta \in [-\pi, \pi] : |\theta| \ge 2\eta_0\}`$. Define $`g(z) := |F(z)|^2`$, $`g(\theta) := g(r e^{i\theta})`$, $`G_{1/4}(z) := z F'(z) - \frac{N}{4} F(z)`$, and $`h(\theta) := |G_{1/4}(r e^{i\theta})|^2`$.
+
+— Writing $`b_n := n\log n - (n-1)\log(n-1)`$ ($`n \ge 2`$, $`b_1 := 0`$), we have $`b_n - b_{n-1} = O(n^{-1})`$ ($`n \ge 3`$), so $`|(1-z)^2 z M'(z)| = O(\log N)`$ on $`|z| = r`$, whence $`|z M'(r e^{i\theta})| \ll \frac{\log N}{\theta^2}`$ and $`\frac{1}{2\pi}\int_{J_0} |z M'(r e^{i\theta})|^2 d\theta \ll \frac{(\log N)^2}{\eta_0^3} = \frac{N^3}{(\log N)^7} = o(N^2 \Sigma(r)^2)`$. Likewise $`\frac{1}{2\pi}\int_{J_0} |\frac{N}{2} M(r e^{i\theta})|^2 d\theta \ll N^2 \frac{(\log N)^2}{\eta_0} = \frac{N^3}{\log N} = o(N^2 \Sigma(r)^2)`$, and uniformly for all $`s \in [r - \rho, r + \rho]`$, $`\frac{1}{2\pi}\int_{|\phi| \ge \eta_0} |M(s e^{i\phi})|^2 d\phi \ll \frac{(\log N)^2}{\eta_0} = \frac{N}{\log N} = o(\Sigma(s)^2)`$.
+
+— Removing $`|\theta| < 2\eta_0`$ removes at most $`2\eta_0 F(r)^2 = O((\log N)^4) = o(\Sigma(r))`$ from $`\frac{1}{2\pi}\int g`$ and at most $`2\eta_0 (2(\sum a r^a)^2 + \frac{N^2}{8} F(r)^2) = O(N^2 (\log N)^4) = o(N^2 \Sigma(r))`$ from $`\frac{1}{2\pi}\int h`$, leaving $`\frac{1}{2\pi}\int_{J_0} g = (1 + o(1))\Sigma(r)`$ and $`\frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)`$.
+
+— Applying $`(z\frac{d}{dz} - \frac{N}{2})`$ to $`F(z)^2 = M(z) + E(z)`$ gives $`2 F(z) \cdot G_{1/4}(z) = (z\frac{d}{dz} - \frac{N}{2})(M(z) + E(z))`$, so Step 3 and the minor-arc $`M`$ bounds yield
+
+```math
+4 \cdot \frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta = \frac{1}{2\pi}\int_{J_0} \left|\left(z\frac{d}{dz} - \frac{N}{2}\right)\big(M(r e^{i\theta}) + E(r e^{i\theta})\big)\right|^2 d\theta \;\le\; \left(\frac{1}{4}\Gamma(\tau_k) + o(1)\right) N^2 \Sigma(r)^2.
+```
+
+Dividing by $`4`$ and subtracting $`\Sigma(r) \cdot \frac{1}{2\pi}\int_{J_0} h = (\frac{1}{8} + o(1)) N^2 \Sigma(r)^2`$ immediately establishes the stated negative covariance bound $`\mathrm{Cov}_{J_0}(g, h) \le -(\frac{2 - \Gamma}{16} - o(1)) N^2 \Sigma(r)^2 < 0`$ whenever $`\Gamma < 2`$.
+
+— Uniformly for all $`s \in [r - \rho, r + \rho]`$, Minkowski's inequality on $`|F(s e^{i\phi})|^2 = |M(s e^{i\phi}) + E(s e^{i\phi})|`$ gives $`\|g(s e^{i\cdot})\|_{L^2(|\phi| \ge \eta_0)} \le (\sqrt{\Gamma} + o(1))\Sigma(s)`$, whence (putting $`\eta := \sqrt{\Gamma - 1}`$)
+
+```math
+\frac{1}{2\pi} \int_{|\phi| \ge \eta_0} \big(g(s e^{i\phi}) - \Sigma(s)\big)^2 \, d\phi \;\le\; \big(\eta^2 + o(1)\big) \Sigma(s)^2.
+```
+
+— For each $`\theta \in J_0`$, set $`z := r e^{i\theta}`$ and define on the closed disk $`|w - z| \le \rho`$ the function $`\widetilde{F}(w) := \big(1 - N\frac{w - z}{z}\big)^{1/4} F(w)`$ (principal branch). For $`N \ge 100`$, $`|N\frac{w - z}{z}| \le \frac{\alpha}{r} = \frac{19}{20} e^{1/N} < 0.96 < 1`$ and $`|w| \le r + \rho = 1 - \frac{1 - \alpha}{N} + O(N^{-2}) < 1`$, so $`\widetilde{F}`$ is holomorphic on a neighborhood of $`|w - z| \le \rho`$ with $`\widetilde{F}(z) = F(z)`$ and $`z \widetilde{F}'(z) = z F'(z) - \frac{N}{4} F(z) = G_{1/4}(z)`$. Parseval on the circle $`w = z + \rho e^{i(\theta + u)} = e^{i\theta}(r + \rho e^{iu})`$ ($`u \in [0, 2\pi]`$) yields
+
+```math
+0 \le h(\theta) \le \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} g\big(e^{i\theta}(r + \rho e^{iu})\big)\, du - g(r e^{i\theta})\right).
+```
+
+Set $`s(u) := |r + \rho e^{iu}|`$; then $`-2\log s(u) = \frac{2(1 - \alpha\cos u)}{N} + O(N^{-2})`$, $`\Sigma(s(u)) = \frac{1 + o(1)}{\sqrt{1 - \alpha\cos u}} \Sigma(r)`$, and $`|1 - \frac{\alpha}{r} e^{iu}|^{1/2} = (1 + O(N^{-1}))|1 - \alpha e^{iu}|^{1/2}`$ uniformly in $`u \in [0, 2\pi]`$. Since $`|\arg(r + \rho e^{iu})| = O(N^{-1}) < \eta_0`$, for each fixed $`u`$ the shifted arc $`\{\theta + \arg(r + \rho e^{iu}) : \theta \in J_0\}`$ lies inside $`\{|\phi| \ge \eta_0\}`$. Writing $`g(e^{i\theta}(r + \rho e^{iu})) = \Sigma(s(u)) + \Delta_u(\theta)`$ and $`g(r e^{i\theta}) = \Sigma(r) + \Delta_0(\theta)`$, we have $`\|\Delta_u\|_{L^2(J_0)} \le \frac{\eta + o(1)}{\sqrt{1 - \alpha\cos u}}\Sigma(r)`$ and
+
+```math
+h(\theta) \;\le\; (1 + o(1)) c_\alpha N^2 \Sigma(r) \;+\; \frac{r^2}{\rho^2} \left(\frac{1}{2\pi}\int_0^{2\pi} \left|1 - \frac{\alpha}{r} e^{iu}\right|^{1/2} \Delta_u(\theta)\, du - \Delta_0(\theta)\right),
+```
+
+where $`I_\alpha := \frac{1}{2\pi}\int_0^{2\pi} \frac{|1 - \alpha e^{iu}|^{1/2}}{\sqrt{1 - \alpha\cos u}}\, du = \frac{1}{\pi}\int_0^\pi \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}\, du`$ and $`c_\alpha := (I_\alpha - 1)/\alpha^2`$.
+
+**5. Coupled $`\Delta_0^-`$ Leibniz contradiction:** Decompose $`\Delta_0 = \Delta_0^+ - \Delta_0^-`$ ($`\Delta_0^\pm \ge 0`$), set $`q_k := \|\Delta_0\|_{L^2(J_0)} / \Sigma(r) \le \eta + o(1)`$, and put $`p_k := \|\Delta_0^-\|_{L^2(J_0)} / (q_k \Sigma(r)) \in [0, 1]`$ if $`q_k > 0`$ (else $`p_k := 0`$). Then $`\|\Delta_0^-\|_{L^2(J_0)} \le p_k(\eta + o(1))\Sigma(r)`$ and $`\|\Delta_0^+\|_{L^2(J_0)} \le \sqrt{1 - p_k^2}(\eta + o(1))\Sigma(r)`$. Letting $`A_k := \frac{1}{2\pi}|\{\theta \in J_0 : \Delta_0(\theta) < 0\}| \in [0, 1]`$, Cauchy–Schwarz on $`\{\Delta_0 < 0\}`$ and $`\{\Delta_0 \ge 0\}`$ together with $`\frac{1}{2\pi}\int_{J_0}(\Delta_0^+ - \Delta_0^-) = o(\Sigma(r))`$ yields
+
+```math
+\frac{1}{2\pi}\int_{J_0} \Delta_0^-(\theta)\, d\theta \;\le\; \Big(\min\big(\sqrt{A_k}\, p_k,\; \sqrt{1 - A_k}\sqrt{1 - p_k^2}\big) + o(1)\Big) \eta \Sigma(r) \;\le\; \big(p_k \sqrt{1 - p_k^2} + o(1)\big) \eta \Sigma(r).
+```
+
+Since $`h(\theta) \ge 0`$ and $`\Delta_0^-(\theta)(-\Delta_0(\theta)) = \Delta_0^-(\theta)^2`$, dropping $`\int_{J_0} \Delta_0^+ h \ge 0`$ and applying Minkowski's integral inequality to $`\frac{1}{2\pi}\int_0^{2\pi} |1 - \frac{\alpha}{r} e^{iu}|^{1/2} \Delta_u(\theta)\, du`$ gives
+
+```math
+\frac{1}{2\pi}\int_{J_0} g(\theta) h(\theta)\, d\theta \ge \Sigma(r)\frac{1}{2\pi}\int_{J_0} h - \frac{1}{2\pi}\int_{J_0} \Delta_0^- h \ge \left(\frac{1}{8} - c_\alpha p_k \sqrt{1 - p_k^2}\, \eta - \frac{p_k I_\alpha + p_k^2}{\alpha^2} \eta^2 - o(1)\right) N^2 \Sigma(r)^2.
+```
+
+Combining with $`4 \cdot \frac{1}{2\pi}\int_{J_0} g h \le (\frac{1}{4}\Gamma + o(1)) N^2 \Sigma(r)^2`$ and passing to a convergent subsequence $`p_k \to p \in [0, 1]`$ gives
+
+```math
+\frac{1}{2} - \frac{1}{4}\Gamma \;\le\; 4 \sup_{p \in [0, 1]} \left(c_\alpha p \sqrt{1 - p^2}\, \sqrt{\Gamma - 1} + \frac{p I_\alpha + p^2}{\alpha^2} (\Gamma - 1)\right).
+```
+
+Setting $`f(u) := \frac{(1 + \alpha^2 - 2\alpha\cos u)^{1/4}}{\sqrt{1 - \alpha\cos u}}`$ on $`[0, \pi]`$, writing $`t = \cos u`$, logarithmic differentiation gives $`\frac{d}{dt}\log\!\left(\frac{(1+\alpha^2-2\alpha t)^{1/4}}{(1-\alpha t)^{1/2}}\right) = \frac{\alpha^2(\alpha - t)}{2(1+\alpha^2-2\alpha t)(1-\alpha t)}`$, so $`f`$ is strictly increasing on $`[0, \arccos\alpha]`$ and strictly decreasing on $`[\arccos\alpha, \pi]`$. At $`\alpha = 19/20`$, the resulting certified monotone Riemann upper bound gives $`1.258439 \le I_{19/20} \le 1.258448 < 1.2585`$ (verified in `verify_theorem9_sharp.py`), and at $`\Gamma = 1.0208`$ the certified interval upper bound over all $`p \in [0, 1]`$ yields $`\mathrm{LHS} = 0.244800 > 0.244369 \ge \mathrm{RHS}`$, a contradiction. Hence $`\Gamma \ge 1.0208`$ and $`\sqrt{\Gamma} \ge 1.01034`$. $`\blacksquare`$
 
 ---
 
 ## Theorem 10 (Universal Compact-Abelian / Bohr / Cut-and-Project Non-Concentration Theorem)
 
-Using only unique ergodicity on compact monothetic groups and the Portmanteau theorem, we prove a universal structural obstruction ruling out **all** finite-union small-doubling / convex cut-and-project, Bohr, Kronecker, and $p$-adic constructions — even for the strictly weaker Erdős–Tetali upper bound $r_A(n) = O(\log n)$. In particular, this proves rigorously that the density-$0$ spikes of Theorem 6 are unavoidable in every dimension $d \ge 1$ and for every finite number of strips/windows $R \ge 1$.
+Using only unique ergodicity on compact monothetic groups and the Portmanteau theorem, we prove a universal structural obstruction ruling out **all** finite-union small-doubling / convex cut-and-project, Bohr, Kronecker, and $`p`$-adic constructions — even for the strictly weaker Erdős–Tetali upper bound $`r_A(n) = O(\log n)`$. In particular, this proves rigorously that the density-$`0`$ spikes of Theorem 6 are unavoidable in every dimension $`d \ge 1`$ and for every finite number of strips/windows $`R \ge 1`$.
 
-**Theorem 10.** Let $A \subseteq \mathbb{N}$ satisfy $\liminf_{N \to \infty} |A \cap [1, N]| / \sqrt{N \log N} \ge \alpha > 0$ and $\limsup_{n \to \infty} (1_A * 1_A)(n) / \log n \le C_2 < \infty$ (in particular, any solution to Erdős Problem #66 satisfies $\alpha = \frac{2}{\sqrt{\pi}}\sqrt{c}$ and $C_2 = c$). Let $G$ be any compact metrizable abelian group with normalized Haar measure $\mu_G$, and let $\phi : \mathbb{Z} \to G$ be any group homomorphism with dense image $\overline{\phi(\mathbb{Z})} = G$ (for example, $n \mapsto n\boldsymbol{\alpha} \bmod 1$ on $G = \overline{\langle \boldsymbol{\alpha} \rangle} \le \mathbb{T}^d$, or the natural embedding $\mathbb{Z} \hookrightarrow \mathbb{Z}_p^d$, $\mathbb{Z} \hookrightarrow \widehat{\mathbb{Z}}$, or products thereof). Define the **tail limit set**
-$$K_\infty(A) := \bigcap_{M = 1}^{\infty} \overline{\phi\big(A \cap [M, \infty)\big)} \;\subseteq\; G.$$
-Then for **every** finite cover $K_\infty(A) \subseteq \bigcup_{j = 1}^R K_j$ by compact subsets $K_1, \dots, K_R \subseteq G$, there exists an index $j^* \in \{1, \dots, R\}$ such that
-$$\mu_G(K_{j^*} + K_{j^*}) \;\ge\; \frac{\alpha^2}{2 C_2 R^2}.$$
+**Theorem 10.** Let $`A \subseteq \mathbb{N}`$ satisfy $`\liminf_{N \to \infty} |A \cap [1, N]| / \sqrt{N \log N} \ge \alpha > 0`$ and $`\limsup_{n \to \infty} (1_A * 1_A)(n) / \log n \le C_2 < \infty`$ (in particular, any solution to Erdős Problem #66 satisfies $`\alpha = \frac{2}{\sqrt{\pi}}\sqrt{c}`$ and $`C_2 = c`$). Let $`G`$ be any compact metrizable abelian group with normalized Haar measure $`\mu_G`$, and let $`\phi : \mathbb{Z} \to G`$ be any group homomorphism with dense image $`\overline{\phi(\mathbb{Z})} = G`$ (for example, $`n \mapsto n\boldsymbol{\alpha} \bmod 1`$ on $`G = \overline{\langle \boldsymbol{\alpha} \rangle} \le \mathbb{T}^d`$, or the natural embedding $`\mathbb{Z} \hookrightarrow \mathbb{Z}_p^d`$, $`\mathbb{Z} \hookrightarrow \widehat{\mathbb{Z}}`$, or products thereof). Define the **tail limit set**
+
+```math
+K_\infty(A) := \bigcap_{M = 1}^{\infty} \overline{\phi\big(A \cap [M, \infty)\big)} \;\subseteq\; G.
+```
+
+Then for **every** finite cover $`K_\infty(A) \subseteq \bigcup_{j = 1}^R K_j`$ by compact subsets $`K_1, \dots, K_R \subseteq G`$, there exists an index $`j^* \in \{1, \dots, R\}`$ such that
+
+```math
+\mu_G(K_{j^*} + K_{j^*}) \;\ge\; \frac{\alpha^2}{2 C_2 R^2}.
+```
+
 In particular:
-1. For any solution $A$ to Erdős Problem #66, $\max_{1 \le j \le R} \mu_G(K_j + K_j) \ge \frac{2}{\pi R^2}$, and for $R = 1$, $\mu_G(K_\infty(A) + K_\infty(A)) \ge \frac{2}{\pi} \approx 0.6366$.
-2. **(Complete impossibility of nested convex/small-doubling cut-and-project sets):** If $\boldsymbol{\alpha} \in \mathbb{T}^d$ has $1, \alpha_1, \dots, \alpha_d$ linearly independent over $\mathbb{Q}$ (so $G = \mathbb{T}^d$), and $A$ is contained in $\{a \ge 1 : a\boldsymbol{\alpha} \bmod 1 \in \Omega_a\}$ where $\Omega_1 \supseteq \Omega_2 \supseteq \dots$ is a decreasing sequence of sets each of the form $\Omega_m = \bigcup_{j=1}^R \pi(B_{m, j})$ for compact convex sets $B_{m, j} \subseteq [0, 1]^d$ with $\mathrm{vol}_{\mathbb{R}^d}(B_{m, j}) \to 0$ as $m \to \infty$ (generalizing Theorem 6's strips to arbitrary $d, R$), then whenever $|A \cap [1, N]| \gg \sqrt{N \log N}$ we necessarily have $\limsup_{n \to \infty} r_A(n) / \log n = +\infty$.
+1. For any solution $`A`$ to Erdős Problem #66, $`\max_{1 \le j \le R} \mu_G(K_j + K_j) \ge \frac{2}{\pi R^2}`$, and for $`R = 1`$, $`\mu_G(K_\infty(A) + K_\infty(A)) \ge \frac{2}{\pi} \approx 0.6366`$.
+2. **(Complete impossibility of nested convex/small-doubling cut-and-project sets):** If $`\boldsymbol{\alpha} \in \mathbb{T}^d`$ has $`1, \alpha_1, \dots, \alpha_d`$ linearly independent over $`\mathbb{Q}`$ (so $`G = \mathbb{T}^d`$), and $`A`$ is contained in $`\{a \ge 1 : a\boldsymbol{\alpha} \bmod 1 \in \Omega_a\}`$ where $`\Omega_1 \supseteq \Omega_2 \supseteq \dots`$ is a decreasing sequence of sets each of the form $`\Omega_m = \bigcup_{j=1}^R \pi(B_{m, j})`$ for compact convex sets $`B_{m, j} \subseteq [0, 1]^d`$ with $`\mathrm{vol}_{\mathbb{R}^d}(B_{m, j}) \to 0`$ as $`m \to \infty`$ (generalizing Theorem 6's strips to arbitrary $`d, R`$), then whenever $`|A \cap [1, N]| \gg \sqrt{N \log N}`$ we necessarily have $`\limsup_{n \to \infty} r_A(n) / \log n = +\infty`$.
 
 ### Proof
 
-Let $d$ be a translation-invariant metric on $G$.
+Let $`d`$ be a translation-invariant metric on $`G`$.
 
-1. **Fixed compact cover step:** First suppose $A \setminus F \subseteq \bigcup_{j=1}^R \phi^{-1}(L_j)$ for a finite set $F$ and compact subsets $L_1, \dots, L_R \subseteq G$. Fix $\varepsilon \in (0, \alpha)$. For all sufficiently large $N$, $|(A \cap [1, N]) \setminus F| \ge (\alpha - \varepsilon)\sqrt{N \log N}$, so by the pigeonhole principle there exists $j(N) \in \{1, \dots, R\}$ such that $S_N := \{a \in (A \cap [1, N]) \setminus F : \phi(a) \in L_{j(N)}\}$ has $|S_N| \ge \frac{\alpha - \varepsilon}{R}\sqrt{N \log N}$. Pass to a subsequence $N_m \to \infty$ along which $j(N_m) = j^*$ is constant, and set $W := L_{j^*} + L_{j^*}$ (compact, hence closed in $G$). Every pair $(a, b) \in S_{N_m}^2$ satisfies $a + b \in [1, 2 N_m]$ and $\phi(a + b) \in W$. Setting $U_m := \{n \in [1, 2 N_m] : \phi(n) \in W\}$ and choosing $n_0$ so that $r_A(n) \le (C_2 + \varepsilon)\log n$ for all $n \ge n_0$,
-   $$\frac{(\alpha - \varepsilon)^2}{R^2} N_m \log N_m \;\le\; |S_{N_m}|^2 \;=\; \sum_{n \in U_m} r_{S_{N_m}}(n) \;\le\; \sum_{n \in U_m} r_A(n) \;\le\; O_{n_0}(1) + (C_2 + \varepsilon)\log(2 N_m) \cdot |U_m|.$$
-   Dividing by $2 N_m \log N_m$ yields
-   $$\frac{(\alpha - \varepsilon)^2}{2 R^2} \;\le\; o(1) + (C_2 + \varepsilon)\frac{\log(2 N_m)}{\log N_m} \, \nu_{N_m}(W), \qquad \nu_N := \frac{1}{2N} \sum_{n=1}^{2N} \delta_{\phi(n)}.$$
-   Because translation $x \mapsto x + \phi(1)$ on the compact monothetic group $G = \overline{\phi(\mathbb{Z})}$ is uniquely ergodic with unique invariant probability measure $\mu_G$, the empirical measures $\nu_N$ converge weakly to $\mu_G$. By the Portmanteau theorem for the closed set $W \subseteq G$, $\limsup_{m \to \infty} \nu_{N_m}(W) \le \mu_G(W)$. Sending $m \to \infty$ and then $\varepsilon \to 0^+$ yields $\mu_G(L_{j^*} + L_{j^*}) \ge \frac{\alpha^2}{2 C_2 R^2}$.
+**1. Fixed compact cover step:** First suppose $`A \setminus F \subseteq \bigcup_{j=1}^R \phi^{-1}(L_j)`$ for a finite set $`F`$ and compact subsets $`L_1, \dots, L_R \subseteq G`$. Fix $`\varepsilon \in (0, \alpha)`$. For all sufficiently large $`N`$, $`|(A \cap [1, N]) \setminus F| \ge (\alpha - \varepsilon)\sqrt{N \log N}`$, so by the pigeonhole principle there exists $`j(N) \in \{1, \dots, R\}`$ such that $`S_N := \{a \in (A \cap [1, N]) \setminus F : \phi(a) \in L_{j(N)}\}`$ has $`|S_N| \ge \frac{\alpha - \varepsilon}{R}\sqrt{N \log N}`$. Pass to a subsequence $`N_m \to \infty`$ along which $`j(N_m) = j^*`$ is constant, and set $`W := L_{j^*} + L_{j^*}`$ (compact, hence closed in $`G`$). Every pair $`(a, b) \in S_{N_m}^2`$ satisfies $`a + b \in [1, 2 N_m]`$ and $`\phi(a + b) \in W`$. Setting $`U_m := \{n \in [1, 2 N_m] : \phi(n) \in W\}`$ and choosing $`n_0`$ so that $`r_A(n) \le (C_2 + \varepsilon)\log n`$ for all $`n \ge n_0`$,
 
-2. **Passing to the tail limit set $K_\infty(A)$:** Now suppose $K_\infty(A) \subseteq \bigcup_{j=1}^R K_j$ for compact sets $K_j \subseteq G$. For each $k \ge 1$, put $U_j^{(k)} := \{x \in G : d(x, K_j) < 1/k\}$ (open) and $B_j^{(k)} := \{x \in G : d(x, K_j) \le 1/k\}$ (compact). Since $\bigcup_{j=1}^R U_j^{(k)}$ is an open neighborhood of the decreasing compact intersection $K_\infty(A) = \bigcap_{M=1}^\infty \overline{\phi(A \cap [M, \infty))}$, compactness yields $M_k \ge 1$ such that $\overline{\phi(A \cap [M_k, \infty))} \subseteq \bigcup_{j=1}^R B_j^{(k)}$. Applying Step 1 with $F = A \cap [1, M_k)$ gives $j_k \in \{1, \dots, R\}$ with $\mu_G(B_{j_k}^{(k)} + B_{j_k}^{(k)}) \ge \frac{\alpha^2}{2 C_2 R^2}$. Passing to a subsequence where $j_k = j^*$ is constant, the compact sets $B_{j^*}^{(k)} + B_{j^*}^{(k)}$ decrease to $K_{j^*} + K_{j^*}$ (by compactness, any limit of $x_k + y_k$ with $d(x_k, K_{j^*}), d(y_k, K_{j^*}) \le 1/k$ lies in $K_{j^*} + K_{j^*}$). Continuity of $\mu_G$ from above gives $\mu_G(K_{j^*} + K_{j^*}) \ge \frac{\alpha^2}{2 C_2 R^2}$.
+```math
+\frac{(\alpha - \varepsilon)^2}{R^2} N_m \log N_m \;\le\; |S_{N_m}|^2 \;=\; \sum_{n \in U_m} r_{S_{N_m}}(n) \;\le\; \sum_{n \in U_m} r_A(n) \;\le\; O_{n_0}(1) + (C_2 + \varepsilon)\log(2 N_m) \cdot |U_m|.
+```
 
-3. **Deduction of (1) and (2):** Part (1) substitutes $\alpha = \frac{2}{\sqrt{\pi}}\sqrt{c}$ and $C_2 = c$. For Part (2), suppose $C_2 < \infty$. For every $m \ge 1$, $A \cap [m, \infty) \subseteq \bigcup_{j=1}^R \phi^{-1}(\pi(B_{m, j}))$, so Step 1 gives some $j_m \in \{1, \dots, R\}$ with $\frac{\alpha^2}{2 C_2 R^2} \le \mu_{\mathbb{T}^d}(\pi(B_{m, j_m}) + \pi(B_{m, j_m})) = \mu_{\mathbb{T}^d}(\pi(B_{m, j_m} + B_{m, j_m})) \le \mathrm{vol}_{\mathbb{R}^d}(B_{m, j_m} + B_{m, j_m}) = 2^d \mathrm{vol}_{\mathbb{R}^d}(B_{m, j_m}) \to 0$ as $m \to \infty$, a contradiction. $\blacksquare$
+Dividing by $`2 N_m \log N_m`$ yields
+
+```math
+\frac{(\alpha - \varepsilon)^2}{2 R^2} \;\le\; o(1) + (C_2 + \varepsilon)\frac{\log(2 N_m)}{\log N_m} \, \nu_{N_m}(W), \qquad \nu_N := \frac{1}{2N} \sum_{n=1}^{2N} \delta_{\phi(n)}.
+```
+
+Because translation $`x \mapsto x + \phi(1)`$ on the compact monothetic group $`G = \overline{\phi(\mathbb{Z})}`$ is uniquely ergodic with unique invariant probability measure $`\mu_G`$, the empirical measures $`\nu_N`$ converge weakly to $`\mu_G`$. By the Portmanteau theorem for the closed set $`W \subseteq G`$, $`\limsup_{m \to \infty} \nu_{N_m}(W) \le \mu_G(W)`$. Sending $`m \to \infty`$ and then $`\varepsilon \to 0^+`$ yields $`\mu_G(L_{j^*} + L_{j^*}) \ge \frac{\alpha^2}{2 C_2 R^2}`$.
+
+**2. Passing to the tail limit set $`K_\infty(A)`$:** Now suppose $`K_\infty(A) \subseteq \bigcup_{j=1}^R K_j`$ for compact sets $`K_j \subseteq G`$. For each $`k \ge 1`$, put $`U_j^{(k)} := \{x \in G : d(x, K_j) < 1/k\}`$ (open) and $`B_j^{(k)} := \{x \in G : d(x, K_j) \le 1/k\}`$ (compact). Since $`\bigcup_{j=1}^R U_j^{(k)}`$ is an open neighborhood of the decreasing compact intersection $`K_\infty(A) = \bigcap_{M=1}^\infty \overline{\phi(A \cap [M, \infty))}`$, compactness yields $`M_k \ge 1`$ such that $`\overline{\phi(A \cap [M_k, \infty))} \subseteq \bigcup_{j=1}^R B_j^{(k)}`$. Applying Step 1 with $`F = A \cap [1, M_k)`$ gives $`j_k \in \{1, \dots, R\}`$ with $`\mu_G(B_{j_k}^{(k)} + B_{j_k}^{(k)}) \ge \frac{\alpha^2}{2 C_2 R^2}`$. Passing to a subsequence where $`j_k = j^*`$ is constant, the compact sets $`B_{j^*}^{(k)} + B_{j^*}^{(k)}`$ decrease to $`K_{j^*} + K_{j^*}`$ (by compactness, any limit of $`x_k + y_k`$ with $`d(x_k, K_{j^*}), d(y_k, K_{j^*}) \le 1/k`$ lies in $`K_{j^*} + K_{j^*}`$). Continuity of $`\mu_G`$ from above gives $`\mu_G(K_{j^*} + K_{j^*}) \ge \frac{\alpha^2}{2 C_2 R^2}`$.
+
+**3. Deduction of (1) and (2):** Part (1) substitutes $`\alpha = \frac{2}{\sqrt{\pi}}\sqrt{c}`$ and $`C_2 = c`$. For Part (2), suppose $`C_2 < \infty`$. For every $`m \ge 1`$, $`A \cap [m, \infty) \subseteq \bigcup_{j=1}^R \phi^{-1}(\pi(B_{m, j}))`$, so Step 1 gives some $`j_m \in \{1, \dots, R\}`$ with $`\frac{\alpha^2}{2 C_2 R^2} \le \mu_{\mathbb{T}^d}(\pi(B_{m, j_m}) + \pi(B_{m, j_m})) = \mu_{\mathbb{T}^d}(\pi(B_{m, j_m} + B_{m, j_m})) \le \mathrm{vol}_{\mathbb{R}^d}(B_{m, j_m} + B_{m, j_m}) = 2^d \mathrm{vol}_{\mathbb{R}^d}(B_{m, j_m}) \to 0`$ as $`m \to \infty`$, a contradiction. $`\blacksquare`$
 
 ---
 
 ## Theorem 11 (Universal Exact Equidistribution in All Compact Abelian Groups, Universal Fourier Decay, and Difference-Representation Parseval Bound)
 
-While Theorem 10 assumes only the one-sided Erdős–Tetali upper bound $r_A(n) \le (C_2 + o(1))\log n$, any set satisfying the **two-sided $L^1$-Cesàro** convergence $\frac{1}{X\log X}\sum_{n=1}^X |r_A(n) - c\log n| \to 0$ (in particular every solution to Erdős Problem #66) obeys a dramatically stronger rigidity law: its empirical distribution converges weak-* to **exact Haar measure** in every compact metrizable monothetic group simultaneously, forcing vanishing of every nonzero Fourier mode and $K_\infty(A) = G$. We also record the exact difference-representation Parseval bound connecting $L^2$ error above $\Gamma = 1$ to fluctuations of $d_A(h) = (1_A * 1_{-A})(h)$.
+While Theorem 10 assumes only the one-sided Erdős–Tetali upper bound $`r_A(n) \le (C_2 + o(1))\log n`$, any set satisfying the **two-sided $`L^1`$-Cesàro** convergence $`\frac{1}{X\log X}\sum_{n=1}^X |r_A(n) - c\log n| \to 0`$ (in particular every solution to Erdős Problem #66) obeys a dramatically stronger rigidity law: its empirical distribution converges weak-* to **exact Haar measure** in every compact metrizable monothetic group simultaneously, forcing vanishing of every nonzero Fourier mode and $`K_\infty(A) = G`$. We also record the exact difference-representation Parseval bound connecting $`L^2`$ error above $`\Gamma = 1`$ to fluctuations of $`d_A(h) = (1_A * 1_{-A})(h)`$.
 
-**Theorem 11.** Let $A \subseteq \mathbb{N}$ and $c > 0$ satisfy
-$$\lim_{X \to \infty} \frac{1}{X \log X} \sum_{n=1}^{X} \big|(1_A * 1_A)(n) - c \log n\big| = 0.$$
+**Theorem 11.** Let $`A \subseteq \mathbb{N}`$ and $`c > 0`$ satisfy
+
+```math
+\lim_{X \to \infty} \frac{1}{X \log X} \sum_{n=1}^{X} \big|(1_A * 1_A)(n) - c \log n\big| = 0.
+```
+
 Then:
-1. **(Universal Fourier Decay):** For **every** $\theta \in (0, 2\pi)$,
-   $$\lim_{N \to \infty} \frac{1}{\sqrt{N \log N}} \sum_{a \in A \cap [1, N]} e^{i a \theta} = 0.$$
-   Moreover, letting $\tilde{\varepsilon}_N := \frac{1}{c N \log N} \sum_{n=0}^\infty |e(n)| e^{-n/N} \to 0$, we have the uniform Abelian bound $|F(e^{-1/N + i\theta})| = O(\sqrt{\tilde{\varepsilon}_N} \sqrt{c N \log N})$ for all $|\theta| \ge (\tilde{\varepsilon}_N N)^{-1}$ (and under the §7b hypothesis $|e(n)| \le K\sqrt{c\log n}$, $|F(e^{-1/N + i\theta})| = O(K^{1/2} N^{1/2}(\log N)^{1/4})$ uniformly for all $|\theta| \ge (\log N)^{1/2}/N$).
-2. **(Universal Exact Equidistribution in Every Compact Metrizable Abelian Group):** For **every** compact metrizable abelian group $G$ with normalized Haar measure $\mu_G$ and every homomorphism $\phi : \mathbb{Z} \to G$ with dense image $\overline{\phi(\mathbb{Z})} = G$ (including all tori $\mathbb{T}^d$, countable products $\mathbb{T}^\infty$, $\mathbb{Z}_p^d$, and the profinite completion $\widehat{\mathbb{Z}}$), the empirical probability measures
-   $$\tilde{\lambda}_N := \frac{1}{|A \cap [1, N]|} \sum_{a \in A \cap [1, N]} \delta_{\phi(a)}$$
-   converge weak-* to $\mu_G$ as $N \to \infty$. In particular, the tail limit set satisfies $K_\infty(A) = \bigcap_{M=1}^\infty \overline{\phi(A \cap [M, \infty))} = G$ (full Haar measure $1$), and $A$ is simultaneously equidistributed modulo every $q \ge 2$ and under every $\mathbb{Q}$-linearly independent rotation $a \mapsto a\boldsymbol{\alpha} \bmod 1$ (subsuming Proposition 5C).
-3. **(Difference-Representation Parseval Bound):** For any $A \subseteq \mathbb{N}$ with $\Gamma = \limsup_{\tau \to 0^+} G_2(\tau)/\sigma(\tau)^2 < \infty$, setting $r = e^{-1/N}$, $\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}$ ($a \ge 2$, $\rho_0 = \rho_1 = 0$), $D_r(h) := \sum_{b \ge 0} 1_A(b) 1_A(b + h) r^{2b + h}$, and $\mu_d(h) := \sum_{b \ge 0} \rho_b \rho_{b + h} r^{2b + h}$,
-   $$2 \sum_{h = 1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \sum_{n = 0}^{\infty} e(n)^2 r^{2n} - \Sigma(r)^2 + o\big(\Sigma(r)^2\big) \qquad (N \to \infty).$$
 
-*(Remark on Symmetry $A = B$ — Exact Zero-Exception Bipartite Construction: In stark contrast to Theorems 9, 10, and 11, dropping the self-convolution symmetry $A = B$ makes Erdős Problem #66 elementary with $O(1)$ error everywhere. Let $A_0 := \{\sum \varepsilon_j 4^j : \varepsilon_j \in \{0, 1\}\}$ (even binary bit positions) and $B_0 := \{\sum \delta_j 2 \cdot 4^j : \delta_j \in \{0, 1\}\}$ (odd binary bit positions), so $A_0 \oplus B_0 = \mathbb{N}$ is a direct sum with $(1_{A_0} * 1_{B_0})(n) \equiv 1$ for all $n \ge 0$. Picking $S = \{s_1 < s_2 < \dots\} \subseteq A_0$ with $|S \cap [0, n]| = c \log n + O(1)$ (possible since gaps of $A_0$ have bounded ratio $\le 3$ and $A_0 \cap [4^m, \frac{4}{3} \cdot 4^m]$ has $2^m$ elements) and setting $B := B_0 + S = \bigsqcup_{s \in S} (B_0 + s)$ yields $(1_{A_0} * 1_B)(n) = |S \cap [0, n]| = c \log n + O(1)$ for every $n \ge 1$ (verified in `verify_theorem9_sharp.py`). Similarly, taking $S_1 \subseteq B_0$ and $S_2 \subseteq A_0$ with $|(S_1 + S_2) \cap [0, n]| = c \log n + O(\sqrt{\log n})$ produces symmetric-density sets $A = A_0 + S_1$, $B = B_0 + S_2$ with $|A \cap [1, N]| \asymp |B \cap [1, N]| \asymp \sqrt{N \log N}$ and $(1_A * 1_B)(n) = c \log n + O(\sqrt{\log n})$ for every $n \ge 1$.)*
+**1. (Universal Fourier Decay):** For **every** $`\theta \in (0, 2\pi)`$,
+
+```math
+\lim_{N \to \infty} \frac{1}{\sqrt{N \log N}} \sum_{a \in A \cap [1, N]} e^{i a \theta} = 0.
+```
+
+Moreover, letting $`\tilde{\varepsilon}_N := \frac{1}{c N \log N} \sum_{n=0}^\infty |e(n)| e^{-n/N} \to 0`$, we have the uniform Abelian bound $`|F(e^{-1/N + i\theta})| = O(\sqrt{\tilde{\varepsilon}_N} \sqrt{c N \log N})`$ for all $`|\theta| \ge (\tilde{\varepsilon}_N N)^{-1}`$ (and under the §7b hypothesis $`|e(n)| \le K\sqrt{c\log n}`$, $`|F(e^{-1/N + i\theta})| = O(K^{1/2} N^{1/2}(\log N)^{1/4})`$ uniformly for all $`|\theta| \ge (\log N)^{1/2}/N`$).
+
+**2. (Universal Exact Equidistribution in Every Compact Metrizable Abelian Group):** For **every** compact metrizable abelian group $`G`$ with normalized Haar measure $`\mu_G`$ and every homomorphism $`\phi : \mathbb{Z} \to G`$ with dense image $`\overline{\phi(\mathbb{Z})} = G`$ (including all tori $`\mathbb{T}^d`$, countable products $`\mathbb{T}^\infty`$, $`\mathbb{Z}_p^d`$, and the profinite completion $`\widehat{\mathbb{Z}}`$), the empirical probability measures
+
+```math
+\tilde{\lambda}_N := \frac{1}{|A \cap [1, N]|} \sum_{a \in A \cap [1, N]} \delta_{\phi(a)}
+```
+
+converge weak-* to $`\mu_G`$ as $`N \to \infty`$. In particular, the tail limit set satisfies $`K_\infty(A) = \bigcap_{M=1}^\infty \overline{\phi(A \cap [M, \infty))} = G`$ (full Haar measure $`1`$), and $`A`$ is simultaneously equidistributed modulo every $`q \ge 2`$ and under every $`\mathbb{Q}`$-linearly independent rotation $`a \mapsto a\boldsymbol{\alpha} \bmod 1`$ (subsuming Proposition 5C).
+
+**3. (Difference-Representation Parseval Bound):** For any $`A \subseteq \mathbb{N}`$ with $`\Gamma = \limsup_{\tau \to 0^+} G_2(\tau)/\sigma(\tau)^2 < \infty`$, setting $`r = e^{-1/N}`$, $`\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}`$ ($`a \ge 2`$, $`\rho_0 = \rho_1 = 0`$), $`D_r(h) := \sum_{b \ge 0} 1_A(b) 1_A(b + h) r^{2b + h}`$, and $`\mu_d(h) := \sum_{b \ge 0} \rho_b \rho_{b + h} r^{2b + h}`$,
+
+```math
+2 \sum_{h = 1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \sum_{n = 0}^{\infty} e(n)^2 r^{2n} - \Sigma(r)^2 + o\big(\Sigma(r)^2\big) \qquad (N \to \infty).
+```
+
+*(Remark on Symmetry $`A = B`$ — Exact Zero-Exception Bipartite Construction: In stark contrast to Theorems 9, 10, and 11, dropping the self-convolution symmetry $`A = B`$ makes Erdős Problem #66 elementary with $`O(1)`$ error everywhere. Let $`A_0 := \{\sum \varepsilon_j 4^j : \varepsilon_j \in \{0, 1\}\}`$ (even binary bit positions) and $`B_0 := \{\sum \delta_j 2 \cdot 4^j : \delta_j \in \{0, 1\}\}`$ (odd binary bit positions), so $`A_0 \oplus B_0 = \mathbb{N}`$ is a direct sum with $`(1_{A_0} * 1_{B_0})(n) \equiv 1`$ for all $`n \ge 0`$. Picking $`S = \{s_1 < s_2 < \dots\} \subseteq A_0`$ with $`|S \cap [0, n]| = c \log n + O(1)`$ (possible since gaps of $`A_0`$ have bounded ratio $`\le 3`$ and $`A_0 \cap [4^m, \frac{4}{3} \cdot 4^m]`$ has $`2^m`$ elements) and setting $`B := B_0 + S = \bigsqcup_{s \in S} (B_0 + s)`$ yields $`(1_{A_0} * 1_B)(n) = |S \cap [0, n]| = c \log n + O(1)`$ for every $`n \ge 1`$ (verified in `verify_theorem9_sharp.py`). Similarly, taking $`S_1 \subseteq B_0`$ and $`S_2 \subseteq A_0`$ with $`|(S_1 + S_2) \cap [0, n]| = c \log n + O(\sqrt{\log n})`$ produces symmetric-density sets $`A = A_0 + S_1`$, $`B = B_0 + S_2`$ with $`|A \cap [1, N]| \asymp |B \cap [1, N]| \asymp \sqrt{N \log N}`$ and $`(1_A * 1_B)(n) = c \log n + O(\sqrt{\log n})`$ for every $`n \ge 1`$.)*
 
 ### Proof
 
-1. **Abel $L^1$ decay and universal Fourier decay:** Set $e(n) := r_A(n) - c \log n$ ($n \ge 1$), $e(0) := 1_A(0)$, and $S(x) := \sum_{0 \le n \le x} |e(n)|$. By hypothesis $S(x) = o(x \log x)$ as $x \to \infty$. For $r = e^{-1/N}$, Abel summation gives $\sum_{n=0}^\infty |e(n)| r^n = \int_0^\infty S(N u) e^{-u}\, du$. Given $\varepsilon > 0$, pick $x_0 \ge 2$ such that $S(x) \le \varepsilon x \log x$ for $x \ge x_0$. Splitting the integral at $u = x_0/N$ yields
-   $$\sum_{n=0}^{\infty} |e(n)| r^n \;\le\; \frac{x_0}{N} S(x_0) + \varepsilon N \int_0^\infty u \log(N u + 2) e^{-u}\, du \;=\; \big(\varepsilon + o(1)\big) N \log N,$$
-   so $\tilde{\varepsilon}_N := \frac{1}{c N \log N}\sum_{n=0}^\infty |e(n)| r^n \to 0$. At $\theta = 0$, $F(r)^2 = M(r) + E(r) = (1 + o(1)) c N \log N$, so Karamata's Tauberian theorem ($1_A \ge 0$) yields $|A \cap [1, N]| = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N \log N}$.
+**1. Abel $`L^1`$ decay and universal Fourier decay:** Set $`e(n) := r_A(n) - c \log n`$ ($`n \ge 1`$), $`e(0) := 1_A(0)`$, and $`S(x) := \sum_{0 \le n \le x} |e(n)|`$. By hypothesis $`S(x) = o(x \log x)`$ as $`x \to \infty`$. For $`r = e^{-1/N}`$, Abel summation gives $`\sum_{n=0}^\infty |e(n)| r^n = \int_0^\infty S(N u) e^{-u}\, du`$. Given $`\varepsilon > 0`$, pick $`x_0 \ge 2`$ such that $`S(x) \le \varepsilon x \log x`$ for $`x \ge x_0`$. Splitting the integral at $`u = x_0/N`$ yields
 
-   Since $(1 - z) M(z) = c \sum_{n=2}^\infty \log(1 + \frac{1}{n-1}) z^n = O(\log N)$ on $|z| = r$, we have $|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}$ uniformly in $\theta \in [-\pi, \pi]$, while $|E(r e^{i\theta})| \le \tilde{\varepsilon}_N c N \log N$. Hence $|F(r e^{i\theta})| = \sqrt{|M(r e^{i\theta}) + E(r e^{i\theta})|} = O(\sqrt{\tilde{\varepsilon}_N}\sqrt{c N \log N})$ uniformly for $|\theta| \ge (\tilde{\varepsilon}_N N)^{-1}$ (and $O(K^{1/2} N^{1/2}(\log N)^{1/4})$ when $|e(n)| \le K\sqrt{c\log n}$ for $|\theta| \ge (\log N)^{1/2}/N$). For any fixed $\theta \in (0, 2\pi)$, this gives $|F(r e^{i\theta})| = o(\sqrt{N \log N})$. Applying Karamata's Tauberian theorem to the nonnegative sequences $u_a := 1_A(a)(1 + \cos(a\theta)) \ge 0$ and $v_a := 1_A(a)(1 + \sin(a\theta)) \ge 0$ (whose Abel sums are $F(r) + \operatorname{Re} F(r e^{i\theta}) = (1 + o(1))\sqrt{c N \log N}$ and $F(r) + \operatorname{Im} F(r e^{i\theta}) = (1 + o(1))\sqrt{c N \log N}$) yields $\sum_{a \in A \cap [1, N]} (1 + \cos(a\theta)) = (1 + o(1))|A \cap [1, N]|$ and $\sum_{a \in A \cap [1, N]} (1 + \sin(a\theta)) = (1 + o(1))|A \cap [1, N]|$. Subtracting $|A \cap [1, N]|$ gives $\sum_{a \in A \cap [1, N]} e^{i a \theta} = o(\sqrt{N \log N})$.
+```math
+\sum_{n=0}^{\infty} |e(n)| r^n \;\le\; \frac{x_0}{N} S(x_0) + \varepsilon N \int_0^\infty u \log(N u + 2) e^{-u}\, du \;=\; \big(\varepsilon + o(1)\big) N \log N,
+```
 
-2. **Weak-* convergence to Haar measure $\mu_G$:** Let $\chi \in \widehat{G} \setminus \{1\}$ be any nontrivial continuous character. Then $\chi \circ \phi : \mathbb{Z} \to S^1$ is a group homomorphism, so $\chi(\phi(a)) = e^{i a \theta}$ for a unique $\theta \in [0, 2\pi)$. Because $\phi(\mathbb{Z})$ is dense in $G$ and $\chi \neq 1$ is continuous, $\theta \neq 0$, hence $\theta \in (0, 2\pi)$. Part (1) gives $\int_G \chi\, d\tilde{\lambda}_N = \frac{1}{|A \cap [1, N]|}\sum_{a \in A \cap [1, N]} e^{i a \theta} \to 0 = \int_G \chi\, d\mu_G$. Since finite linear combinations of characters in $\widehat{G}$ are uniformly dense in $C(G)$ (Stone–Weierstrass), $\int_G f\, d\tilde{\lambda}_N \to \int_G f\, d\mu_G$ for every $f \in C(G)$, so $\tilde{\lambda}_N \xrightarrow{w^*} \mu_G$. For every nonempty open $U \subseteq G$, the Portmanteau theorem gives $\liminf_{N \to \infty} \tilde{\lambda}_N(U) \ge \mu_G(U) > 0$, forcing $A \cap [M, \infty) \cap \phi^{-1}(U) \neq \emptyset$ for all $M \ge 1$ and hence $K_\infty(A) = G$.
+so $`\tilde{\varepsilon}_N := \frac{1}{c N \log N}\sum_{n=0}^\infty |e(n)| r^n \to 0`$. At $`\theta = 0`$, $`F(r)^2 = M(r) + E(r) = (1 + o(1)) c N \log N`$, so Karamata's Tauberian theorem ($`1_A \ge 0`$) yields $`|A \cap [1, N]| = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N \log N}`$.
 
-3. **Difference-representation Parseval bound:** Define $\Phi_r(\theta) := \sum_{a=0}^\infty \rho_a r^a e^{i a \theta}$. Then $|\Phi_r(\theta)|^2 = \sum_{h=-\infty}^\infty \mu_d(|h|) e^{i h \theta}$ and $|F(r e^{i\theta})|^2 = \sum_{h=-\infty}^\infty D_r(|h|) e^{i h \theta}$. Notice that $\mu_d(0) = \sum_{a=2}^\infty \frac{c \log(4a)}{\pi a} r^{2a} = O((\log N)^2) = o(\Sigma(r))$ while $D_r(0) = F(r^2) = (1 + o(1))\Sigma(r)$. Moreover, the $n$-th Taylor coefficient of $\Phi_r(z)^2$ satisfies $(\rho * \rho)(n) = c\log n + O(1)$ for all $n \ge 2$ (proved directly in Step 3 of Theorem 12 via $0 \le \log(4n) - \sqrt{(\log(4n)-A)(\log(4n)-B)} \le A + B$). Thus $\frac{1}{2\pi}\int_{-\pi}^{\pi} |\Phi_r(\theta)^2 - M(r e^{i\theta})|^2\, d\theta = \sum_{n=0}^\infty ((\rho * \rho)(n) - c\log n)^2 r^{2n} = O(N) = o(\Sigma(r)^2)$. Applying Parseval to $|F(r e^{i\theta})|^2 - |\Phi_r(\theta)|^2$ and the pointwise reverse triangle inequality $\big||F|^2 - |\Phi_r|^2\big| = \big||F^2| - |\Phi_r^2|\big| \le |F^2 - \Phi_r^2| \le |E| + |M - \Phi_r^2|$ yields
-   $$\big(\Sigma(r) - o(\Sigma(r))\big)^2 + 2 \sum_{h=1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi} \big(|F(r e^{i\theta})|^2 - |\Phi_r(\theta)|^2\big)^2\, d\theta \;\le\; \left(\|E_r\|_{L^2} + o(\Sigma(r))\right)^2 = \sum_{n=0}^{\infty} e(n)^2 r^{2n} + o(\Sigma(r)^2),$$
-   completing the proof. $\blacksquare$
+Since $`(1 - z) M(z) = c \sum_{n=2}^\infty \log(1 + \frac{1}{n-1}) z^n = O(\log N)`$ on $`|z| = r`$, we have $`|M(r e^{i\theta})| \ll \frac{\log N}{|\theta| + N^{-1}}`$ uniformly in $`\theta \in [-\pi, \pi]`$, while $`|E(r e^{i\theta})| \le \tilde{\varepsilon}_N c N \log N`$. Hence $`|F(r e^{i\theta})| = \sqrt{|M(r e^{i\theta}) + E(r e^{i\theta})|} = O(\sqrt{\tilde{\varepsilon}_N}\sqrt{c N \log N})`$ uniformly for $`|\theta| \ge (\tilde{\varepsilon}_N N)^{-1}`$ (and $`O(K^{1/2} N^{1/2}(\log N)^{1/4})`$ when $`|e(n)| \le K\sqrt{c\log n}`$ for $`|\theta| \ge (\log N)^{1/2}/N`$). For any fixed $`\theta \in (0, 2\pi)`$, this gives $`|F(r e^{i\theta})| = o(\sqrt{N \log N})`$. Applying Karamata's Tauberian theorem to the nonnegative sequences $`u_a := 1_A(a)(1 + \cos(a\theta)) \ge 0`$ and $`v_a := 1_A(a)(1 + \sin(a\theta)) \ge 0`$ (whose Abel sums are $`F(r) + \operatorname{Re} F(r e^{i\theta}) = (1 + o(1))\sqrt{c N \log N}`$ and $`F(r) + \operatorname{Im} F(r e^{i\theta}) = (1 + o(1))\sqrt{c N \log N}`$) yields $`\sum_{a \in A \cap [1, N]} (1 + \cos(a\theta)) = (1 + o(1))|A \cap [1, N]|`$ and $`\sum_{a \in A \cap [1, N]} (1 + \sin(a\theta)) = (1 + o(1))|A \cap [1, N]|`$. Subtracting $`|A \cap [1, N]|`$ gives $`\sum_{a \in A \cap [1, N]} e^{i a \theta} = o(\sqrt{N \log N})`$.
 
-**Corollary 11A (Full Natural Density $1$ and Logarithmic Multiplicity of the Difference Set $A - A$).** Let $A \subseteq \mathbb{N}$ and $c > 0$ satisfy $\lim_{X \to \infty} \frac{1}{X(\log X)^2}\sum_{n=1}^{X} (r_A(n) - c\log n)^2 = 0$ (in particular, any solution to Erdős Problem #66). Put $c_0 := \frac{e^{-3}}{2\sqrt{2}\,\pi} > 0$, $r := e^{-1/N}$, and $d_A(h; X) := |\{b \in [0, X] : b \in A,\; b + h \in A\}|$. Then:
-1. For every fixed $\delta \in (0, 1)$, as $N \to \infty$ the exceptional set $B_\delta(N) := \{h \in [1, N] : |D_r(h) - \mu_d(h)| > \delta \mu_d(h)\}$ satisfies $|B_\delta(N)| / N \to 0$.
-2. The difference set $A - A$ has **full natural asymptotic density $1$** in $\mathbb{N}$, and in fact $d_A(h; N \log N) \ge (\frac{c_0}{2} - o(1)) c \log N$ for all $h \in [1, N] \setminus B_{1/2}(N)$ (density $1 - o(1)$).
-3. If in addition $\Gamma = \limsup_{\tau \to 0^+} G_2(\tau)/\sigma(\tau)^2 < \infty$ (in particular under Handoff §7b, $|e(n)| \le K\sqrt{c\log n}$), then the missing differences satisfy the quantitative sparsity bound
-   $$\big|[1, N] \setminus (A - A)\big| \;\le\; \frac{\Gamma - 1 + o(1)}{4 c_0^2 c} \cdot \frac{N}{\log N} \qquad (N \to \infty).$$
+**2. Weak-* convergence to Haar measure $`\mu_G`$:** Let $`\chi \in \widehat{G} \setminus \{1\}`$ be any nontrivial continuous character. Then $`\chi \circ \phi : \mathbb{Z} \to S^1`$ is a group homomorphism, so $`\chi(\phi(a)) = e^{i a \theta}`$ for a unique $`\theta \in [0, 2\pi)`$. Because $`\phi(\mathbb{Z})`$ is dense in $`G`$ and $`\chi \neq 1`$ is continuous, $`\theta \neq 0`$, hence $`\theta \in (0, 2\pi)`$. Part (1) gives $`\int_G \chi\, d\tilde{\lambda}_N = \frac{1}{|A \cap [1, N]|}\sum_{a \in A \cap [1, N]} e^{i a \theta} \to 0 = \int_G \chi\, d\mu_G`$. Since finite linear combinations of characters in $`\widehat{G}`$ are uniformly dense in $`C(G)`$ (Stone–Weierstrass), $`\int_G f\, d\tilde{\lambda}_N \to \int_G f\, d\mu_G`$ for every $`f \in C(G)`$, so $`\tilde{\lambda}_N \xrightarrow{w^*} \mu_G`$. For every nonempty open $`U \subseteq G`$, the Portmanteau theorem gives $`\liminf_{N \to \infty} \tilde{\lambda}_N(U) \ge \mu_G(U) > 0`$, forcing $`A \cap [M, \infty) \cap \phi^{-1}(U) \neq \emptyset`$ for all $`M \ge 1`$ and hence $`K_\infty(A) = G`$.
 
-*Proof.* Set $\eta_N := \big(\sum_{n=0}^\infty e(n)^2 r^{2n} / (c^2 N (\log N)^2)\big)^{1/2}$; by Abel summation from $\sum_{n \le X} e(n)^2 = o(X(\log X)^2)$, $\eta_N \to 0$. From the Parseval bound in Theorem 11(3) (using $\rho_a = \sqrt{\frac{c\log(4a)}{\pi a}}$, where $\|M_r - \Phi_r^2\|_{L^2}^2 = O(N)$ independently of $\Gamma$),
-$$2 \sum_{h=1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \big(\eta_N^2 + o(1)\big) c^2 N (\log N)^2,$$
-and when $\Gamma < \infty$, keeping $(D_r(0) - \mu_d(0))^2 = (1 - o(1))\Sigma(r)^2$ sharpens the RHS to $(\Gamma - 1 + o(1)) \frac{c}{2} N \log N$. For every $N \ge 4$ and every $h \in [1, N]$, restricting $\mu_d(h)$ to the $\ge N/2$ integers $b \in [\lceil N/2 \rceil, N]$ (where $\sqrt{\log(4b)\log(4(b+h))} > \log N$, $\sqrt{b(b+h)} \le \sqrt{2}\, N$, and $e^{-(2b+h)/N} \ge e^{-3}$) gives $\mu_d(h) \ge c_0 c \log N$. Hence
-$$2 \delta^2 c_0^2 c^2 (\log N)^2 |B_\delta(N)| \;\le\; 2 \sum_{h \in B_\delta(N)} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \big(\eta_N^2 + o(1)\big) c^2 N (\log N)^2,$$
-giving $|B_\delta(N)| / N \le \frac{\eta_N^2 + o(1)}{2\delta^2 c_0^2} \to 0$ (and for $\Gamma < \infty$ at $\delta = 1$, $|[1, N] \setminus (A - A)| \le |B_1(N)| \le \frac{\Gamma - 1 + o(1)}{4 c_0^2 c} \frac{N}{\log N}$, since $h \notin A - A \implies D_r(h) = 0$). Finally, using $1_A(b) \in \{0, 1\}$ and $1 - e^{-2/N} > 1/N$ ($N \ge 4$), the tail $b \ge \lceil N\log N \rceil$ of $D_r(h)$ is at most $\sum_{b \ge \lceil N\log N \rceil} e^{-2b/N} < 1/N$, so for every $h \in [1, N] \setminus B_{1/2}(N)$, $d_A(h; N\log N) \ge D_r(h) - 1/N \ge \frac{c_0}{2} c \log N - 1/N > 0$, whence $h \in A - A$. $\blacksquare$
+**3. Difference-representation Parseval bound:** Define $`\Phi_r(\theta) := \sum_{a=0}^\infty \rho_a r^a e^{i a \theta}`$. Then $`|\Phi_r(\theta)|^2 = \sum_{h=-\infty}^\infty \mu_d(|h|) e^{i h \theta}`$ and $`|F(r e^{i\theta})|^2 = \sum_{h=-\infty}^\infty D_r(|h|) e^{i h \theta}`$. Notice that $`\mu_d(0) = \sum_{a=2}^\infty \frac{c \log(4a)}{\pi a} r^{2a} = O((\log N)^2) = o(\Sigma(r))`$ while $`D_r(0) = F(r^2) = (1 + o(1))\Sigma(r)`$. Moreover, the $`n`$-th Taylor coefficient of $`\Phi_r(z)^2`$ satisfies $`(\rho * \rho)(n) = c\log n + O(1)`$ for all $`n \ge 2`$ (proved directly in Step 3 of Theorem 12 via $`0 \le \log(4n) - \sqrt{(\log(4n)-A)(\log(4n)-B)} \le A + B`$). Thus $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |\Phi_r(\theta)^2 - M(r e^{i\theta})|^2\, d\theta = \sum_{n=0}^\infty ((\rho * \rho)(n) - c\log n)^2 r^{2n} = O(N) = o(\Sigma(r)^2)`$. Applying Parseval to $`|F(r e^{i\theta})|^2 - |\Phi_r(\theta)|^2`$ and the pointwise reverse triangle inequality $`\big||F|^2 - |\Phi_r|^2\big| = \big||F^2| - |\Phi_r^2|\big| \le |F^2 - \Phi_r^2| \le |E| + |M - \Phi_r^2|`$ yields
+
+```math
+\big(\Sigma(r) - o(\Sigma(r))\big)^2 + 2 \sum_{h=1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi} \big(|F(r e^{i\theta})|^2 - |\Phi_r(\theta)|^2\big)^2\, d\theta \;\le\; \left(\|E_r\|_{L^2} + o(\Sigma(r))\right)^2 = \sum_{n=0}^{\infty} e(n)^2 r^{2n} + o(\Sigma(r)^2),
+```
+
+completing the proof. $`\blacksquare`$
+
+**Corollary 11A (Full Natural Density $`1`$ and Logarithmic Multiplicity of the Difference Set $`A - A`$).** Let $`A \subseteq \mathbb{N}`$ and $`c > 0`$ satisfy $`\lim_{X \to \infty} \frac{1}{X(\log X)^2}\sum_{n=1}^{X} (r_A(n) - c\log n)^2 = 0`$ (in particular, any solution to Erdős Problem #66). Put $`c_0 := \frac{e^{-3}}{2\sqrt{2}\,\pi} > 0`$, $`r := e^{-1/N}`$, and $`d_A(h; X) := |\{b \in [0, X] : b \in A,\; b + h \in A\}|`$. Then:
+
+**1.** For every fixed $`\delta \in (0, 1)`$, as $`N \to \infty`$ the exceptional set $`B_\delta(N) := \{h \in [1, N] : |D_r(h) - \mu_d(h)| > \delta \mu_d(h)\}`$ satisfies $`|B_\delta(N)| / N \to 0`$.
+
+**2.** The difference set $`A - A`$ has **full natural asymptotic density $`1`$** in $`\mathbb{N}`$, and in fact $`d_A(h; N \log N) \ge (\frac{c_0}{2} - o(1)) c \log N`$ for all $`h \in [1, N] \setminus B_{1/2}(N)`$ (density $`1 - o(1)`$).
+
+**3.** If in addition $`\Gamma = \limsup_{\tau \to 0^+} G_2(\tau)/\sigma(\tau)^2 < \infty`$ (in particular under Handoff §7b, $`|e(n)| \le K\sqrt{c\log n}`$), then the missing differences satisfy the quantitative sparsity bound
+
+```math
+\big|[1, N] \setminus (A - A)\big| \;\le\; \frac{\Gamma - 1 + o(1)}{4 c_0^2 c} \cdot \frac{N}{\log N} \qquad (N \to \infty).
+```
+
+*Proof.* Set $`\eta_N := \big(\sum_{n=0}^\infty e(n)^2 r^{2n} / (c^2 N (\log N)^2)\big)^{1/2}`$; by Abel summation from $`\sum_{n \le X} e(n)^2 = o(X(\log X)^2)`$, $`\eta_N \to 0`$. From the Parseval bound in Theorem 11(3) (using $`\rho_a = \sqrt{\frac{c\log(4a)}{\pi a}}`$, where $`\|M_r - \Phi_r^2\|_{L^2}^2 = O(N)`$ independently of $`\Gamma`$),
+
+```math
+2 \sum_{h=1}^{\infty} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \big(\eta_N^2 + o(1)\big) c^2 N (\log N)^2,
+```
+
+and when $`\Gamma < \infty`$, keeping $`(D_r(0) - \mu_d(0))^2 = (1 - o(1))\Sigma(r)^2`$ sharpens the RHS to $`(\Gamma - 1 + o(1)) \frac{c}{2} N \log N`$. For every $`N \ge 4`$ and every $`h \in [1, N]`$, restricting $`\mu_d(h)`$ to the $`\ge N/2`$ integers $`b \in [\lceil N/2 \rceil, N]`$ (where $`\sqrt{\log(4b)\log(4(b+h))} > \log N`$, $`\sqrt{b(b+h)} \le \sqrt{2}\, N`$, and $`e^{-(2b+h)/N} \ge e^{-3}`$) gives $`\mu_d(h) \ge c_0 c \log N`$. Hence
+
+```math
+2 \delta^2 c_0^2 c^2 (\log N)^2 |B_\delta(N)| \;\le\; 2 \sum_{h \in B_\delta(N)} \big(D_r(h) - \mu_d(h)\big)^2 \;\le\; \big(\eta_N^2 + o(1)\big) c^2 N (\log N)^2,
+```
+
+giving $`|B_\delta(N)| / N \le \frac{\eta_N^2 + o(1)}{2\delta^2 c_0^2} \to 0`$ (and for $`\Gamma < \infty`$ at $`\delta = 1`$, $`|[1, N] \setminus (A - A)| \le |B_1(N)| \le \frac{\Gamma - 1 + o(1)}{4 c_0^2 c} \frac{N}{\log N}`$, since $`h \notin A - A \implies D_r(h) = 0`$). Finally, using $`1_A(b) \in \{0, 1\}`$ and $`1 - e^{-2/N} > 1/N`$ ($`N \ge 4`$), the tail $`b \ge \lceil N\log N \rceil`$ of $`D_r(h)`$ is at most $`\sum_{b \ge \lceil N\log N \rceil} e^{-2b/N} < 1/N`$, so for every $`h \in [1, N] \setminus B_{1/2}(N)`$, $`d_A(h; N\log N) \ge D_r(h) - 1/N \ge \frac{c_0}{2} c \log N - 1/N > 0`$, whence $`h \in A - A`$. $`\blacksquare`$
 
 ---
 
 ## Theorem 12 (Complex-Chirp Analytic Meta-Barrier — Fourth Filter of the Disproof Vise)
 
-Every classical and modern analytic lower bound on Erdős Problem #66 (Erdős–Sárközy 1985, Horváth 2002, and Theorems 3, 7, 9, and 11 above) uses the $\{0, 1\}$-indicator constraint $1_A(a)^2 = 1_A(a)$ **only** through the Tauberian sum $\sum f(a) r^a \sim \sqrt{c N \log N}$ and the Parseval energy identity $\sum |f(a)|^2 r^{2a} \sim \sqrt{\frac{c}{2} N \log N}$. We prove rigorously via an explicit elementary complex chirp sequence $f : \mathbb{N} \to \mathbb{C}$ that this entire analytic axiom system is **consistent with zero-exception convergence $|(f * f)(n) - c\log n| = O((\log n)^{3/4}) = o(\log n)$ everywhere in $\mathbb{N}$**, flat minor-arc spectrum, and finite Abelian $L^2$ ratio (empirically $\approx 1.36 < 2$). Consequently, **no** disproof of Erdős Problem #66 can succeed without fundamentally exploiting nonnegativity $1_A(a) \ge 0$ (equivalently $\|1_A\|_{\ell^1([1, N])} \sim \sqrt{N \log N}$, whereas the chirp has $\|f\|_{\ell^1([1, N])} \asymp N^{3/4}(\log N)^{1/4}$) and/or higher integrality $1_A(a)^p = 1_A(a)$ ($p > 2$).
+Every classical and modern analytic lower bound on Erdős Problem #66 (Erdős–Sárközy 1985, Horváth 2002, and Theorems 3, 7, 9, and 11 above) uses the $`\{0, 1\}`$-indicator constraint $`1_A(a)^2 = 1_A(a)`$ **only** through the Tauberian sum $`\sum f(a) r^a \sim \sqrt{c N \log N}`$ and the Parseval energy identity $`\sum |f(a)|^2 r^{2a} \sim \sqrt{\frac{c}{2} N \log N}`$. We prove rigorously via an explicit elementary complex chirp sequence $`f : \mathbb{N} \to \mathbb{C}`$ that this entire analytic axiom system is **consistent with zero-exception convergence $`|(f * f)(n) - c\log n| = O((\log n)^{3/4}) = o(\log n)`$ everywhere in $`\mathbb{N}`$**, flat minor-arc spectrum, and finite Abelian $`L^2`$ ratio (empirically $`\approx 1.36 < 2`$). Consequently, **no** disproof of Erdős Problem #66 can succeed without fundamentally exploiting nonnegativity $`1_A(a) \ge 0`$ (equivalently $`\|1_A\|_{\ell^1([1, N])} \sim \sqrt{N \log N}`$, whereas the chirp has $`\|f\|_{\ell^1([1, N])} \asymp N^{3/4}(\log N)^{1/4}`$) and/or higher integrality $`1_A(a)^p = 1_A(a)`$ ($`p > 2`$).
 
-**Theorem 12.** Fix any real constant $c > 0$. Define $f : \mathbb{N} \to \mathbb{C}$ by $f(0) = f(1) = 0$ and, for $a \ge 2$,
-$$f(a) := \rho_a + g(a), \qquad \rho_a := \sqrt{\frac{c \log(4 a)}{\pi a}}, \qquad g(a) := \sqrt{\rho_a}\, e^{i a \log a}.$$
-Put $F(z) := \sum_{a=0}^\infty f(a) z^a$, $G(z) := \sum_{a=2}^\infty g(a) z^a$, $e(n) := (f *_{\mathbb{Z}} f)(n) - c \log n$ ($n \ge 1$, $e(0) := 0$), and $r := e^{-1/N}$. Then:
-1. **(Exact Tauberian asymptotics):** $\sum_{a=0}^{N} f(a) = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}$ and $F(r) = (1 + o(1)) \sqrt{c N \log N}$ as $N \to \infty$.
-2. **(Exact $\{0, 1\}$-Parseval energy identity):** $\sum_{a=0}^{N} |f(a)|^2 = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}$ and $\sum_{a=0}^{\infty} |f(a)|^2 r^{2a} = (1 + o(1)) \Sigma(r)$, where $\Sigma(r) := \sqrt{\frac{c}{2} N \log N}$.
-3. **(Zero-exception convergence everywhere in $\mathbb{N}$):** For **every** integer $n \ge 4$,
-   $$\big|(f *_{\mathbb{Z}} f)(n) - c \log n\big| \;=\; O_c\!\left((\log n)^{3/4}\right) \;=\; o(\log n),$$
-   with exact termwise bounds $|(\rho * \rho)(n) - c \log n| = O_c(1)$, $|2(\rho * g)(n)| = O_c((\log n)^{3/4})$, and $|(g * g)(n)| = O_c(\sqrt{\log n})$.
-4. **(Uniformly flat spectrum and optimal $O(\sqrt{\log n})$ $L^2$ error):**
-   $$\sup_{\theta \in [-\pi, \pi]} \big|G(r e^{i\theta})\big| \;=\; O_c\!\left(\sqrt{\Sigma(r)}\right), \qquad 1.0208 \;\le\; \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} |e(n)|^2 e^{-2n/N}}{\frac{c}{2} N \log N} \;<\; \infty.$$
-*(Numerical verification in `verify_theorem12_chirp.py` up to $N = 524{,}288$ gives $\sup_\theta |G| / \sqrt{\Sigma} \approx 1.59$, $|g * g| / \sqrt{c\log n} \le 1.61$, $|f * f - c\log n| / (c\log n)^{3/4} \le 2.38$, and Abelian $\Gamma(g * g) \approx 1.36$, $\Gamma(f) \approx 1.51 < 2$, strictly below Erdős's 1956 random set constant $2$. A 3-term high-pass variant $g_{\mathrm{hp}}(a) = \sqrt{\frac{2}{3}}(g_1(a) - \frac{1}{2}g_1(a-1) - \frac{1}{2}g_1(a+1))$ with $g_1(a) = \sqrt{\rho_a} e^{2\pi i a \log a}$ further cancels the cross-term resonance down to $O(\sqrt{c\log n})$ everywhere with $\sum |f|^2 r^{2a} / \Sigma(r) = 1 + O(10^{-4})$.)*
+**Theorem 12.** Fix any real constant $`c > 0`$. Define $`f : \mathbb{N} \to \mathbb{C}`$ by $`f(0) = f(1) = 0`$ and, for $`a \ge 2`$,
+
+```math
+f(a) := \rho_a + g(a), \qquad \rho_a := \sqrt{\frac{c \log(4 a)}{\pi a}}, \qquad g(a) := \sqrt{\rho_a}\, e^{i a \log a}.
+```
+
+Put $`F(z) := \sum_{a=0}^\infty f(a) z^a`$, $`G(z) := \sum_{a=2}^\infty g(a) z^a`$, $`e(n) := (f *_{\mathbb{Z}} f)(n) - c \log n`$ ($`n \ge 1`$, $`e(0) := 0`$), and $`r := e^{-1/N}`$. Then:
+
+**1. (Exact Tauberian asymptotics):** $`\sum_{a=0}^{N} f(a) = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}`$ and $`F(r) = (1 + o(1)) \sqrt{c N \log N}`$ as $`N \to \infty`$.
+
+**2. (Exact $`\{0, 1\}`$-Parseval energy identity):** $`\sum_{a=0}^{N} |f(a)|^2 = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}`$ and $`\sum_{a=0}^{\infty} |f(a)|^2 r^{2a} = (1 + o(1)) \Sigma(r)`$, where $`\Sigma(r) := \sqrt{\frac{c}{2} N \log N}`$.
+
+**3. (Zero-exception convergence everywhere in $`\mathbb{N}`$):** For **every** integer $`n \ge 4`$,
+
+```math
+\big|(f *_{\mathbb{Z}} f)(n) - c \log n\big| \;=\; O_c\!\left((\log n)^{3/4}\right) \;=\; o(\log n),
+```
+
+with exact termwise bounds $`|(\rho * \rho)(n) - c \log n| = O_c(1)`$, $`|2(\rho * g)(n)| = O_c((\log n)^{3/4})`$, and $`|(g * g)(n)| = O_c(\sqrt{\log n})`$.
+
+**4. (Uniformly flat spectrum and optimal $`O(\sqrt{\log n})`$ $`L^2`$ error):**
+
+```math
+\sup_{\theta \in [-\pi, \pi]} \big|G(r e^{i\theta})\big| \;=\; O_c\!\left(\sqrt{\Sigma(r)}\right), \qquad 1.0208 \;\le\; \limsup_{N \to \infty} \frac{\sum_{n=0}^{\infty} |e(n)|^2 e^{-2n/N}}{\frac{c}{2} N \log N} \;<\; \infty.
+```
+
+*(Numerical verification in `verify_theorem12_chirp.py` up to $`N = 524{,}288`$ gives $`\sup_\theta |G| / \sqrt{\Sigma} \approx 1.59`$, $`|g * g| / \sqrt{c\log n} \le 1.61`$, $`|f * f - c\log n| / (c\log n)^{3/4} \le 2.38`$, and Abelian $`\Gamma(g * g) \approx 1.36`$, $`\Gamma(f) \approx 1.51 < 2`$, strictly below Erdős's 1956 random set constant $`2`$. A 3-term high-pass variant $`g_{\mathrm{hp}}(a) = \sqrt{\frac{2}{3}}(g_1(a) - \frac{1}{2}g_1(a-1) - \frac{1}{2}g_1(a+1))`$ with $`g_1(a) = \sqrt{\rho_a} e^{2\pi i a \log a}`$ further cancels the cross-term resonance down to $`O(\sqrt{c\log n})`$ everywhere with $`\sum |f|^2 r^{2a} / \Sigma(r) = 1 + O(10^{-4})`$.)*
 
 ### Proof
 
-Recall van der Corput's Second Derivative Test (e.g. Titchmarsh, *Theory of the Riemann Zeta-Function*, Theorem 5.9): if $\phi \in C^2([A, B], \mathbb{R})$ satisfies $\lambda \le \phi''(x) \le C_0 \lambda$ on $[A, B]$ for $\lambda > 0$, then $|\sum_{a \in [A, B] \cap \mathbb{Z}} e^{i \phi(a)}| \ll_{C_0} (B - A)\lambda^{1/2} + \lambda^{-1/2}$. Notice also that since $\frac{d}{dx}\frac{\log(4x)}{x} = \frac{1 - \log(4x)}{x^2} < 0$ for all $x \ge 1$, both $\rho_a$ and $\sqrt{\rho_a}$ are strictly positive and strictly decreasing for $a \ge 2$.
+Recall van der Corput's Second Derivative Test (e.g. Titchmarsh, *Theory of the Riemann Zeta-Function*, Theorem 5.9): if $`\phi \in C^2([A, B], \mathbb{R})`$ satisfies $`\lambda \le \phi''(x) \le C_0 \lambda`$ on $`[A, B]`$ for $`\lambda > 0`$, then $`|\sum_{a \in [A, B] \cap \mathbb{Z}} e^{i \phi(a)}| \ll_{C_0} (B - A)\lambda^{1/2} + \lambda^{-1/2}`$. Notice also that since $`\frac{d}{dx}\frac{\log(4x)}{x} = \frac{1 - \log(4x)}{x^2} < 0`$ for all $`x \ge 1`$, both $`\rho_a`$ and $`\sqrt{\rho_a}`$ are strictly positive and strictly decreasing for $`a \ge 2`$.
 
-1. **Uniform flat spectrum of $G$ and Part (1):** Fix any $\theta \in [-\pi, \pi]$ and $s \in [0, 1]$ (taking $s = 1$ for partial sums and $s = r = e^{-1/N}$ for $G(r e^{i\theta})$). On any dyadic interval $I_M = [M, 2M]$ ($M \ge 2$), the phase $\phi_\theta(x) := x\log x + x\theta$ satisfies $\phi_\theta''(x) = \frac{1}{x} \in [\frac{1}{2M}, \frac{1}{M}]$ (independently of $\theta$). Van der Corput gives $\max_{u \in I_M} |\sum_{a=M}^u e^{i \phi_\theta(a)}| \ll M^{1/2}$. Since $\sqrt{\rho_a} s^a$ is positive and decreasing, Abel partial summation gives
-   $$\left|\sum_{a \in I_M} \sqrt{\rho_a}\, s^a e^{i \phi_\theta(a)}\right| \;\ll\; \sqrt{\rho_M}\, s^M M^{1/2} \;\ll_c\; M^{1/4} (\log(4M))^{1/4} s^M.$$
-   Summing over dyadic $M = 2^j \le N$ with $s = 1, \theta = 0$ gives $|\sum_{a=2}^N g(a)| \ll_c N^{1/4}(\log N)^{1/4} = o(\sqrt{N\log N})$, while Euler–Maclaurin gives $\sum_{a=2}^N \rho_a = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N \log N}$; this yields both statements of Part (1). Summing over all $M = 2^j \ge 2$ with $s = r = e^{-1/N}$ (splitting at $M \le N$ and $M > N$) gives $\sup_{\theta \in [-\pi, \pi]} |G(r e^{i\theta})| \ll_c N^{1/4}(\log N)^{1/4} \asymp \sqrt{\Sigma(r)}$, proving the first half of Part (4).
+**1. Uniform flat spectrum of $`G`$ and Part (1):** Fix any $`\theta \in [-\pi, \pi]`$ and $`s \in [0, 1]`$ (taking $`s = 1`$ for partial sums and $`s = r = e^{-1/N}`$ for $`G(r e^{i\theta})`$). On any dyadic interval $`I_M = [M, 2M]`$ ($`M \ge 2`$), the phase $`\phi_\theta(x) := x\log x + x\theta`$ satisfies $`\phi_\theta''(x) = \frac{1}{x} \in [\frac{1}{2M}, \frac{1}{M}]`$ (independently of $`\theta`$). Van der Corput gives $`\max_{u \in I_M} |\sum_{a=M}^u e^{i \phi_\theta(a)}| \ll M^{1/2}`$. Since $`\sqrt{\rho_a} s^a`$ is positive and decreasing, Abel partial summation gives
 
-2. **Exact Parseval energy identity (Part 2):** Expanding $|f(a)|^2 = \rho_a^2 + \rho_a + 2\rho_a^{3/2}\cos(a\log a)$, we have $\sum_{a=2}^N \rho_a^2 = \sum_{a=2}^N \frac{c\log(4a)}{\pi a} = O_c((\log N)^2)$ and $|\sum_{a=2}^N 2\rho_a^{3/2}\cos(a\log a)| \le 2\sum_{a=2}^N \rho_a^{3/2} = O_c(N^{1/4}(\log N)^{3/4})$, both $o(\sqrt{N\log N})$. Hence $\sum_{a=0}^N |f(a)|^2 = (1 + o(1))\sum_{a=2}^N \rho_a = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N\log N}$, and Abel summation gives $\sum_{a=0}^\infty |f(a)|^2 r^{2a} = (1 + o(1))\Sigma(r)$ (together with $\sum a |f(a)|^2 r^{2a} = (\frac{1}{4} + o(1)) N \Sigma(r)$ and $\sum a^2 |f(a)|^2 r^{2a} = (\frac{3}{16} + o(1)) N^2 \Sigma(r)$).
+```math
+\left|\sum_{a \in I_M} \sqrt{\rho_a}\, s^a e^{i \phi_\theta(a)}\right| \;\ll\; \sqrt{\rho_M}\, s^M M^{1/2} \;\ll_c\; M^{1/4} (\log(4M))^{1/4} s^M.
+```
 
-3. **Zero-exception pointwise decomposition (Part 3):** Write $(f * f)(n) = (\rho * \rho)(n) + 2(\rho * g)(n) + (g * g)(n)$ for $n \ge 4$.
-   - *Main term $(\rho * \rho)(n)$:* For $2 \le a \le n - 2$, write $\log(4a) = \log(4n) - A$ and $\log(4(n-a)) = \log(4n) - B$ with $A = \log(n/a) > 0$, $B = \log(n/(n-a)) > 0$. We claim $0 \le \log(4n) - \sqrt{(\log(4n) - A)(\log(4n) - B)} \le A + B$: this is trivial if $A + B \ge \log(4n)$, and for $A + B < \log(4n)$ squaring $\log(4n) - (A + B) \le \sqrt{(\log(4n) - A)(\log(4n) - B)}$ reduces to $A^2 + AB + B^2 \le (A + B)\log(4n)$, which holds since $A^2 + AB + B^2 \le (A + B)^2 < (A + B)\log(4n)$. Thus
-     $$\left|(\rho * \rho)(n) - \frac{c\log(4n)}{\pi}\sum_{a=2}^{n-2}\frac{1}{\sqrt{a(n-a)}}\right| \;\le\; \frac{2c}{\pi}\sum_{a=2}^{n-2}\frac{\log(n/a)}{\sqrt{a(n-a)}} \;=\; O_c(1),$$
-     and since $\frac{1}{\pi}\sum_{a=2}^{n-2}\frac{1}{\sqrt{a(n-a)}} = 1 + O(n^{-1/2})$ by convexity of $(t(1-t))^{-1/2}$, we obtain $(\rho * \rho)(n) = c\log n + O_c(1)$.
-   - *Cross term $(\rho * g)(n) = \sum_{a=2}^{n-2} \rho_a \sqrt{\rho_{n-a}} e^{i(n-a)\log(n-a)}$:* Split into three ranges.
-     - For $2 \le a \le \sqrt{n}$, triangle inequality gives $\ll_c (\frac{\log n}{n})^{1/4} \sum_{a=2}^{\sqrt{n}} \sqrt{\frac{\log(4a)}{a}} \ll_c (\log n)^{3/4}$.
-     - For $\sqrt{n} < a \le n/2$, partition into dyadic blocks $I_M = [M, \min(2M, n/2)]$. The phase $\phi(a) = (n-a)\log(n-a)$ has $\phi''(a) = \frac{1}{n-a} \in [\frac{1}{n}, \frac{2}{n}]$, so van der Corput yields $\max_{u \in I_M} |\sum_{a=M}^u e^{i\phi(a)}| \ll n^{1/2}$. The amplitude $w(a) = \rho_a\sqrt{\rho_{n-a}}$ satisfies $\|w\|_{L^\infty(I_M)} + \operatorname{Var}_{I_M}(w) \ll_c M^{-1/2} n^{-1/4} (\log n)^{3/4}$, so Abel summation gives $\ll_c (n^{1/2}/M)^{1/2} (\log n)^{3/4}$; summing over dyadic $M \ge \sqrt{n}$ yields $O_c((\log n)^{3/4})$.
-     - For $n/2 < a \le n - 2$ (put $b = n - a \in [2, n/2)$), on each dyadic block $b \in [L, \min(2L, n/2)]$, $\phi(b) = b\log b$ has $\phi''(b) = \frac{1}{b} \in [\frac{1}{2L}, \frac{1}{L}]$, giving van der Corput bound $\ll L^{1/2}$ against variation/sup $\ll_c n^{-1/2} L^{-1/4}(\log n)^{3/4}$, contributing $\ll_c n^{-1/2} L^{1/4}(\log n)^{3/4}$; summing over $L \le n/2$ yields $O_c(n^{-1/4}(\log n)^{3/4}) = o(1)$.
-   - *Chirp convolution $(g * g)(n) = \sum_{a=2}^{n-2} \sqrt{\rho_a \rho_{n-a}} e^{i\psi_n(a)}$ where $\psi_n(a) := a\log a + (n-a)\log(n-a)$:* By symmetry $a \leftrightarrow n - a$, restrict to $2 \le a \le n/2$ and partition into dyadic intervals $I_M = [M, \min(2M, n/2)]$. Since $a \le n/2$, $\psi_n''(a) = \frac{1}{a} + \frac{1}{n-a} \in [\frac{1}{2M}, \frac{2}{M}]$, so van der Corput gives $\max_{u \in I_M} |\sum_{a=M}^u e^{i\psi_n(a)}| \ll M^{1/2}$. The amplitude $v(a) = \sqrt{\rho_a \rho_{n-a}}$ has $\|v\|_{L^\infty(I_M)} + \operatorname{Var}_{I_M}(v) \ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}$, so Abel summation yields $\ll_c (M/n)^{1/4}(\log n)^{1/2}$; summing the geometric series over $M = 2^j \le n/2$ gives $|(g * g)(n)| = O_c(\sqrt{\log n})$.
+Summing over dyadic $`M = 2^j \le N`$ with $`s = 1, \theta = 0`$ gives $`|\sum_{a=2}^N g(a)| \ll_c N^{1/4}(\log N)^{1/4} = o(\sqrt{N\log N})`$, while Euler–Maclaurin gives $`\sum_{a=2}^N \rho_a = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N \log N}`$; this yields both statements of Part (1). Summing over all $`M = 2^j \ge 2`$ with $`s = r = e^{-1/N}`$ (splitting at $`M \le N`$ and $`M > N`$) gives $`\sup_{\theta \in [-\pi, \pi]} |G(r e^{i\theta})| \ll_c N^{1/4}(\log N)^{1/4} \asymp \sqrt{\Sigma(r)}`$, proving the first half of Part (4).
 
-4. **Optimal $L^2$ bounds (Part 4):** Setting $\Phi(z) := \sum_{a=2}^\infty \rho_a z^a$, Parseval gives $\sum_{n=0}^\infty |(\rho * \rho)(n) - c\log n|^2 r^{2n} = O_c(N) = o(\Sigma(r)^2)$,
-   $$\sum_{n=0}^{\infty} |2(\rho * g)(n)|^2 r^{2n} = \frac{4}{2\pi}\int_{-\pi}^{\pi} |\Phi(r e^{i\theta})|^2 |G(r e^{i\theta})|^2\, d\theta \le 4\left(\sup_\theta |G(r e^{i\theta})|^2\right) \sum_{a=2}^{\infty} \rho_a^2 r^{2a} = O_c\!\left(\Sigma(r)(\log N)^2\right) = o\big(\Sigma(r)^2\big),$$
-   and $\sum_{n=0}^\infty |(g * g)(n)|^2 r^{2n} = \frac{1}{2\pi}\int_{-\pi}^\pi |G(r e^{i\theta})|^4\, d\theta \le (\sup_\theta |G|^2) \sum_{a=2}^\infty \rho_a r^{2a} = O_c(\Sigma(r)^2)$. Thus $\sum_{n=0}^\infty |e(n)|^2 r^{2n} = O_c(\Sigma(r)^2)$. For the lower bound $\ge 1.0208$, note that $|F(r e^{i\theta})| \le |\Phi(r e^{i\theta})| + |G(r e^{i\theta})| \ll \sqrt{N\log N}$ and $|z F'(r e^{i\theta})| \le |z\Phi'(r e^{i\theta})| + |z G'(r e^{i\theta})| \ll N^{3/2}\sqrt{\log N}$ (applying van der Corput on dyadic blocks to $z G'(r e^{i\theta}) = \sum a\sqrt{\rho_a} r^a e^{i\phi_\theta(a)} \ll N^{5/4}(\log N)^{1/4}$), so every step of Theorem 9 applies verbatim to $F(z)$, yielding $\limsup_{N\to\infty} \sum_{n=0}^\infty |e(n)|^2 e^{-2n/N} / (\frac{c}{2} N\log N) \ge 1.0208$. $\blacksquare$
+**2. Exact Parseval energy identity (Part 2):** Expanding $`|f(a)|^2 = \rho_a^2 + \rho_a + 2\rho_a^{3/2}\cos(a\log a)`$, we have $`\sum_{a=2}^N \rho_a^2 = \sum_{a=2}^N \frac{c\log(4a)}{\pi a} = O_c((\log N)^2)`$ and $`|\sum_{a=2}^N 2\rho_a^{3/2}\cos(a\log a)| \le 2\sum_{a=2}^N \rho_a^{3/2} = O_c(N^{1/4}(\log N)^{3/4})`$, both $`o(\sqrt{N\log N})`$. Hence $`\sum_{a=0}^N |f(a)|^2 = (1 + o(1))\sum_{a=2}^N \rho_a = (1 + o(1))\frac{2}{\sqrt{\pi}}\sqrt{c N\log N}`$, and Abel summation gives $`\sum_{a=0}^\infty |f(a)|^2 r^{2a} = (1 + o(1))\Sigma(r)`$ (together with $`\sum a |f(a)|^2 r^{2a} = (\frac{1}{4} + o(1)) N \Sigma(r)`$ and $`\sum a^2 |f(a)|^2 r^{2a} = (\frac{3}{16} + o(1)) N^2 \Sigma(r)`$).
+
+**3. Zero-exception pointwise decomposition (Part 3):** Write $`(f * f)(n) = (\rho * \rho)(n) + 2(\rho * g)(n) + (g * g)(n)`$ for $`n \ge 4`$.
+
+— *Main term $`(\rho * \rho)(n)`$:* For $`2 \le a \le n - 2`$, write $`\log(4a) = \log(4n) - A`$ and $`\log(4(n-a)) = \log(4n) - B`$ with $`A = \log(n/a) > 0`$, $`B = \log(n/(n-a)) > 0`$. We claim $`0 \le \log(4n) - \sqrt{(\log(4n) - A)(\log(4n) - B)} \le A + B`$: this is trivial if $`A + B \ge \log(4n)`$, and for $`A + B < \log(4n)`$ squaring $`\log(4n) - (A + B) \le \sqrt{(\log(4n) - A)(\log(4n) - B)}`$ reduces to $`A^2 + AB + B^2 \le (A + B)\log(4n)`$, which holds since $`A^2 + AB + B^2 \le (A + B)^2 < (A + B)\log(4n)`$. Thus
+
+```math
+\left|(\rho * \rho)(n) - \frac{c\log(4n)}{\pi}\sum_{a=2}^{n-2}\frac{1}{\sqrt{a(n-a)}}\right| \;\le\; \frac{2c}{\pi}\sum_{a=2}^{n-2}\frac{\log(n/a)}{\sqrt{a(n-a)}} \;=\; O_c(1),
+```
+
+and since $`\frac{1}{\pi}\sum_{a=2}^{n-2}\frac{1}{\sqrt{a(n-a)}} = 1 + O(n^{-1/2})`$ by convexity of $`(t(1-t))^{-1/2}`$, we obtain $`(\rho * \rho)(n) = c\log n + O_c(1)`$.
+
+— *Cross term $`(\rho * g)(n) = \sum_{a=2}^{n-2} \rho_a \sqrt{\rho_{n-a}} e^{i(n-a)\log(n-a)}`$:* Split into three ranges.
+
+— For $`2 \le a \le \sqrt{n}`$, triangle inequality gives $`\ll_c (\frac{\log n}{n})^{1/4} \sum_{a=2}^{\sqrt{n}} \sqrt{\frac{\log(4a)}{a}} \ll_c (\log n)^{3/4}`$.
+
+— For $`\sqrt{n} < a \le n/2`$, partition into dyadic blocks $`I_M = [M, \min(2M, n/2)]`$. The phase $`\phi(a) = (n-a)\log(n-a)`$ has $`\phi''(a) = \frac{1}{n-a} \in [\frac{1}{n}, \frac{2}{n}]`$, so van der Corput yields $`\max_{u \in I_M} |\sum_{a=M}^u e^{i\phi(a)}| \ll n^{1/2}`$. The amplitude $`w(a) = \rho_a\sqrt{\rho_{n-a}}`$ satisfies $`\|w\|_{L^\infty(I_M)} + \operatorname{Var}_{I_M}(w) \ll_c M^{-1/2} n^{-1/4} (\log n)^{3/4}`$, so Abel summation gives $`\ll_c (n^{1/2}/M)^{1/2} (\log n)^{3/4}`$; summing over dyadic $`M \ge \sqrt{n}`$ yields $`O_c((\log n)^{3/4})`$.
+
+— For $`n/2 < a \le n - 2`$ (put $`b = n - a \in [2, n/2)`$), on each dyadic block $`b \in [L, \min(2L, n/2)]`$, $`\phi(b) = b\log b`$ has $`\phi''(b) = \frac{1}{b} \in [\frac{1}{2L}, \frac{1}{L}]`$, giving van der Corput bound $`\ll L^{1/2}`$ against variation/sup $`\ll_c n^{-1/2} L^{-1/4}(\log n)^{3/4}`$, contributing $`\ll_c n^{-1/2} L^{1/4}(\log n)^{3/4}`$; summing over $`L \le n/2`$ yields $`O_c(n^{-1/4}(\log n)^{3/4}) = o(1)`$.
+
+— *Chirp convolution $`(g * g)(n) = \sum_{a=2}^{n-2} \sqrt{\rho_a \rho_{n-a}} e^{i\psi_n(a)}`$ where $`\psi_n(a) := a\log a + (n-a)\log(n-a)`$:* By symmetry $`a \leftrightarrow n - a`$, restrict to $`2 \le a \le n/2`$ and partition into dyadic intervals $`I_M = [M, \min(2M, n/2)]`$. Since $`a \le n/2`$, $`\psi_n''(a) = \frac{1}{a} + \frac{1}{n-a} \in [\frac{1}{2M}, \frac{2}{M}]`$, so van der Corput gives $`\max_{u \in I_M} |\sum_{a=M}^u e^{i\psi_n(a)}| \ll M^{1/2}`$. The amplitude $`v(a) = \sqrt{\rho_a \rho_{n-a}}`$ has $`\|v\|_{L^\infty(I_M)} + \operatorname{Var}_{I_M}(v) \ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}`$, so Abel summation yields $`\ll_c (M/n)^{1/4}(\log n)^{1/2}`$; summing the geometric series over $`M = 2^j \le n/2`$ gives $`|(g * g)(n)| = O_c(\sqrt{\log n})`$.
+
+**4. Optimal $`L^2`$ bounds (Part 4):** Setting $`\Phi(z) := \sum_{a=2}^\infty \rho_a z^a`$, Parseval gives $`\sum_{n=0}^\infty |(\rho * \rho)(n) - c\log n|^2 r^{2n} = O_c(N) = o(\Sigma(r)^2)`$,
+
+```math
+\sum_{n=0}^{\infty} |2(\rho * g)(n)|^2 r^{2n} = \frac{4}{2\pi}\int_{-\pi}^{\pi} |\Phi(r e^{i\theta})|^2 |G(r e^{i\theta})|^2\, d\theta \le 4\left(\sup_\theta |G(r e^{i\theta})|^2\right) \sum_{a=2}^{\infty} \rho_a^2 r^{2a} = O_c\!\left(\Sigma(r)(\log N)^2\right) = o\big(\Sigma(r)^2\big),
+```
+
+and $`\sum_{n=0}^\infty |(g * g)(n)|^2 r^{2n} = \frac{1}{2\pi}\int_{-\pi}^\pi |G(r e^{i\theta})|^4\, d\theta \le (\sup_\theta |G|^2) \sum_{a=2}^\infty \rho_a r^{2a} = O_c(\Sigma(r)^2)`$. Thus $`\sum_{n=0}^\infty |e(n)|^2 r^{2n} = O_c(\Sigma(r)^2)`$. For the lower bound $`\ge 1.0208`$, note that $`|F(r e^{i\theta})| \le |\Phi(r e^{i\theta})| + |G(r e^{i\theta})| \ll \sqrt{N\log N}`$ and $`|z F'(r e^{i\theta})| \le |z\Phi'(r e^{i\theta})| + |z G'(r e^{i\theta})| \ll N^{3/2}\sqrt{\log N}`$ (applying van der Corput on dyadic blocks to $`z G'(r e^{i\theta}) = \sum a\sqrt{\rho_a} r^a e^{i\phi_\theta(a)} \ll N^{5/4}(\log N)^{1/4}`$), so every step of Theorem 9 applies verbatim to $`F(z)`$, yielding $`\limsup_{N\to\infty} \sum_{n=0}^\infty |e(n)|^2 e^{-2n/N} / (\frac{c}{2} N\log N) \ge 1.0208`$. $`\blacksquare`$
 
 ---
 
-## Theorem 12B (Strictly Real-Valued Bump-Modulated Chirp Meta-Barrier — $O(\sqrt{\log n}(\log\log n)^{1/4})$ Everywhere)
+## Theorem 12B (Strictly Real-Valued Bump-Modulated Chirp Meta-Barrier — $`O(\sqrt{\log n}(\log\log n)^{1/4})`$ Everywhere)
 
-Strengthening Theorem 12 to **strictly real-valued** sequences $f_{\mathbb{R}} : \mathbb{N} \to \mathbb{R}$ (preserving Hermitian symmetry $F(\bar{z}) = \overline{F(z)}$, real error $e(n) \in \mathbb{R}$, and real difference function $D_r(h) \in \mathbb{R}$) while simultaneously sharpening the error from $O((\log n)^{3/4})$ to $O(\sqrt{\log n}(\log\log n)^{1/4})$:
+Strengthening Theorem 12 to **strictly real-valued** sequences $`f_{\mathbb{R}} : \mathbb{N} \to \mathbb{R}`$ (preserving Hermitian symmetry $`F(\bar{z}) = \overline{F(z)}`$, real error $`e(n) \in \mathbb{R}`$, and real difference function $`D_r(h) \in \mathbb{R}`$) while simultaneously sharpening the error from $`O((\log n)^{3/4})`$ to $`O(\sqrt{\log n}(\log\log n)^{1/4})`$:
 
-**Theorem 12B.** Fix any $c > 0$. Set $L(x) := 4\sqrt{\log\log(x + 20)}$ and $\phi(x) := x (\log x) L(x)$ for $x \ge 20$, and let $W : \mathbb{R}/2\pi\mathbb{Z} \to [0, \infty)$ be the $C^2$ $2\pi$-periodic bump $W(u) := \sqrt{\frac{96}{5}} \sin^3\!\big(\frac{3}{2}(u - \frac{\pi}{6})\big)$ for $u \in [\frac{\pi}{6}, \frac{5\pi}{6}] \pmod{2\pi}$ and $0$ otherwise (so $\frac{1}{2\pi}\int_0^{2\pi} W(u)^2\, du = 2$). Define $f_{\mathbb{R}} : \mathbb{N} \to \mathbb{R}$ by $f_{\mathbb{R}}(a) := \rho_a + g_{\mathbb{R}}(a)$, where $\rho_a := \sqrt{\frac{c\log(4a)}{\pi a}}$ ($a \ge 2$, $\rho_0 = \rho_1 = 0$) and $g_{\mathbb{R}}(a) := W(\phi'(a)) \sqrt{\rho_a} \cos(\phi(a))$ for $a \ge 20$ ($g_{\mathbb{R}}(a) := 0$ for $a < 20$). Then:
-1. **(Exact Tauberian sum):** $\sum_{a=0}^{N} f_{\mathbb{R}}(a) = \sum_{a=2}^{N} \rho_a + O_c(1) = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}$.
-2. **(Exact $\{0, 1\}$-Parseval energy identity, zero oscillation):** $\sum_{a=0}^{N} f_{\mathbb{R}}(a)^2 = (1 + O(L(N)^{-1})) \sum_{a=2}^{N} \rho_a = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}$, and $\sum_{a=0}^{\infty} f_{\mathbb{R}}(a)^2 e^{-2a/N} = (1 + o(1))\Sigma(r)$.
-3. **(Zero-exception convergence everywhere in $\mathbb{N}$ with near-optimal error):** For **every** integer $n \ge 4$,
-   $$\big|(f_{\mathbb{R}} *_{\mathbb{Z}} f_{\mathbb{R}})(n) - c \log n\big| \;=\; O_c\!\left(\sqrt{\log n}\, (\log\log n)^{1/4}\right) \;=\; o(\log n),$$
-   with vanishing cross-term $|(\rho * g_{\mathbb{R}})(n)| = o(1)$ and vanishing difference-phase Airy subterm $|(g_{\mathbb{R}} * g_{\mathbb{R}})_-(n)| = o(1)$.
+**Theorem 12B.** Fix any $`c > 0`$. Set $`L(x) := 4\sqrt{\log\log(x + 20)}`$ and $`\phi(x) := x (\log x) L(x)`$ for $`x \ge 20`$, and let $`W : \mathbb{R}/2\pi\mathbb{Z} \to [0, \infty)`$ be the $`C^2`$ $`2\pi`$-periodic bump $`W(u) := \sqrt{\frac{96}{5}} \sin^3\!\big(\frac{3}{2}(u - \frac{\pi}{6})\big)`$ for $`u \in [\frac{\pi}{6}, \frac{5\pi}{6}] \pmod{2\pi}`$ and $`0`$ otherwise (so $`\frac{1}{2\pi}\int_0^{2\pi} W(u)^2\, du = 2`$). Define $`f_{\mathbb{R}} : \mathbb{N} \to \mathbb{R}`$ by $`f_{\mathbb{R}}(a) := \rho_a + g_{\mathbb{R}}(a)`$, where $`\rho_a := \sqrt{\frac{c\log(4a)}{\pi a}}`$ ($`a \ge 2`$, $`\rho_0 = \rho_1 = 0`$) and $`g_{\mathbb{R}}(a) := W(\phi'(a)) \sqrt{\rho_a} \cos(\phi(a))`$ for $`a \ge 20`$ ($`g_{\mathbb{R}}(a) := 0`$ for $`a < 20`$). Then:
 
-Consequently, **no** real-valued Hermitian-symmetric analytic or Parseval-only argument using only $\sum f(a) \sim \sum f(a)^2 \sim \frac{2}{\sqrt{\pi}}\sqrt{c N\log N}$ can solve Erdős Problem #66: **nonnegativity $1_A(a) \ge 0$ and/or higher binary integrality $1_A(a)^p = 1_A(a)$ ($p > 2$) is provably essential.**
+**1. (Exact Tauberian sum):** $`\sum_{a=0}^{N} f_{\mathbb{R}}(a) = \sum_{a=2}^{N} \rho_a + O_c(1) = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}`$.
+
+**2. (Exact $`\{0, 1\}`$-Parseval energy identity, zero oscillation):** $`\sum_{a=0}^{N} f_{\mathbb{R}}(a)^2 = (1 + O(L(N)^{-1})) \sum_{a=2}^{N} \rho_a = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c N \log N}`$, and $`\sum_{a=0}^{\infty} f_{\mathbb{R}}(a)^2 e^{-2a/N} = (1 + o(1))\Sigma(r)`$.
+
+**3. (Zero-exception convergence everywhere in $`\mathbb{N}`$ with near-optimal error):** For **every** integer $`n \ge 4`$,
+
+```math
+\big|(f_{\mathbb{R}} *_{\mathbb{Z}} f_{\mathbb{R}})(n) - c \log n\big| \;=\; O_c\!\left(\sqrt{\log n}\, (\log\log n)^{1/4}\right) \;=\; o(\log n),
+```
+
+with vanishing cross-term $`|(\rho * g_{\mathbb{R}})(n)| = o(1)`$ and vanishing difference-phase Airy subterm $`|(g_{\mathbb{R}} * g_{\mathbb{R}})_-(n)| = o(1)`$.
+
+Consequently, **no** real-valued Hermitian-symmetric analytic or Parseval-only argument using only $`\sum f(a) \sim \sum f(a)^2 \sim \frac{2}{\sqrt{\pi}}\sqrt{c N\log N}`$ can solve Erdős Problem #66: **nonnegativity $`1_A(a) \ge 0`$ and/or higher binary integrality $`1_A(a)^p = 1_A(a)`$ ($`p > 2`$) is provably essential.**
 
 ### Proof
 
-Differentiating $\phi(x) = x(\log x)L(x)$ directly gives $\phi'(x) = (\log x + 1)L(x) + O(L(x)^{-1})$, $\phi''(x) = \frac{L(x)}{x}(1 + O(L(x)^{-2}))$, and $\phi'''(x) = -\frac{L(x)}{x^2}(1 + O(L(x)^{-2}))$; in particular, there exists $a_0 \ge 20$ (verified $a_0 = 20$ in `verify_theorem12_chirp.py`) such that $\phi''(x) \in [\frac{L(x)}{2x}, \frac{2L(x)}{x}]$ and $\phi'''(x) < 0$ for all $x \ge a_0$. (Modifying the finitely many terms $a < a_0$ changes all convolutions by $O(n^{-1/2}\sqrt{\log n}) = o(1)$.) Recall the Kusmin–Landau First Derivative Test: if $\psi \in C^1([A, B], \mathbb{R})$ has $\psi'$ monotone and $\operatorname{dist}(\psi'(x), 2\pi\mathbb{Z}) \ge \delta > 0$ on $[A, B]$, then $|\sum_{a \in [A, B]\cap\mathbb{Z}} e^{i\psi(a)}| \le \cot(\delta/2)$.
+Differentiating $`\phi(x) = x(\log x)L(x)`$ directly gives $`\phi'(x) = (\log x + 1)L(x) + O(L(x)^{-1})`$, $`\phi''(x) = \frac{L(x)}{x}(1 + O(L(x)^{-2}))`$, and $`\phi'''(x) = -\frac{L(x)}{x^2}(1 + O(L(x)^{-2}))`$; in particular, there exists $`a_0 \ge 20`$ (verified $`a_0 = 20`$ in `verify_theorem12_chirp.py`) such that $`\phi''(x) \in [\frac{L(x)}{2x}, \frac{2L(x)}{x}]`$ and $`\phi'''(x) < 0`$ for all $`x \ge a_0`$. (Modifying the finitely many terms $`a < a_0`$ changes all convolutions by $`O(n^{-1/2}\sqrt{\log n}) = o(1)`$.) Recall the Kusmin–Landau First Derivative Test: if $`\psi \in C^1([A, B], \mathbb{R})`$ has $`\psi'`$ monotone and $`\operatorname{dist}(\psi'(x), 2\pi\mathbb{Z}) \ge \delta > 0`$ on $`[A, B]`$, then $`|\sum_{a \in [A, B]\cap\mathbb{Z}} e^{i\psi(a)}| \le \cot(\delta/2)`$.
 
-1. **Part (1):** Partition each dyadic block $[M, 2M]$ ($M \ge a_0$) into the $O(L(M))$ connected bump intervals $I_j$ where $\phi'(a) \in [2\pi j + \frac{\pi}{6}, 2\pi j + \frac{5\pi}{6}]$. On each $I_j$, $\phi'$ is strictly increasing and stays at distance $\ge \frac{\pi}{6}$ from $2\pi\mathbb{Z}$, so Kusmin–Landau gives $\max_{u \in I_j} |\sum_{a \in I_j, a \le u} e^{\pm i\phi(a)}| \le \cot(\frac{\pi}{12})$. By Abel summation against $W(\phi'(a))\sqrt{\rho_a}$ (total variation + sup $\ll_c M^{-1/4}(\log M)^{1/4}$ on $I_j$), $|\sum_{a \in I_j} g_{\mathbb{R}}(a)| \ll_c M^{-1/4}(\log M)^{1/4}$. Summing over $O(L(M))$ bumps and all dyadic $M \le N$ yields $|\sum_{a=2}^N g_{\mathbb{R}}(a)| = O_c(1)$.
+1. **Part (1):** Partition each dyadic block $`[M, 2M]`$ ($`M \ge a_0`$) into the $`O(L(M))`$ connected bump intervals $`I_j`$ where $`\phi'(a) \in [2\pi j + \frac{\pi}{6}, 2\pi j + \frac{5\pi}{6}]`$. On each $`I_j`$, $`\phi'`$ is strictly increasing and stays at distance $`\ge \frac{\pi}{6}`$ from $`2\pi\mathbb{Z}`$, so Kusmin–Landau gives $`\max_{u \in I_j} |\sum_{a \in I_j, a \le u} e^{\pm i\phi(a)}| \le \cot(\frac{\pi}{12})`$. By Abel summation against $`W(\phi'(a))\sqrt{\rho_a}`$ (total variation + sup $`\ll_c M^{-1/4}(\log M)^{1/4}`$ on $`I_j`$), $`|\sum_{a \in I_j} g_{\mathbb{R}}(a)| \ll_c M^{-1/4}(\log M)^{1/4}`$. Summing over $`O(L(M))`$ bumps and all dyadic $`M \le N`$ yields $`|\sum_{a=2}^N g_{\mathbb{R}}(a)| = O_c(1)`$.
 
-2. **Part (2):** Expand $f_{\mathbb{R}}(a)^2 = \rho_a^2 + 2\rho_a g_{\mathbb{R}}(a) + \rho_a + V(\phi'(a))\rho_a + \frac{1}{2}W(\phi'(a))^2 \rho_a \cos(2\phi(a))$, where $V(u) := \frac{1}{2}W(u)^2 - 1$ is $C^2$, $2\pi$-periodic, and has $\int_0^{2\pi} V(u)\, du = 0$ (hence $|\widehat{V}(k)| \ll k^{-2}$ for $k \neq 0$, $\widehat{V}(0) = 0$).
-   - $\sum_{a \le N} \rho_a^2 = O_c((\log N)^2)$ and $\sum_{a \le N} \rho_a |g_{\mathbb{R}}(a)| = O_c(N^{1/4}(\log N)^{3/4})$.
-   - On each bump $I_j$, $2\phi'(a) \in [4\pi j + \frac{\pi}{3}, 4\pi j + \frac{5\pi}{3}]$ stays at distance $\ge \frac{\pi}{3}$ from $2\pi\mathbb{Z}$, so Kusmin–Landau ($\le \sqrt{3}$) and Abel summation give $|\sum_{a=2}^N W(\phi'(a))^2 \rho_a \cos(2\phi(a))| = O_c(1)$.
-   - Expanding $V(\phi'(a)) = \sum_{k \neq 0} \widehat{V}(k) e^{i k\phi'(a)}$ on $[M, 2M]$: for $1 \le |k| \le \frac{M}{10 L(M)}$, $k\phi''(a)$ is monotone ($\phi''' < 0$) and satisfies $\frac{|k|L(M)}{2M} \le |k\phi''(a)| \le \frac{1}{5} < \pi$, so Kusmin–Landau + Abel summation give $|\sum_{a=M}^{2M} \rho_a e^{i k\phi'(a)}| \ll_c \frac{M^{1/2}(\log M)^{1/2}}{|k| L(M)}$. Summing against $|\widehat{V}(k)| \ll k^{-2}$ (and trivially bounding the tail $|k| > \frac{M}{10 L(M)}$ by $O_c(L(M) M^{-1/2}(\log M)^{1/2})$) yields $|\sum_{a=M}^{2M} V(\phi'(a))\rho_a| \ll_c \frac{M^{1/2}(\log M)^{1/2}}{L(M)}$. Summing over dyadic $M \le N$ gives $\sum_{a=0}^N f_{\mathbb{R}}(a)^2 = (1 + O(L(N)^{-1}))\sum_{a=2}^N \rho_a$.
+2. **Part (2):** Expand $`f_{\mathbb{R}}(a)^2 = \rho_a^2 + 2\rho_a g_{\mathbb{R}}(a) + \rho_a + V(\phi'(a))\rho_a + \frac{1}{2}W(\phi'(a))^2 \rho_a \cos(2\phi(a))`$, where $`V(u) := \frac{1}{2}W(u)^2 - 1`$ is $`C^2`$, $`2\pi`$-periodic, and has $`\int_0^{2\pi} V(u)\, du = 0`$ (hence $`|\widehat{V}(k)| \ll k^{-2}`$ for $`k \neq 0`$, $`\widehat{V}(0) = 0`$).
+   - $`\sum_{a \le N} \rho_a^2 = O_c((\log N)^2)`$ and $`\sum_{a \le N} \rho_a |g_{\mathbb{R}}(a)| = O_c(N^{1/4}(\log N)^{3/4})`$.
+   - On each bump $`I_j`$, $`2\phi'(a) \in [4\pi j + \frac{\pi}{3}, 4\pi j + \frac{5\pi}{3}]`$ stays at distance $`\ge \frac{\pi}{3}`$ from $`2\pi\mathbb{Z}`$, so Kusmin–Landau ($`\le \sqrt{3}`$) and Abel summation give $`|\sum_{a=2}^N W(\phi'(a))^2 \rho_a \cos(2\phi(a))| = O_c(1)`$.
+   - Expanding $`V(\phi'(a)) = \sum_{k \neq 0} \widehat{V}(k) e^{i k\phi'(a)}`$ on $`[M, 2M]`$: for $`1 \le |k| \le \frac{M}{10 L(M)}`$, $`k\phi''(a)`$ is monotone ($`\phi''' < 0`$) and satisfies $`\frac{|k|L(M)}{2M} \le |k\phi''(a)| \le \frac{1}{5} < \pi`$, so Kusmin–Landau + Abel summation give $`|\sum_{a=M}^{2M} \rho_a e^{i k\phi'(a)}| \ll_c \frac{M^{1/2}(\log M)^{1/2}}{|k| L(M)}`$. Summing against $`|\widehat{V}(k)| \ll k^{-2}`$ (and trivially bounding the tail $`|k| > \frac{M}{10 L(M)}`$ by $`O_c(L(M) M^{-1/2}(\log M)^{1/2})`$) yields $`|\sum_{a=M}^{2M} V(\phi'(a))\rho_a| \ll_c \frac{M^{1/2}(\log M)^{1/2}}{L(M)}`$. Summing over dyadic $`M \le N`$ gives $`\sum_{a=0}^N f_{\mathbb{R}}(a)^2 = (1 + O(L(N)^{-1}))\sum_{a=2}^N \rho_a`$.
 
-3. **Part (3):** Write $(f_{\mathbb{R}} * f_{\mathbb{R}})(n) = (\rho * \rho)(n) + 2(\rho * g_{\mathbb{R}})(n) + (g_{\mathbb{R}} * g_{\mathbb{R}})_-(n) + (g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)$, splitting $\cos(\phi(a))\cos(\phi(n-a)) = \frac{1}{2}\cos(\psi_-(a)) + \frac{1}{2}\cos(\psi_+(a))$ with $\psi_\pm(a) := \phi(a) \pm \phi(n-a)$. By Theorem 12, $(\rho * \rho)(n) = c\log n + O_c(1)$.
-   - *Vanishing cross-term $(\rho * g_{\mathbb{R}})(n)$:* Split into $b = n - a \in [a_0, n/2]$ (dyadic blocks $b \in [M, 2M]$, $O(L(M))$ bumps $I_j$ per block, Kusmin–Landau $\le \cot(\frac{\pi}{12})$ on each bump against variation $\ll_c n^{-1/2} M^{-1/4}(\log n)^{3/4}$, totaling $O_c(n^{-1/2}(\log n)^{3/4} L(n)) = o(1)$) and $a \in [2, n/2]$ ($b = n - a \in [n/2, n-2]$, which contains only $O(L(n))$ total bumps $J_j = n - I_j$, each with Kusmin–Landau $\le \cot(\frac{\pi}{12})$ against product variation $\ll_c n^{-1/4}(\log n)^{3/4}$, totaling $O_c(n^{-1/4}(\log n)^{3/4} L(n)) = o(1)$).
-   - *Vanishing difference-phase subterm $(g_{\mathbb{R}} * g_{\mathbb{R}})_-(n)$:* By symmetry restrict to $a \in [a_0, n/2]$, partitioned into dyadic blocks $[M, 2M]$. On $[M, 2M]$, $W(\phi'(a))$ has $O(L(M))$ bumps $I_{j_1}$ and $W(\phi'(n-a))$ has $O(\frac{M}{n} L(n) + 1)$ bumps $n - I_{j_2}$, yielding at most $O(L(M) + \frac{M}{n}L(n) + 1) = O(L(n))$ connected intersection intervals $K_r = I_{j_1} \cap (n - I_{j_2}) \subseteq [M, 2M]$. On every $K_r$: (i) $\psi_-''(a) = \phi''(a) - \phi''(n-a) > 0$ (as $a_0 \le a < n - a$ and $\phi''' < 0$), so $\psi_-'$ is strictly increasing; (ii) $\psi_-'(a) = \phi'(a) + \phi'(n-a) \in [\frac{\pi}{3}, \frac{5\pi}{3}] \pmod{2\pi}$ stays at distance $\ge \frac{\pi}{3}$ from $2\pi\mathbb{Z}$; (iii) Kusmin–Landau ($\le \sqrt{3}$) + Abel summation against product variation $\ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}$ yields $O_c(L(n) M^{-1/4} n^{-1/4}(\log n)^{1/2})$ per block; summing over dyadic $M \le n/2$ gives $O_c(n^{-1/4}(\log n)^{1/2} L(n)) = o(1)$.
-   - *Sum-phase subterm $(g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)$:* On each intersection interval $K_r \subseteq I_{j_1} \cap [M, 2M]$, $|K_r| \le |I_{j_1}| \ll \frac{M}{L(M)}$ and $\psi_+''(a) = \phi''(a) + \phi''(n-a) \in [\frac{L(M)}{2M}, \frac{4L(M)}{M}]$. Van der Corput's Second Derivative Test gives $\max_{u \in K_r} |\sum_{a \in K_r, a \le u} e^{\pm i\psi_+(a)}| \ll |K_r|(\frac{L(M)}{M})^{1/2} + (\frac{M}{L(M)})^{1/2} \ll (\frac{M}{L(M)})^{1/2}$. Multiplying by product variation $\ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}$ and summing over the $O(L(M) + \frac{M}{n}L(n) + 1)$ intervals $K_r$ in $[M, 2M]$ yields $\ll_c (M/n)^{1/4}(\log n)^{1/2} \big(L(M)^{1/2} + (\frac{M}{n}L(n) + 1)L(M)^{-1/2}\big) \ll_c (M/n)^{1/4}(\log n)^{1/2} L(n)^{1/2}$ (noting $L(M) \asymp L(n)$ whenever $M \ge n/L(n)$ and $\frac{M}{n}L(n) \le 1$ otherwise). Summing the geometric series over dyadic $M \le n/2$ gives $|(g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)| = O_c(\sqrt{\log n}\, L(n)^{1/2}) = O_c(\sqrt{\log n}(\log\log n)^{1/4})$. $\blacksquare$
+3. **Part (3):** Write $`(f_{\mathbb{R}} * f_{\mathbb{R}})(n) = (\rho * \rho)(n) + 2(\rho * g_{\mathbb{R}})(n) + (g_{\mathbb{R}} * g_{\mathbb{R}})_-(n) + (g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)`$, splitting $`\cos(\phi(a))\cos(\phi(n-a)) = \frac{1}{2}\cos(\psi_-(a)) + \frac{1}{2}\cos(\psi_+(a))`$ with $`\psi_\pm(a) := \phi(a) \pm \phi(n-a)`$. By Theorem 12, $`(\rho * \rho)(n) = c\log n + O_c(1)`$.
+   - *Vanishing cross-term $`(\rho * g_{\mathbb{R}})(n)`$:* Split into $`b = n - a \in [a_0, n/2]`$ (dyadic blocks $`b \in [M, 2M]`$, $`O(L(M))`$ bumps $`I_j`$ per block, Kusmin–Landau $`\le \cot(\frac{\pi}{12})`$ on each bump against variation $`\ll_c n^{-1/2} M^{-1/4}(\log n)^{3/4}`$, totaling $`O_c(n^{-1/2}(\log n)^{3/4} L(n)) = o(1)`$) and $`a \in [2, n/2]`$ ($`b = n - a \in [n/2, n-2]`$, which contains only $`O(L(n))`$ total bumps $`J_j = n - I_j`$, each with Kusmin–Landau $`\le \cot(\frac{\pi}{12})`$ against product variation $`\ll_c n^{-1/4}(\log n)^{3/4}`$, totaling $`O_c(n^{-1/4}(\log n)^{3/4} L(n)) = o(1)`$).
+   - *Vanishing difference-phase subterm $`(g_{\mathbb{R}} * g_{\mathbb{R}})_-(n)`$:* By symmetry restrict to $`a \in [a_0, n/2]`$, partitioned into dyadic blocks $`[M, 2M]`$. On $`[M, 2M]`$, $`W(\phi'(a))`$ has $`O(L(M))`$ bumps $`I_{j_1}`$ and $`W(\phi'(n-a))`$ has $`O(\frac{M}{n} L(n) + 1)`$ bumps $`n - I_{j_2}`$, yielding at most $`O(L(M) + \frac{M}{n}L(n) + 1) = O(L(n))`$ connected intersection intervals $`K_r = I_{j_1} \cap (n - I_{j_2}) \subseteq [M, 2M]`$. On every $`K_r`$: (i) $`\psi_-''(a) = \phi''(a) - \phi''(n-a) > 0`$ (as $`a_0 \le a < n - a`$ and $`\phi''' < 0`$), so $`\psi_-'`$ is strictly increasing; (ii) $`\psi_-'(a) = \phi'(a) + \phi'(n-a) \in [\frac{\pi}{3}, \frac{5\pi}{3}] \pmod{2\pi}`$ stays at distance $`\ge \frac{\pi}{3}`$ from $`2\pi\mathbb{Z}`$; (iii) Kusmin–Landau ($`\le \sqrt{3}`$) + Abel summation against product variation $`\ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}`$ yields $`O_c(L(n) M^{-1/4} n^{-1/4}(\log n)^{1/2})`$ per block; summing over dyadic $`M \le n/2`$ gives $`O_c(n^{-1/4}(\log n)^{1/2} L(n)) = o(1)`$.
+   - *Sum-phase subterm $`(g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)`$:* On each intersection interval $`K_r \subseteq I_{j_1} \cap [M, 2M]`$, $`|K_r| \le |I_{j_1}| \ll \frac{M}{L(M)}`$ and $`\psi_+''(a) = \phi''(a) + \phi''(n-a) \in [\frac{L(M)}{2M}, \frac{4L(M)}{M}]`$. Van der Corput's Second Derivative Test gives $`\max_{u \in K_r} |\sum_{a \in K_r, a \le u} e^{\pm i\psi_+(a)}| \ll |K_r|(\frac{L(M)}{M})^{1/2} + (\frac{M}{L(M)})^{1/2} \ll (\frac{M}{L(M)})^{1/2}`$. Multiplying by product variation $`\ll_c M^{-1/4} n^{-1/4}(\log n)^{1/2}`$ and summing over the $`O(L(M) + \frac{M}{n}L(n) + 1)`$ intervals $`K_r`$ in $`[M, 2M]`$ yields $`\ll_c (M/n)^{1/4}(\log n)^{1/2} \big(L(M)^{1/2} + (\frac{M}{n}L(n) + 1)L(M)^{-1/2}\big) \ll_c (M/n)^{1/4}(\log n)^{1/2} L(n)^{1/2}`$ (noting $`L(M) \asymp L(n)`$ whenever $`M \ge n/L(n)`$ and $`\frac{M}{n}L(n) \le 1`$ otherwise). Summing the geometric series over dyadic $`M \le n/2`$ gives $`|(g_{\mathbb{R}} * g_{\mathbb{R}})_+(n)| = O_c(\sqrt{\log n}\, L(n)^{1/2}) = O_c(\sqrt{\log n}(\log\log n)^{1/4})`$. $`\blacksquare`$
 
-*(Remark on the Quantitative Idempotent / Nonnegativity Separation from Theorems 12 & 12B: In frequency space, binary integrality $1_A(a)^2 = 1_A(a)$ is equivalent to the exact idempotent convolution law $F(r_1 r_2 e^{i\theta}) = (F_{r_1} *_{\mathbb{T}} F_{r_2})(\theta)$ for all $\theta \in [-\pi, \pi]$ and $r_1, r_2 \in (0, 1)$, and nonnegativity $f(a) \ge 0$ alone forces the $\ell^4$/frequency-convolution lower bound via Hölder's inequality $\sum f(a)^2 r^{2a} \le (\sum f(a) r^a)^{2/3} (\sum f(a)^4 r^{4a})^{1/3}$: for every nonnegative sequence $f : \mathbb{N} \to [0, \infty)$ with $F(r) \sim \sqrt{c N \log N}$ and $\sum f(a)^2 r^{2a} \sim \Sigma(r) = \sqrt{\frac{c}{2} N \log N}$,*
-$$\frac{1}{2\pi}\int_{-\pi}^{\pi} \big|(F_r *_{\mathbb{T}} F_r)(\theta)\big|^2\, d\theta \;=\; \sum_{a=0}^{\infty} f(a)^4 r^{4a} \;\ge\; \frac{\Sigma(r)^3}{F(r)^2} \;=\; \left(\frac{1}{2} - o(1)\right) \Sigma(r) \;\asymp\; \sqrt{N \log N}$$
-*(attaining $\frac{1}{\sqrt{2}}\Sigma(r)$ for $1_A \in \{0, 1\}$), whereas Theorems 12, 12B, and 12C below all satisfy $|f(a)| \ll \sqrt{\rho_a}$ and hence $\frac{1}{2\pi}\int_{-\pi}^{\pi} |(F_r *_{\mathbb{T}} F_r)(\theta)|^2\, d\theta = \sum |f(a)|^4 r^{4a} = O_c((\log N)^2)$ — an exponential-in-$\log N$ gap of $\sqrt{N}/(\log N)^{3/2}$. In addition, for Theorem 12B one directly measures $D_r(2) \approx -0.615\,\Sigma(r) < 0$ (violating $D_r(h) \ge 0$) and $\Gamma(f_{\mathbb{R}}) \approx 4.56$.)*
+*(Remark on the Quantitative Idempotent / Nonnegativity Separation from Theorems 12 & 12B: In frequency space, binary integrality $`1_A(a)^2 = 1_A(a)`$ is equivalent to the exact idempotent convolution law $`F(r_1 r_2 e^{i\theta}) = (F_{r_1} *_{\mathbb{T}} F_{r_2})(\theta)`$ for all $`\theta \in [-\pi, \pi]`$ and $`r_1, r_2 \in (0, 1)`$, and nonnegativity $`f(a) \ge 0`$ alone forces the $`\ell^4`$/frequency-convolution lower bound via Hölder's inequality $`\sum f(a)^2 r^{2a} \le (\sum f(a) r^a)^{2/3} (\sum f(a)^4 r^{4a})^{1/3}`$: for every nonnegative sequence $`f : \mathbb{N} \to [0, \infty)`$ with $`F(r) \sim \sqrt{c N \log N}`$ and $`\sum f(a)^2 r^{2a} \sim \Sigma(r) = \sqrt{\frac{c}{2} N \log N}`$,*
+
+```math
+\frac{1}{2\pi}\int_{-\pi}^{\pi} \big|(F_r *_{\mathbb{T}} F_r)(\theta)\big|^2\, d\theta \;=\; \sum_{a=0}^{\infty} f(a)^4 r^{4a} \;\ge\; \frac{\Sigma(r)^3}{F(r)^2} \;=\; \left(\frac{1}{2} - o(1)\right) \Sigma(r) \;\asymp\; \sqrt{N \log N}
+```
+
+*(attaining $`\frac{1}{\sqrt{2}}\Sigma(r)`$ for $`1_A \in \{0, 1\}`$), whereas Theorems 12, 12B, and 12C below all satisfy $`|f(a)| \ll \sqrt{\rho_a}`$ and hence $`\frac{1}{2\pi}\int_{-\pi}^{\pi} |(F_r *_{\mathbb{T}} F_r)(\theta)|^2\, d\theta = \sum |f(a)|^4 r^{4a} = O_c((\log N)^2)`$ — an exponential-in-$`\log N`$ gap of $`\sqrt{N}/(\log N)^{3/2}`$. In addition, for Theorem 12B one directly measures $`D_r(2) \approx -0.615\,\Sigma(r) < 0`$ (violating $`D_r(h) \ge 0`$) and $`\Gamma(f_{\mathbb{R}}) \approx 4.56`$.)*
 
 ---
 
-## Theorem 12C (Strictly Real-Valued Bump-Free Dyadic Chirp Reaching the Exact Optimal $O(\sqrt{c \log n})$ Floor Everywhere in $\mathbb{N}$)
+## Theorem 12C (Strictly Real-Valued Bump-Free Dyadic Chirp Reaching the Exact Optimal $`O(\sqrt{c \log n})`$ Floor Everywhere in $`\mathbb{N}`$)
 
-Sharpening Theorems 12 and 12B all the way down to the **exact optimal Parseval / Erdős–Sárközy / Horváth / Handoff §7b floor $\Theta(\sqrt{c \log n})$** — with **no** bump function $W$, **no** $(\log\log n)^{1/4}$ factor, and **exact** $O(1)$ oscillatory error in both $\sum f$ and $\sum f^2$ — we construct a one-line piecewise-quadratic dyadic chirp on $\mathbb{N}$. Combined with Theorem 16 (which proves an unavoidable $(4 c^2)^{1/3}(\log n)^{2/3}$ lower bound for all nonnegative $f \ge \rho$), this establishes a sharp phase transition right at sign-changing versus nonnegativity, and proves that **Filter 4 remains alive even for Handoff §7b** ($|e(n)| \le K\sqrt{c\log n}$): no purely real-valued / holomorphic / Parseval-only argument in $\mathbb{N}$ can disprove even Handoff §7b without using $1_A \ge 0$ or $1_A \in \{0, 1\}$.
+Sharpening Theorems 12 and 12B all the way down to the **exact optimal Parseval / Erdős–Sárközy / Horváth / Handoff §7b floor $`\Theta(\sqrt{c \log n})`$** — with **no** bump function $`W`$, **no** $`(\log\log n)^{1/4}`$ factor, and **exact** $`O(1)`$ oscillatory error in both $`\sum f`$ and $`\sum f^2`$ — we construct a one-line piecewise-quadratic dyadic chirp on $`\mathbb{N}`$. Combined with Theorem 16 (which proves an unavoidable $`(4 c^2)^{1/3}(\log n)^{2/3}`$ lower bound for all nonnegative $`f \ge \rho`$), this establishes a sharp phase transition right at sign-changing versus nonnegativity, and proves that **Filter 4 remains alive even for Handoff §7b** ($`|e(n)| \le K\sqrt{c\log n}`$): no purely real-valued / holomorphic / Parseval-only argument in $`\mathbb{N}`$ can disprove even Handoff §7b without using $`1_A \ge 0`$ or $`1_A \in \{0, 1\}`$.
 
-**Theorem 12C.** Fix $c > 0$ and let $\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}$ ($a \ge 2$, $\rho_0 = \rho_1 = 0$). For each integer $k \ge 1$ and $a \in I_k := [2^k, 2^{k+1})$, define
-$$\phi_k(a) \;:=\; \frac{\pi}{4} a \;+\; \frac{\pi}{4}\frac{(a - 2^k)^2}{2^k}, \qquad g_{\mathbb{R}}^*(a) \;:=\; \sqrt{2 \rho_a}\,\cos\big(\phi_k(a)\big), \qquad f_{\mathbb{R}}^*(a) \;:=\; \rho_a + g_{\mathbb{R}}^*(a) \;\in\; \mathbb{R}$$
-(with $g_{\mathbb{R}}^*(0) = g_{\mathbb{R}}^*(1) = 0$). Then:
-1. **(Exact Tauberian Sum to $O(1)$):** $\sum_{a=0}^N f_{\mathbb{R}}^*(a) = \sum_{a=2}^N \rho_a + O_c(1) = \frac{2}{\sqrt{\pi}}\sqrt{c N \log N} + O_c(\sqrt{N / \log N})$.
-2. **(Exact $\{0, 1\}$-Parseval Energy to $O(1)$ beyond $\sum \rho_a^2$):**
-   $$\sum_{a=0}^{N} f_{\mathbb{R}}^*(a)^2 \;=\; \sum_{a=2}^{N} \rho_a + \sum_{a=2}^{N} \rho_a^2 + O_c(1) \;=\; \sum_{a=2}^{N} \rho_a + O_c\big((\log N)^2\big).$$
-3. **(Exact Optimal $O(\sqrt{c \log n})$ Pointwise Self-Convolution Everywhere in $\mathbb{N}$):** There exists an absolute constant $C > 0$ (independent of $c$ and $n$) such that for **every** integer $n \ge 4$,
-   $$\big|(f_{\mathbb{R}}^* * f_{\mathbb{R}}^*)(n) - c \log n\big| \;\le\; C\sqrt{c \log n} + O_c(1),$$
-   with vanishing cross-term $|(\rho * g_{\mathbb{R}}^*)(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)$, vanishing difference-phase subterm $|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)$, and finite Abelian Parseval ratio $1.0208 \le \Gamma(f_{\mathbb{R}}^*) < \infty$. (The complex variant $f_{\mathbb{C}}^*(a) := \rho_a + (-1)^a \sqrt{\rho_a} e^{i\frac{\pi}{4}(a - 2^k)^2 / 2^k}$ satisfies the same bounds with $|g_{\mathbb{C}}^*(a)|^2 \equiv \rho_a$ identically.)
+**Theorem 12C.** Fix $`c > 0`$ and let $`\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}`$ ($`a \ge 2`$, $`\rho_0 = \rho_1 = 0`$). For each integer $`k \ge 1`$ and $`a \in I_k := [2^k, 2^{k+1})`$, define
+
+```math
+\phi_k(a) \;:=\; \frac{\pi}{4} a \;+\; \frac{\pi}{4}\frac{(a - 2^k)^2}{2^k}, \qquad g_{\mathbb{R}}^*(a) \;:=\; \sqrt{2 \rho_a}\,\cos\big(\phi_k(a)\big), \qquad f_{\mathbb{R}}^*(a) \;:=\; \rho_a + g_{\mathbb{R}}^*(a) \;\in\; \mathbb{R}
+```
+
+(with $`g_{\mathbb{R}}^*(0) = g_{\mathbb{R}}^*(1) = 0`$). Then:
+
+**1. (Exact Tauberian Sum to $`O(1)`$):** $`\sum_{a=0}^N f_{\mathbb{R}}^*(a) = \sum_{a=2}^N \rho_a + O_c(1) = \frac{2}{\sqrt{\pi}}\sqrt{c N \log N} + O_c(\sqrt{N / \log N})`$.
+
+**2. (Exact $`\{0, 1\}`$-Parseval Energy to $`O(1)`$ beyond $`\sum \rho_a^2`$):**
+
+```math
+\sum_{a=0}^{N} f_{\mathbb{R}}^*(a)^2 \;=\; \sum_{a=2}^{N} \rho_a + \sum_{a=2}^{N} \rho_a^2 + O_c(1) \;=\; \sum_{a=2}^{N} \rho_a + O_c\big((\log N)^2\big).
+```
+
+**3. (Exact Optimal $`O(\sqrt{c \log n})`$ Pointwise Self-Convolution Everywhere in $`\mathbb{N}`$):** There exists an absolute constant $`C > 0`$ (independent of $`c`$ and $`n`$) such that for **every** integer $`n \ge 4`$,
+
+```math
+\big|(f_{\mathbb{R}}^* * f_{\mathbb{R}}^*)(n) - c \log n\big| \;\le\; C\sqrt{c \log n} + O_c(1),
+```
+
+with vanishing cross-term $`|(\rho * g_{\mathbb{R}}^*)(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, vanishing difference-phase subterm $`|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$, and finite Abelian Parseval ratio $`1.0208 \le \Gamma(f_{\mathbb{R}}^*) < \infty`$. (The complex variant $`f_{\mathbb{C}}^*(a) := \rho_a + (-1)^a \sqrt{\rho_a} e^{i\frac{\pi}{4}(a - 2^k)^2 / 2^k}`$ satisfies the same bounds with $`|g_{\mathbb{C}}^*(a)|^2 \equiv \rho_a`$ identically.)
 
 ### Proof
 
-On each dyadic block $I_k = [2^k, 2^{k+1})$, $\phi_k'(a) = \frac{\pi}{4} + \frac{\pi}{2}\frac{a - 2^k}{2^k} \in [\frac{\pi}{4}, \frac{3\pi}{4}]$ is strictly increasing with constant second derivative $\phi_k''(a) = \frac{\pi}{2 \cdot 2^k}$, and $2\phi_k'(a) \in [\frac{\pi}{2}, \frac{3\pi}{2}]$ stays at distance $\ge \frac{\pi}{2}$ from $2\pi\mathbb{Z}$.
+On each dyadic block $`I_k = [2^k, 2^{k+1})`$, $`\phi_k'(a) = \frac{\pi}{4} + \frac{\pi}{2}\frac{a - 2^k}{2^k} \in [\frac{\pi}{4}, \frac{3\pi}{4}]`$ is strictly increasing with constant second derivative $`\phi_k''(a) = \frac{\pi}{2 \cdot 2^k}`$, and $`2\phi_k'(a) \in [\frac{\pi}{2}, \frac{3\pi}{2}]`$ stays at distance $`\ge \frac{\pi}{2}`$ from $`2\pi\mathbb{Z}`$.
 
-1. **Parts (1) and (2):** On each $I_k$, $\pm\phi_k'$ stays at distance $\ge \frac{\pi}{4}$ from $2\pi\mathbb{Z}$, so Kusmin–Landau ($\le \cot(\frac{\pi}{8}) = \sqrt{2} + 1$) and Abel summation against the monotone positive sequence $\sqrt{2\rho_a}$ give $|\sum_{a \in I_k} g_{\mathbb{R}}^*(a)| \ll_c 2^{-k/4} k^{1/4}$; summing the geometric series over $k \ge 1$ gives $|\sum_{a=2}^N g_{\mathbb{R}}^*(a)| = O_c(1)$. Similarly, expanding $f_{\mathbb{R}}^*(a)^2 = \rho_a + \rho_a^2 + 2\sqrt{2}\rho_a^{3/2}\cos(\phi_k(a)) + \rho_a\cos(2\phi_k(a))$, Kusmin–Landau on $I_k$ gives $|\sum_{a \in I_k} 2\sqrt{2}\rho_a^{3/2}\cos(\phi_k(a))| \ll_c 2^{-3k/4} k^{3/4}$ and (since $2\phi_k' \in [\frac{\pi}{2}, \frac{3\pi}{2}]$) $|\sum_{a \in I_k} \rho_a\cos(2\phi_k(a))| \ll_c 2^{-k/2} k^{1/2}$; summing both geometric series over $k \ge 1$ yields $\sum_{a=0}^N f_{\mathbb{R}}^*(a)^2 = \sum_{a=2}^N \rho_a + \sum_{a=2}^N \rho_a^2 + O_c(1)$.
+**1. Parts (1) and (2):** On each $`I_k`$, $`\pm\phi_k'`$ stays at distance $`\ge \frac{\pi}{4}`$ from $`2\pi\mathbb{Z}`$, so Kusmin–Landau ($`\le \cot(\frac{\pi}{8}) = \sqrt{2} + 1`$) and Abel summation against the monotone positive sequence $`\sqrt{2\rho_a}`$ give $`|\sum_{a \in I_k} g_{\mathbb{R}}^*(a)| \ll_c 2^{-k/4} k^{1/4}`$; summing the geometric series over $`k \ge 1`$ gives $`|\sum_{a=2}^N g_{\mathbb{R}}^*(a)| = O_c(1)`$. Similarly, expanding $`f_{\mathbb{R}}^*(a)^2 = \rho_a + \rho_a^2 + 2\sqrt{2}\rho_a^{3/2}\cos(\phi_k(a)) + \rho_a\cos(2\phi_k(a))`$, Kusmin–Landau on $`I_k`$ gives $`|\sum_{a \in I_k} 2\sqrt{2}\rho_a^{3/2}\cos(\phi_k(a))| \ll_c 2^{-3k/4} k^{3/4}`$ and (since $`2\phi_k' \in [\frac{\pi}{2}, \frac{3\pi}{2}]`$) $`|\sum_{a \in I_k} \rho_a\cos(2\phi_k(a))| \ll_c 2^{-k/2} k^{1/2}`$; summing both geometric series over $`k \ge 1`$ yields $`\sum_{a=0}^N f_{\mathbb{R}}^*(a)^2 = \sum_{a=2}^N \rho_a + \sum_{a=2}^N \rho_a^2 + O_c(1)`$.
 
-2. **Part (3):** Write $(f_{\mathbb{R}}^* * f_{\mathbb{R}}^*)(n) = (\rho * \rho)(n) + 2(\rho * g_{\mathbb{R}}^*)(n) + (g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n) + (g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_+(n)$, where $(\rho * \rho)(n) = c\log n + O_c(1)$ by Theorem 12 and $\cos(\phi_k(a))\cos(\phi_{k'}(n - a)) = \frac{1}{2}\cos(\Psi_-(a)) + \frac{1}{2}\cos(\Psi_+(a))$ with $\Psi_\pm(a) := \phi_k(a) \pm \phi_{k'}(n - a)$. Let $K := \lfloor \log_2 n \rfloor$.
-   - *Cross-term $2(\rho * g_{\mathbb{R}}^*)(n)$:* On each dyadic block $I_k \cap [2, n/2]$, $\rho_{n-b}\sqrt{2\rho_b}$ has total variation $\ll_c n^{-1/2}(\log n)^{1/2} 2^{-k/4} k^{1/4}$, so Kusmin–Landau summed over $k \ge 1$ gives $O_c(n^{-1/2}(\log n)^{1/2}) = o(1)$. On the at most two blocks $I_k$ ($k \in \{K - 1, K\}$) intersecting $(n/2, n - 2]$, $\rho_{n-b}\sqrt{2\rho_b}$ has max and total variation $\ll_c \rho_2 \cdot n^{-1/4}(\log n)^{1/4} \ll_c n^{-1/4}(\log n)^{1/4}$, so Kusmin–Landau gives $O_c(n^{-1/4}(\log n)^{1/4}) = o(1)$.
-   - *Quadratic terms $(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_\pm(n)$:* By symmetry restrict to $a \in [2, n/2]$, partitioned into dyadic blocks $I_k \cap [2, n/2]$ ($1 \le k \le K - 1$). Since $n - a \in [n/2, n - 2]$ lies in at most two blocks $I_{k'}$ ($k' \in \{K - 1, K\}$ with $k \le k'$), each $I_k \cap [2, n/2]$ splits into at most two subintervals $J = I_k \cap (n - I_{k'}) \cap [2, n/2]$ on which both $k$ and $k'$ are constant. On every such $J$, $w(a) := \sqrt{\rho_a \rho_{n-a}}$ is the product of two positive monotone functions, so $\max_J w + \operatorname{Var}_J(w) \le 3 (\max_J \sqrt{\rho_a})(\max_J \sqrt{\rho_{n-a}}) \ll \sqrt{c}\, 2^{-k/4} k^{1/4} n^{-1/4}(\log n)^{1/4}$.
-     - *Difference-phase $\Psi_-(a) = \phi_k(a) - \phi_{k'}(n - a)$:* We have $\Psi_-'(a) = \phi_k'(a) + \phi_{k'}'(n - a) \in [\frac{\pi}{2}, \frac{3\pi}{2}]$ (distance $\ge \frac{\pi}{2}$ from $2\pi\mathbb{Z}$) and constant $\Psi_-''(a) = \frac{\pi}{2}(2^{-k} - 2^{-k'}) \ge 0$. If $k < k'$, Kusmin–Landau gives $\max_{u \in J} |\sum_{a \in J, a \le u} e^{i\Psi_-(a)}| \le \cot(\frac{\pi}{4}) = 1$; if $k = k'$, $\Psi_-'(a) \equiv \theta_0 \in [\frac{\pi}{2}, \frac{3\pi}{2}]$ is constant and the geometric series gives $\le \frac{1}{\sin(\pi/4)} = \sqrt{2}$. Summing against $\max_J w + \operatorname{Var}_J(w)$ over $k \ge 1$ yields $|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)$.
-     - *Sum-phase $\Psi_+(a) = \phi_k(a) + \phi_{k'}(n - a)$:* Since $k \le k'$, $\Psi_+''(a) = \frac{\pi}{2}(2^{-k} + 2^{-k'}) \in [\frac{\pi}{2 \cdot 2^k}, \frac{\pi}{2^k}]$ is constant on $J$ and $|J| \le 2^k$. Van der Corput's Second Derivative Test yields $\max_{u \in J} |\sum_{a \in J, a \le u} e^{i\Psi_+(a)}| \ll |J| 2^{-k/2} + 2^{k/2} \ll 2^{k/2}$. Multiplying by $\max_J w + \operatorname{Var}_J(w)$ and summing the geometric series over $1 \le k \le K - 1$ gives
-       $$\big|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_+(n)\big| \;\ll\; \sqrt{c} \sum_{k=1}^{K-1} \left(\frac{2^k}{n}\right)^{1/4} k^{1/4}(\log n)^{1/4} \;\ll\; \sqrt{c \log n}.$$
-   Finally, $|e(n)| \le C\sqrt{c\log n} + O_c(1)$ immediately implies $\Gamma(f_{\mathbb{R}}^*) \le 2 C^2 < \infty$ (and $\ge 1.0208$ by Theorem 9, which holds for every sequence with $\sum f \sim \sum |f|^2$). Verified up to $N = 524{,}288$ in `verify_theorem12c_sharp_real.py` (`|sum(f^2 - rho - rho^2)| = 1.725`, `max|sum g| = 3.43`, flat `max|e|/sqrt(c log n) <= 7.75`, `RMS/sqrt(c log n) = 1.954`, `Gamma = 3.264`). $\blacksquare$
+**2. Part (3):** Write $`(f_{\mathbb{R}}^* * f_{\mathbb{R}}^*)(n) = (\rho * \rho)(n) + 2(\rho * g_{\mathbb{R}}^*)(n) + (g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n) + (g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_+(n)`$, where $`(\rho * \rho)(n) = c\log n + O_c(1)`$ by Theorem 12 and $`\cos(\phi_k(a))\cos(\phi_{k'}(n - a)) = \frac{1}{2}\cos(\Psi_-(a)) + \frac{1}{2}\cos(\Psi_+(a))`$ with $`\Psi_\pm(a) := \phi_k(a) \pm \phi_{k'}(n - a)`$. Let $`K := \lfloor \log_2 n \rfloor`$.
+
+— *Cross-term $`2(\rho * g_{\mathbb{R}}^*)(n)`$:* On each dyadic block $`I_k \cap [2, n/2]`$, $`\rho_{n-b}\sqrt{2\rho_b}`$ has total variation $`\ll_c n^{-1/2}(\log n)^{1/2} 2^{-k/4} k^{1/4}`$, so Kusmin–Landau summed over $`k \ge 1`$ gives $`O_c(n^{-1/2}(\log n)^{1/2}) = o(1)`$. On the at most two blocks $`I_k`$ ($`k \in \{K - 1, K\}`$) intersecting $`(n/2, n - 2]`$, $`\rho_{n-b}\sqrt{2\rho_b}`$ has max and total variation $`\ll_c \rho_2 \cdot n^{-1/4}(\log n)^{1/4} \ll_c n^{-1/4}(\log n)^{1/4}`$, so Kusmin–Landau gives $`O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$.
+
+— *Quadratic terms $`(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_\pm(n)`$:* By symmetry restrict to $`a \in [2, n/2]`$, partitioned into dyadic blocks $`I_k \cap [2, n/2]`$ ($`1 \le k \le K - 1`$). Since $`n - a \in [n/2, n - 2]`$ lies in at most two blocks $`I_{k'}`$ ($`k' \in \{K - 1, K\}`$ with $`k \le k'`$), each $`I_k \cap [2, n/2]`$ splits into at most two subintervals $`J = I_k \cap (n - I_{k'}) \cap [2, n/2]`$ on which both $`k`$ and $`k'`$ are constant. On every such $`J`$, $`w(a) := \sqrt{\rho_a \rho_{n-a}}`$ is the product of two positive monotone functions, so $`\max_J w + \operatorname{Var}_J(w) \le 3 (\max_J \sqrt{\rho_a})(\max_J \sqrt{\rho_{n-a}}) \ll \sqrt{c}\, 2^{-k/4} k^{1/4} n^{-1/4}(\log n)^{1/4}`$.
+
+— *Difference-phase $`\Psi_-(a) = \phi_k(a) - \phi_{k'}(n - a)`$:* We have $`\Psi_-'(a) = \phi_k'(a) + \phi_{k'}'(n - a) \in [\frac{\pi}{2}, \frac{3\pi}{2}]`$ (distance $`\ge \frac{\pi}{2}`$ from $`2\pi\mathbb{Z}`$) and constant $`\Psi_-''(a) = \frac{\pi}{2}(2^{-k} - 2^{-k'}) \ge 0`$. If $`k < k'`$, Kusmin–Landau gives $`\max_{u \in J} |\sum_{a \in J, a \le u} e^{i\Psi_-(a)}| \le \cot(\frac{\pi}{4}) = 1`$; if $`k = k'`$, $`\Psi_-'(a) \equiv \theta_0 \in [\frac{\pi}{2}, \frac{3\pi}{2}]`$ is constant and the geometric series gives $`\le \frac{1}{\sin(\pi/4)} = \sqrt{2}`$. Summing against $`\max_J w + \operatorname{Var}_J(w)`$ over $`k \ge 1`$ yields $`|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_-(n)| = O_c(n^{-1/4}(\log n)^{1/4}) = o(1)`$.
+
+— *Sum-phase $`\Psi_+(a) = \phi_k(a) + \phi_{k'}(n - a)`$:* Since $`k \le k'`$, $`\Psi_+''(a) = \frac{\pi}{2}(2^{-k} + 2^{-k'}) \in [\frac{\pi}{2 \cdot 2^k}, \frac{\pi}{2^k}]`$ is constant on $`J`$ and $`|J| \le 2^k`$. Van der Corput's Second Derivative Test yields $`\max_{u \in J} |\sum_{a \in J, a \le u} e^{i\Psi_+(a)}| \ll |J| 2^{-k/2} + 2^{k/2} \ll 2^{k/2}`$. Multiplying by $`\max_J w + \operatorname{Var}_J(w)`$ and summing the geometric series over $`1 \le k \le K - 1`$ gives
+
+```math
+\big|(g_{\mathbb{R}}^* * g_{\mathbb{R}}^*)_+(n)\big| \;\ll\; \sqrt{c} \sum_{k=1}^{K-1} \left(\frac{2^k}{n}\right)^{1/4} k^{1/4}(\log n)^{1/4} \;\ll\; \sqrt{c \log n}.
+```
+
+Finally, $`|e(n)| \le C\sqrt{c\log n} + O_c(1)`$ immediately implies $`\Gamma(f_{\mathbb{R}}^*) \le 2 C^2 < \infty`$ (and $`\ge 1.0208`$ by Theorem 9, which holds for every sequence with $`\sum f \sim \sum |f|^2`$). Verified up to $`N = 524{,}288`$ in `verify_theorem12c_sharp_real.py` (`|sum(f^2 - rho - rho^2)| = 1.725`, `max|sum g| = 3.43`, flat `max|e|/sqrt(c log n) <= 7.75`, `RMS/sqrt(c log n) = 1.954`, `Gamma = 3.264`). $`\blacksquare`$
 
 ---
 
-## Theorem 13 (Universal Quadratic Bohr / Degree-$2$ Cut-and-Project Obstruction)
+## Theorem 13 (Universal Quadratic Bohr / Degree-$`2`$ Cut-and-Project Obstruction)
 
-Extending Theorem 10 (which ruled out degree-$1$ Bohr / compact-abelian cut-and-project sets even under one-sided $r_A(n) = O(\log n)$) to **degree-$2$ quadratic phases** $\gamma a^2 \bmod 1$, we prove an elementary, completely self-contained obstruction via continued-fraction parity analysis of the exact factorization $\gamma a^2 - \gamma(n - a)^2 = (2a - n)(n\gamma)$. In sharp contrast to Theorem 10 (where degree-$1$ sets fail via small sumset doubling $\mu_G(K + K) \to 0$ and spike to $\limsup r_A/\log = +\infty$), thinned subsets of quadratic Bohr sets *can* satisfy $r_A(n) = O(\log n)$, yet they universally fail the lower bound $r_A(n) \to \infty$ (and in fact fail even to be asymptotic bases of order $2$ for fixed small window width $\delta > 0$) by hitting bounded or identically zero representation counts along infinitely many odd integers $n_k$.
+Extending Theorem 10 (which ruled out degree-$`1`$ Bohr / compact-abelian cut-and-project sets even under one-sided $`r_A(n) = O(\log n)`$) to **degree-$`2`$ quadratic phases** $`\gamma a^2 \bmod 1`$, we prove an elementary, completely self-contained obstruction via continued-fraction parity analysis of the exact factorization $`\gamma a^2 - \gamma(n - a)^2 = (2a - n)(n\gamma)`$. In sharp contrast to Theorem 10 (where degree-$`1`$ sets fail via small sumset doubling $`\mu_G(K + K) \to 0`$ and spike to $`\limsup r_A/\log = +\infty`$), thinned subsets of quadratic Bohr sets *can* satisfy $`r_A(n) = O(\log n)`$, yet they universally fail the lower bound $`r_A(n) \to \infty`$ (and in fact fail even to be asymptotic bases of order $`2`$ for fixed small window width $`\delta > 0`$) by hitting bounded or identically zero representation counts along infinitely many odd integers $`n_k`$.
 
-**Theorem 13.** Let $\gamma, \beta \in \mathbb{R}$, let $(\delta_a)_{a \ge 1}$ be a sequence of nonnegative reals with $\delta_a \to 0$, and suppose
-$$A \;\subseteq\; \big\{a \in \mathbb{N} : \|\gamma a^2 - \beta\| \le \delta_a\big\}.$$
-1. **(Rational $\gamma \in \mathbb{Q} \setminus \mathbb{Z}$):** Write $\gamma = p/q$ with $\gcd(p, q) = 1$ and $q \ge 2$. Then $A$ cannot satisfy even the $L^1$-Cesàro condition $\lim_{X \to \infty} \frac{1}{X\log X}\sum_{n=1}^X |r_A(n) - c\log n| = 0$ for any $c > 0$.
-2. **(Irrational $\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})$ — full Lebesgue measure and all badly approximable irrationals):** Let $\gamma = [a_0; a_1, a_2, \dots]$ have simple continued-fraction convergents $p_k / q_k$ ($q_0 = 1 \le q_1 < q_2 < \dots$, $\gcd(p_k, q_k) = 1$), and let $\mathcal{E}_{\mathrm{dyad}} \subseteq \mathbb{R} \setminus \mathbb{Q}$ be the set of irrationals that have infinitely many even convergent denominators $q_k$ and satisfy both $v_2(q_k) \to \infty$ and $a_{k+1} \to \infty$ along all even $q_k$.
-   - *(a)* $\mathcal{E}_{\mathrm{dyad}}$ has **Lebesgue measure $0$**, and $\mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})$ contains all badly approximable irrationals (in particular all quadratic irrationals) as well as every irrational whose continued fraction contains the block $(1, 1, 1)$ infinitely often.
-   - *(b)* For every $\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})$, there exist an explicit constant $c_0(\gamma) > 0$ and infinitely many odd integers $n_k \to \infty$ such that
-     $$\big\|\gamma a^2 - \gamma(n_k - a)^2\big\| \;\ge\; c_0(\gamma) \qquad \forall a \in \{0, 1, \dots, n_k\}.$$
-     Consequently, for every $\beta \in \mathbb{R}$ and every $\delta_a \to 0$, choosing $a_0 \ge 1$ with $\delta_a < \frac{1}{2} c_0(\gamma)$ for all $a \ge a_0$ yields $r_A(n_k) \le 2 a_0$ for all $k$, so $\liminf_{n \to \infty} r_A(n) < \infty$ (ruling out Erdős Problem #66 and even $r_A(n) \to \infty$). Moreover, if $\sup_{a \ge 1} \delta_a < \frac{1}{2} c_0(\gamma)$ (even for fixed constant width $\delta_a \equiv \delta > 0$), then $r_A(n_k) = 0$ identically for infinitely many odd $n_k$.
-3. **(Unconditional all-irrational bulk-exclusion — zero exceptions on $\gamma$, including $\mathcal{E}_{\mathrm{dyad}}$):** For **every** irrational $\gamma \in \mathbb{R} \setminus \mathbb{Q}$, every $\beta \in \mathbb{R}$, and every $\delta_a \to 0$, there exist infinitely many odd integers $n_k \to \infty$ such that for every fixed $\eta \in (0, \frac{1}{2})$ and all sufficiently large $k$, $A$ has **zero** representations $a + b = n_k$ with $a, b \in [\eta n_k, (1 - \eta) n_k]$. If $\delta_a \le C a^{-\eta_0}$ ($\eta_0 > 0$), then for all sufficiently large $k$ every representation $a + b = n_k$ ($a \le b$) satisfies $a \le (2 C n_k)^{1/(1 + \eta_0)}$.
+**Theorem 13.** Let $`\gamma, \beta \in \mathbb{R}`$, let $`(\delta_a)_{a \ge 1}`$ be a sequence of nonnegative reals with $`\delta_a \to 0`$, and suppose
+
+```math
+A \;\subseteq\; \big\{a \in \mathbb{N} : \|\gamma a^2 - \beta\| \le \delta_a\big\}.
+```
+
+**1. (Rational $`\gamma \in \mathbb{Q} \setminus \mathbb{Z}`$):** Write $`\gamma = p/q`$ with $`\gcd(p, q) = 1`$ and $`q \ge 2`$. Then $`A`$ cannot satisfy even the $`L^1`$-Cesàro condition $`\lim_{X \to \infty} \frac{1}{X\log X}\sum_{n=1}^X |r_A(n) - c\log n| = 0`$ for any $`c > 0`$.
+
+**2. (Irrational $`\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})`$ — full Lebesgue measure and all badly approximable irrationals):** Let $`\gamma = [a_0; a_1, a_2, \dots]`$ have simple continued-fraction convergents $`p_k / q_k`$ ($`q_0 = 1 \le q_1 < q_2 < \dots`$, $`\gcd(p_k, q_k) = 1`$), and let $`\mathcal{E}_{\mathrm{dyad}} \subseteq \mathbb{R} \setminus \mathbb{Q}`$ be the set of irrationals that have infinitely many even convergent denominators $`q_k`$ and satisfy both $`v_2(q_k) \to \infty`$ and $`a_{k+1} \to \infty`$ along all even $`q_k`$.
+
+— *(a)* $`\mathcal{E}_{\mathrm{dyad}}`$ has **Lebesgue measure $`0`$**, and $`\mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})`$ contains all badly approximable irrationals (in particular all quadratic irrationals) as well as every irrational whose continued fraction contains the block $`(1, 1, 1)`$ infinitely often.
+
+— *(b)* For every $`\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})`$, there exist an explicit constant $`c_0(\gamma) > 0`$ and infinitely many odd integers $`n_k \to \infty`$ such that
+
+```math
+\big\|\gamma a^2 - \gamma(n_k - a)^2\big\| \;\ge\; c_0(\gamma) \qquad \forall a \in \{0, 1, \dots, n_k\}.
+```
+
+Consequently, for every $`\beta \in \mathbb{R}`$ and every $`\delta_a \to 0`$, choosing $`a_0 \ge 1`$ with $`\delta_a < \frac{1}{2} c_0(\gamma)`$ for all $`a \ge a_0`$ yields $`r_A(n_k) \le 2 a_0`$ for all $`k`$, so $`\liminf_{n \to \infty} r_A(n) < \infty`$ (ruling out Erdős Problem #66 and even $`r_A(n) \to \infty`$). Moreover, if $`\sup_{a \ge 1} \delta_a < \frac{1}{2} c_0(\gamma)`$ (even for fixed constant width $`\delta_a \equiv \delta > 0`$), then $`r_A(n_k) = 0`$ identically for infinitely many odd $`n_k`$.
+
+**3. (Unconditional all-irrational bulk-exclusion — zero exceptions on $`\gamma`$, including $`\mathcal{E}_{\mathrm{dyad}}`$):** For **every** irrational $`\gamma \in \mathbb{R} \setminus \mathbb{Q}`$, every $`\beta \in \mathbb{R}`$, and every $`\delta_a \to 0`$, there exist infinitely many odd integers $`n_k \to \infty`$ such that for every fixed $`\eta \in (0, \frac{1}{2})`$ and all sufficiently large $`k`$, $`A`$ has **zero** representations $`a + b = n_k`$ with $`a, b \in [\eta n_k, (1 - \eta) n_k]`$. If $`\delta_a \le C a^{-\eta_0}`$ ($`\eta_0 > 0`$), then for all sufficiently large $`k`$ every representation $`a + b = n_k`$ ($`a \le b`$) satisfies $`a \le (2 C n_k)^{1/(1 + \eta_0)}`$.
 
 ### Proof
 
-1. **Part (1) (Rational $\gamma = p/q$, $q \ge 2$):** Choose $a_0 \ge 1$ such that $\delta_a < \frac{1}{2q}$ for all $a \ge a_0$. Since distinct integer multiples of $1/q$ lie at distance at least $1/q > 2\delta_a$ on $\mathbb{R}/\mathbb{Z}$, for all $a \in A \cap [a_0, \infty)$ the residue $p a^2 \bmod q$ must equal a single fixed value $r_0 \in \mathbb{Z}/q\mathbb{Z}$. Because $\gcd(p, q) = 1$ and $q \ge 2$, we have $p \cdot 0^2 \equiv 0 \not\equiv p \equiv p \cdot 1^2 \pmod q$, so at least one of the residue classes $0 \pmod q$ or $1 \pmod q$ is completely absent from $A \cap [a_0, \infty)$. This contradicts the universal equidistribution modulo $q$ established in Theorem 11(2).
+**1. Part (1) (Rational $`\gamma = p/q`$, $`q \ge 2`$):** Choose $`a_0 \ge 1`$ such that $`\delta_a < \frac{1}{2q}`$ for all $`a \ge a_0`$. Since distinct integer multiples of $`1/q`$ lie at distance at least $`1/q > 2\delta_a`$ on $`\mathbb{R}/\mathbb{Z}`$, for all $`a \in A \cap [a_0, \infty)`$ the residue $`p a^2 \bmod q`$ must equal a single fixed value $`r_0 \in \mathbb{Z}/q\mathbb{Z}`$. Because $`\gcd(p, q) = 1`$ and $`q \ge 2`$, we have $`p \cdot 0^2 \equiv 0 \not\equiv p \equiv p \cdot 1^2 \pmod q`$, so at least one of the residue classes $`0 \pmod q`$ or $`1 \pmod q`$ is completely absent from $`A \cap [a_0, \infty)`$. This contradicts the universal equidistribution modulo $`q`$ established in Theorem 11(2).
 
-2. **Core algebraic factorization and continued-fraction identities:** For any integer $n \ge 1$ and any $a \in \{0, 1, \dots, n\}$,
-   $$\gamma a^2 - \gamma(n - a)^2 \;=\; (2a - n)\, n\gamma.$$
-   If $n$ is **odd** and $n\gamma = \frac{r}{2^s} + \varepsilon$ for some integer $s \ge 1$ and **odd** integer $r \in \mathbb{Z}$, then $(2a - n) r$ is odd for every $a \in \mathbb{Z}$, so $\left\|\frac{(2a - n)r}{2^s}\right\| \ge \frac{1}{2^s}$ and hence
-   $$\big\|\gamma a^2 - \gamma(n - a)^2\big\| \;\ge\; \frac{1}{2^s} - |2a - n|\,|\varepsilon| \;\ge\; \frac{1}{2^s} - n|\varepsilon| \qquad \forall a \in \{0, 1, \dots, n\}.$$
-   For $\gamma = [a_0; a_1, a_2, \dots] \in \mathbb{R} \setminus \mathbb{Q}$, let $\theta_k := q_k \gamma - p_k$ and $\alpha_{k+2} := [a_{k+2}; a_{k+3}, \dots] > a_{k+2} \ge 1$. For all $k \ge 1$, the standard continued-fraction identities give $\theta_k = (-1)^k |\theta_k|$ (alternating signs), $q_{k+1}|\theta_k| + q_k|\theta_{k+1}| = 1$, $|\theta_k| = \frac{\alpha_{k+2}}{\alpha_{k+2} q_{k+1} + q_k} < \frac{1}{q_{k+1}}$, and $|\theta_{k+1}| = \frac{1}{\alpha_{k+2} q_{k+1} + q_k}$. Note also that $\gcd(q_k, q_{k+1}) = 1$, so no two consecutive $q_k$ are even, and whenever $q_k$ is even, $p_k$ is odd.
+**2. Core algebraic factorization and continued-fraction identities:** For any integer $`n \ge 1`$ and any $`a \in \{0, 1, \dots, n\}`$,
 
-3. **Part (2)(b) (Exhaustive four-pattern dichotomy outside $\mathcal{E}_{\mathrm{dyad}}$):** Assume $\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})$. Exactly one of the following four patterns holds:
-   - *Pattern A (infinitely many $k \ge 1$ with $q_k \equiv 2 \pmod 4$):* Set $n_k := q_k / 2$ (odd, $n_k \to \infty$). Then $n_k \gamma = \frac{p_k}{2} + \frac{\theta_k}{2}$ with $p_k$ odd ($s = 1$) and $n_k |\varepsilon_k| = \frac{q_k |\theta_k|}{4} < \frac{q_k}{4 q_{k+1}} < \frac{1}{4}$, giving gap $c_0(\gamma) := \frac{1}{4}$.
-   - *Pattern B (only finitely many $q_k$ are even):* Pick $k_0 \ge 2$ so that $q_k$ is odd for all $k \ge k_0$. For every $k \ge k_0 + 1$, $q_{k+1} = a_{k+1} q_k + q_{k-1}$ has $q_{k-1}, q_k, q_{k+1}$ all odd, forcing $a_{k+1} \ge 2$ to be even; hence $q_{k+1} > 2 q_k$ ($\lambda_k := q_k/q_{k+1} < \frac{1}{2}$) and $\alpha_{k+2} > 2$. The two positive integers $\frac{q_{k+1} \pm q_k}{2}$ differ by the odd integer $q_k$, so there is a unique $\sigma \in \{+1, -1\}$ for which $n_k := \frac{q_{k+1} + \sigma q_k}{2} > \frac{q_k}{2}$ is odd. Since $p_{k+1} q_k - p_k q_{k+1} = \pm 1$ with $q_k, q_{k+1}$ odd, $p_{k+1} \not\equiv p_k \pmod 2$, so $r_k := p_{k+1} + \sigma p_k$ is odd ($s = 1$). Using opposite signs of $\theta_k, \theta_{k+1}$: for $\sigma = +1$, $n_k |\varepsilon_k| = \frac{1 + \lambda_k}{4} \frac{\alpha_{k+2} - 1}{\alpha_{k+2} + \lambda_k} < \frac{3}{8}$; for $\sigma = -1$, $n_k |\varepsilon_k| = \frac{1 - \lambda_k}{4} \frac{\alpha_{k+2} + 1}{\alpha_{k+2} + \lambda_k} < \frac{1}{4}(1 + \frac{1}{\alpha_{k+2}}) < \frac{3}{8}$. Thus $c_0(\gamma) := \frac{1}{8}$.
-   - *Pattern C1 (infinitely many $k \ge 1$ with $q_k = 2^{s_k} m_k$, $m_k$ odd, and $2 \le s_k \le S_0$):* Set $n_k := m_k = q_k / 2^{s_k} \ge q_k / 2^{S_0} \to \infty$ (odd). Then $n_k \gamma = \frac{p_k}{2^{s_k}} + \frac{\theta_k}{2^{s_k}}$ with $p_k$ odd and $n_k |\varepsilon_k| = \frac{q_k |\theta_k|}{4^{s_k}} < \frac{1}{4^{s_k}}$, giving gap $\frac{1}{2^{s_k}} - \frac{1}{4^{s_k}} \ge \frac{3}{4 \cdot 2^{S_0}} =: c_0(\gamma)$.
-   - *Pattern C2a (infinitely many $k \ge 1$ with $q_k \equiv 0 \pmod 4$ and $a_{k+1} \le M$):* Since $q_k/2$ is even and $q_{k+1}$ is odd, both $n_k^+ := q_{k+1} + \frac{q_k}{2}$ and $n_k^- := q_{k+1} - \frac{q_k}{2}$ are odd integers $\ge \frac{1}{2} q_{k+1} \to \infty$, with $n_k^\pm \gamma = p_{k+1} \pm \frac{p_k}{2} + \varepsilon_k^\pm$ ($p_k$ odd, $s = 1$). Putting $\lambda := \lambda_k = \frac{q_k}{q_{k+1}} \in (\frac{1}{M+1}, 1)$ (as $q_{k+1} = a_{k+1} q_k + q_{k-1} < (M+1) q_k$) and $\alpha := \alpha_{k+2} > 1$, the alternating signs of $\theta_k, \theta_{k+1}$ give
-     $$n_k^+ |\varepsilon_k^+| = \frac{1 + \lambda/2}{1 + \lambda/\alpha}\left|\frac{1}{2} - \frac{1}{\alpha}\right| =: f(\lambda, \alpha), \qquad n_k^- |\varepsilon_k^-| = \frac{1 - \lambda/2}{1 + \lambda/\alpha}\left(\frac{1}{2} + \frac{1}{\alpha}\right) =: g(\lambda, \alpha).$$
-     Set $t := 1/\alpha \in (0, 1)$:
-     - on $t \in [\frac{1}{2}, 1)$, $f(\lambda, \alpha) = (1 + \frac{\lambda}{2})\frac{t - 1/2}{1 + \lambda t}$ is strictly increasing in $t$, hence $< \frac{1 + \lambda/2}{2(1 + \lambda)} = \frac{1}{2} - \frac{\lambda}{4(1+\lambda)} \le \frac{1}{2} - \frac{\lambda^2}{8}$;
-     - on $t \in [\frac{\lambda}{4}, \frac{1}{2})$, $f(\lambda, \alpha) = (1 + \frac{\lambda}{2})\frac{1/2 - t}{1 + \lambda t}$ is strictly decreasing in $t$, hence $\le f(\lambda, 4/\lambda) = \frac{1}{2} - \frac{\lambda^2}{4 + \lambda^2} \le \frac{1}{2} - \frac{\lambda^2}{8}$;
-     - on $t \in (0, \frac{\lambda}{4})$, $g(\lambda, \alpha) = (1 - \frac{\lambda}{2})\frac{1/2 + t}{1 + \lambda t}$ is strictly increasing in $t$, hence $< g(\lambda, 4/\lambda) = \frac{1}{2} - \frac{\lambda^2}{4 + \lambda^2} \le \frac{1}{2} - \frac{\lambda^2}{8}$.
-     Thus choosing $n_k \in \{n_k^+, n_k^-\}$ to achieve $\min(f, g)$ gives $n_k |\varepsilon_k| \le \frac{1}{2} - \frac{\lambda_k^2}{8}$ and gap $c_0(\gamma) := \frac{1}{8(M+1)^2}$.
+```math
+\gamma a^2 - \gamma(n - a)^2 \;=\; (2a - n)\, n\gamma.
+```
 
-   In all four patterns, if $a, b \in A$ satisfy $a + b = n_k$, then $c_0(\gamma) \le \|\gamma a^2 - \gamma b^2\| \le \|\gamma a^2 - \beta\| + \|\gamma b^2 - \beta\| \le \delta_a + \delta_b$, which is impossible whenever $a, b \ge a_0$ (with $\delta_x < \frac{1}{2} c_0(\gamma)$ for all $x \ge a_0$). Hence every representation has $\min(a, b) < a_0$, giving $r_A(n_k) \le 2 a_0$ (and $r_A(n_k) = 0$ if $\sup_{a \ge 1} \delta_a < \frac{1}{2} c_0(\gamma)$).
+If $`n`$ is **odd** and $`n\gamma = \frac{r}{2^s} + \varepsilon`$ for some integer $`s \ge 1`$ and **odd** integer $`r \in \mathbb{Z}`$, then $`(2a - n) r`$ is odd for every $`a \in \mathbb{Z}`$, so $`\left\|\frac{(2a - n)r}{2^s}\right\| \ge \frac{1}{2^s}`$ and hence
 
-4. **Part (2)(a) (Lebesgue measure $0$ of $\mathcal{E}_{\mathrm{dyad}}$):** Every badly approximable $\gamma$ has bounded $a_k$, hence lies outside $\mathcal{E}_{\mathrm{dyad}}$. Whenever a block $(a_{3m+1}, a_{3m+2}, a_{3m+3}) = (1, 1, 1)$ occurs ($m \ge 1$), the three parity possibilities $(0, 1), (1, 0), (1, 1)$ for $(q_{3m-1}, q_{3m}) \bmod 2$ evolve via $q_{j+1} = q_j + q_{j-1}$ to $(0, 1, 1, 0)$, $(1, 0, 1, 1)$, and $(1, 1, 0, 1)$ for $(q_{3m-1}, q_{3m}, q_{3m+1}, q_{3m+2}) \bmod 2$, so in every case at least one $q_j \in \{q_{3m}, q_{3m+1}, q_{3m+2}\}$ is even with $a_{j+1} = 1$. Thus any $\gamma \in \mathcal{E}_{\mathrm{dyad}}$ contains $(1, 1, 1)$ at most finitely many times. For any continued-fraction cylinder $I(a_1, \dots, a_n)$ ($n \ge 1$), putting $r := q_{n-1}/q_n \in (0, 1]$ gives $q_{n+3} = (3 + 2r)q_n$ and $q_{n+3} + q_{n+2} = (5 + 3r)q_n$, so
-   $$\frac{|I(a_1, \dots, a_n, 1, 1, 1)|}{|I(a_1, \dots, a_n)|} \;=\; \frac{q_n(q_n + q_{n-1})}{q_{n+3}(q_{n+3} + q_{n+2})} \;=\; \frac{1 + r}{(3 + 2r)(5 + 3r)} \;\ge\; \frac{1}{20}.$$
-   By induction over $M$ disjoint triples, the set of $\gamma \in (0, 1) \setminus \mathbb{Q}$ avoiding $(a_{3m+1}, a_{3m+2}, a_{3m+3}) = (1, 1, 1)$ for all $m \ge m_0$ has Lebesgue measure $\le \lim_{M\to\infty} (19/20)^M = 0$. Taking the countable union over $m_0 \ge 1$ and integer translates proves $\mathcal{E}_{\mathrm{dyad}}$ has Lebesgue measure $0$.
+```math
+\big\|\gamma a^2 - \gamma(n - a)^2\big\| \;\ge\; \frac{1}{2^s} - |2a - n|\,|\varepsilon| \;\ge\; \frac{1}{2^s} - n|\varepsilon| \qquad \forall a \in \{0, 1, \dots, n\}.
+```
 
-5. **Part (3) (All irrationals, including $\mathcal{E}_{\mathrm{dyad}}$):** If $\gamma \notin \mathcal{E}_{\mathrm{dyad}}$, Part (2)(b) already excludes all representations with $a, b \ge a_0$. If $\gamma \in \mathcal{E}_{\mathrm{dyad}}$, then $q_k \equiv 0 \pmod 4$ occurs infinitely often; selecting $n_k \in \{n_k^+, n_k^-\}$ as in Pattern C2a yields infinitely many odd $n_k \ge \frac{1}{2} q_{k+1} \to \infty$ with $s = 1$ and $n_k |\varepsilon_k| \le \frac{1}{2} - \frac{\lambda_k^2}{8} < \frac{1}{2}$. Therefore, for every $a \in \{1, \dots, n_k - 1\}$,
-   $$\big\|\gamma a^2 - \gamma(n_k - a)^2\big\| \;\ge\; \frac{1}{2} - |2a - n_k|\,|\varepsilon_k| \;>\; \frac{1}{2} - \frac{|2a - n_k|}{2 n_k} \;=\; \frac{\min(a,\; n_k - a)}{n_k}.$$
-   If $a, b \in A$ satisfy $a + b = n_k$ with $a \le b$, then $\frac{a}{n_k} < \delta_a + \delta_b$. For any fixed $\eta \in (0, \frac{1}{2})$, $a \in [\eta n_k, n_k/2]$ forces $\eta \le \delta_a + \delta_b \to 0$, impossible for large $k$. If $\delta_x \le C x^{-\eta_0}$, then $\frac{a}{n_k} < \delta_a + \delta_b \le 2 C a^{-\eta_0}$, giving $a \le (2 C n_k)^{1/(1 + \eta_0)}$. (All inequalities and patterns A, B, C1, C2a are verified directly in `verify_theorem13_quadratic_bohr.py`.) $\blacksquare$
+For $`\gamma = [a_0; a_1, a_2, \dots] \in \mathbb{R} \setminus \mathbb{Q}`$, let $`\theta_k := q_k \gamma - p_k`$ and $`\alpha_{k+2} := [a_{k+2}; a_{k+3}, \dots] > a_{k+2} \ge 1`$. For all $`k \ge 1`$, the standard continued-fraction identities give $`\theta_k = (-1)^k |\theta_k|`$ (alternating signs), $`q_{k+1}|\theta_k| + q_k|\theta_{k+1}| = 1`$, $`|\theta_k| = \frac{\alpha_{k+2}}{\alpha_{k+2} q_{k+1} + q_k} < \frac{1}{q_{k+1}}`$, and $`|\theta_{k+1}| = \frac{1}{\alpha_{k+2} q_{k+1} + q_k}`$. Note also that $`\gcd(q_k, q_{k+1}) = 1`$, so no two consecutive $`q_k`$ are even, and whenever $`q_k`$ is even, $`p_k`$ is odd.
+
+**3. Part (2)(b) (Exhaustive four-pattern dichotomy outside $`\mathcal{E}_{\mathrm{dyad}}`$):** Assume $`\gamma \in \mathbb{R} \setminus (\mathbb{Q} \cup \mathcal{E}_{\mathrm{dyad}})`$. Exactly one of the following four patterns holds:
+
+— *Pattern A (infinitely many $`k \ge 1`$ with $`q_k \equiv 2 \pmod 4`$):* Set $`n_k := q_k / 2`$ (odd, $`n_k \to \infty`$). Then $`n_k \gamma = \frac{p_k}{2} + \frac{\theta_k}{2}`$ with $`p_k`$ odd ($`s = 1`$) and $`n_k |\varepsilon_k| = \frac{q_k |\theta_k|}{4} < \frac{q_k}{4 q_{k+1}} < \frac{1}{4}`$, giving gap $`c_0(\gamma) := \frac{1}{4}`$.
+
+— *Pattern B (only finitely many $`q_k`$ are even):* Pick $`k_0 \ge 2`$ so that $`q_k`$ is odd for all $`k \ge k_0`$. For every $`k \ge k_0 + 1`$, $`q_{k+1} = a_{k+1} q_k + q_{k-1}`$ has $`q_{k-1}, q_k, q_{k+1}`$ all odd, forcing $`a_{k+1} \ge 2`$ to be even; hence $`q_{k+1} > 2 q_k`$ ($`\lambda_k := q_k/q_{k+1} < \frac{1}{2}`$) and $`\alpha_{k+2} > 2`$. The two positive integers $`\frac{q_{k+1} \pm q_k}{2}`$ differ by the odd integer $`q_k`$, so there is a unique $`\sigma \in \{+1, -1\}`$ for which $`n_k := \frac{q_{k+1} + \sigma q_k}{2} > \frac{q_k}{2}`$ is odd. Since $`p_{k+1} q_k - p_k q_{k+1} = \pm 1`$ with $`q_k, q_{k+1}`$ odd, $`p_{k+1} \not\equiv p_k \pmod 2`$, so $`r_k := p_{k+1} + \sigma p_k`$ is odd ($`s = 1`$). Using opposite signs of $`\theta_k, \theta_{k+1}`$: for $`\sigma = +1`$, $`n_k |\varepsilon_k| = \frac{1 + \lambda_k}{4} \frac{\alpha_{k+2} - 1}{\alpha_{k+2} + \lambda_k} < \frac{3}{8}`$; for $`\sigma = -1`$, $`n_k |\varepsilon_k| = \frac{1 - \lambda_k}{4} \frac{\alpha_{k+2} + 1}{\alpha_{k+2} + \lambda_k} < \frac{1}{4}(1 + \frac{1}{\alpha_{k+2}}) < \frac{3}{8}`$. Thus $`c_0(\gamma) := \frac{1}{8}`$.
+
+— *Pattern C1 (infinitely many $`k \ge 1`$ with $`q_k = 2^{s_k} m_k`$, $`m_k`$ odd, and $`2 \le s_k \le S_0`$):* Set $`n_k := m_k = q_k / 2^{s_k} \ge q_k / 2^{S_0} \to \infty`$ (odd). Then $`n_k \gamma = \frac{p_k}{2^{s_k}} + \frac{\theta_k}{2^{s_k}}`$ with $`p_k`$ odd and $`n_k |\varepsilon_k| = \frac{q_k |\theta_k|}{4^{s_k}} < \frac{1}{4^{s_k}}`$, giving gap $`\frac{1}{2^{s_k}} - \frac{1}{4^{s_k}} \ge \frac{3}{4 \cdot 2^{S_0}} =: c_0(\gamma)`$.
+
+— *Pattern C2a (infinitely many $`k \ge 1`$ with $`q_k \equiv 0 \pmod 4`$ and $`a_{k+1} \le M`$):* Since $`q_k/2`$ is even and $`q_{k+1}`$ is odd, both $`n_k^+ := q_{k+1} + \frac{q_k}{2}`$ and $`n_k^- := q_{k+1} - \frac{q_k}{2}`$ are odd integers $`\ge \frac{1}{2} q_{k+1} \to \infty`$, with $`n_k^\pm \gamma = p_{k+1} \pm \frac{p_k}{2} + \varepsilon_k^\pm`$ ($`p_k`$ odd, $`s = 1`$). Putting $`\lambda := \lambda_k = \frac{q_k}{q_{k+1}} \in (\frac{1}{M+1}, 1)`$ (as $`q_{k+1} = a_{k+1} q_k + q_{k-1} < (M+1) q_k`$) and $`\alpha := \alpha_{k+2} > 1`$, the alternating signs of $`\theta_k, \theta_{k+1}`$ give
+
+```math
+n_k^+ |\varepsilon_k^+| = \frac{1 + \lambda/2}{1 + \lambda/\alpha}\left|\frac{1}{2} - \frac{1}{\alpha}\right| =: f(\lambda, \alpha), \qquad n_k^- |\varepsilon_k^-| = \frac{1 - \lambda/2}{1 + \lambda/\alpha}\left(\frac{1}{2} + \frac{1}{\alpha}\right) =: g(\lambda, \alpha).
+```
+
+Set $`t := 1/\alpha \in (0, 1)`$:
+
+— on $`t \in [\frac{1}{2}, 1)`$, $`f(\lambda, \alpha) = (1 + \frac{\lambda}{2})\frac{t - 1/2}{1 + \lambda t}`$ is strictly increasing in $`t`$, hence $`< \frac{1 + \lambda/2}{2(1 + \lambda)} = \frac{1}{2} - \frac{\lambda}{4(1+\lambda)} \le \frac{1}{2} - \frac{\lambda^2}{8}`$;
+
+— on $`t \in [\frac{\lambda}{4}, \frac{1}{2})`$, $`f(\lambda, \alpha) = (1 + \frac{\lambda}{2})\frac{1/2 - t}{1 + \lambda t}`$ is strictly decreasing in $`t`$, hence $`\le f(\lambda, 4/\lambda) = \frac{1}{2} - \frac{\lambda^2}{4 + \lambda^2} \le \frac{1}{2} - \frac{\lambda^2}{8}`$;
+
+— on $`t \in (0, \frac{\lambda}{4})`$, $`g(\lambda, \alpha) = (1 - \frac{\lambda}{2})\frac{1/2 + t}{1 + \lambda t}`$ is strictly increasing in $`t`$, hence $`< g(\lambda, 4/\lambda) = \frac{1}{2} - \frac{\lambda^2}{4 + \lambda^2} \le \frac{1}{2} - \frac{\lambda^2}{8}`$.
+Thus choosing $`n_k \in \{n_k^+, n_k^-\}`$ to achieve $`\min(f, g)`$ gives $`n_k |\varepsilon_k| \le \frac{1}{2} - \frac{\lambda_k^2}{8}`$ and gap $`c_0(\gamma) := \frac{1}{8(M+1)^2}`$.
+
+In all four patterns, if $`a, b \in A`$ satisfy $`a + b = n_k`$, then $`c_0(\gamma) \le \|\gamma a^2 - \gamma b^2\| \le \|\gamma a^2 - \beta\| + \|\gamma b^2 - \beta\| \le \delta_a + \delta_b`$, which is impossible whenever $`a, b \ge a_0`$ (with $`\delta_x < \frac{1}{2} c_0(\gamma)`$ for all $`x \ge a_0`$). Hence every representation has $`\min(a, b) < a_0`$, giving $`r_A(n_k) \le 2 a_0`$ (and $`r_A(n_k) = 0`$ if $`\sup_{a \ge 1} \delta_a < \frac{1}{2} c_0(\gamma)`$).
+
+**4. Part (2)(a) (Lebesgue measure $`0`$ of $`\mathcal{E}_{\mathrm{dyad}}`$):** Every badly approximable $`\gamma`$ has bounded $`a_k`$, hence lies outside $`\mathcal{E}_{\mathrm{dyad}}`$. Whenever a block $`(a_{3m+1}, a_{3m+2}, a_{3m+3}) = (1, 1, 1)`$ occurs ($`m \ge 1`$), the three parity possibilities $`(0, 1), (1, 0), (1, 1)`$ for $`(q_{3m-1}, q_{3m}) \bmod 2`$ evolve via $`q_{j+1} = q_j + q_{j-1}`$ to $`(0, 1, 1, 0)`$, $`(1, 0, 1, 1)`$, and $`(1, 1, 0, 1)`$ for $`(q_{3m-1}, q_{3m}, q_{3m+1}, q_{3m+2}) \bmod 2`$, so in every case at least one $`q_j \in \{q_{3m}, q_{3m+1}, q_{3m+2}\}`$ is even with $`a_{j+1} = 1`$. Thus any $`\gamma \in \mathcal{E}_{\mathrm{dyad}}`$ contains $`(1, 1, 1)`$ at most finitely many times. For any continued-fraction cylinder $`I(a_1, \dots, a_n)`$ ($`n \ge 1`$), putting $`r := q_{n-1}/q_n \in (0, 1]`$ gives $`q_{n+3} = (3 + 2r)q_n`$ and $`q_{n+3} + q_{n+2} = (5 + 3r)q_n`$, so
+
+```math
+\frac{|I(a_1, \dots, a_n, 1, 1, 1)|}{|I(a_1, \dots, a_n)|} \;=\; \frac{q_n(q_n + q_{n-1})}{q_{n+3}(q_{n+3} + q_{n+2})} \;=\; \frac{1 + r}{(3 + 2r)(5 + 3r)} \;\ge\; \frac{1}{20}.
+```
+
+By induction over $`M`$ disjoint triples, the set of $`\gamma \in (0, 1) \setminus \mathbb{Q}`$ avoiding $`(a_{3m+1}, a_{3m+2}, a_{3m+3}) = (1, 1, 1)`$ for all $`m \ge m_0`$ has Lebesgue measure $`\le \lim_{M\to\infty} (19/20)^M = 0`$. Taking the countable union over $`m_0 \ge 1`$ and integer translates proves $`\mathcal{E}_{\mathrm{dyad}}`$ has Lebesgue measure $`0`$.
+
+**5. Part (3) (All irrationals, including $`\mathcal{E}_{\mathrm{dyad}}`$):** If $`\gamma \notin \mathcal{E}_{\mathrm{dyad}}`$, Part (2)(b) already excludes all representations with $`a, b \ge a_0`$. If $`\gamma \in \mathcal{E}_{\mathrm{dyad}}`$, then $`q_k \equiv 0 \pmod 4`$ occurs infinitely often; selecting $`n_k \in \{n_k^+, n_k^-\}`$ as in Pattern C2a yields infinitely many odd $`n_k \ge \frac{1}{2} q_{k+1} \to \infty`$ with $`s = 1`$ and $`n_k |\varepsilon_k| \le \frac{1}{2} - \frac{\lambda_k^2}{8} < \frac{1}{2}`$. Therefore, for every $`a \in \{1, \dots, n_k - 1\}`$,
+
+```math
+\big\|\gamma a^2 - \gamma(n_k - a)^2\big\| \;\ge\; \frac{1}{2} - |2a - n_k|\,|\varepsilon_k| \;>\; \frac{1}{2} - \frac{|2a - n_k|}{2 n_k} \;=\; \frac{\min(a,\; n_k - a)}{n_k}.
+```
+
+If $`a, b \in A`$ satisfy $`a + b = n_k`$ with $`a \le b`$, then $`\frac{a}{n_k} < \delta_a + \delta_b`$. For any fixed $`\eta \in (0, \frac{1}{2})`$, $`a \in [\eta n_k, n_k/2]`$ forces $`\eta \le \delta_a + \delta_b \to 0`$, impossible for large $`k`$. If $`\delta_x \le C x^{-\eta_0}`$, then $`\frac{a}{n_k} < \delta_a + \delta_b \le 2 C a^{-\eta_0}`$, giving $`a \le (2 C n_k)^{1/(1 + \eta_0)}`$. (All inequalities and patterns A, B, C1, C2a are verified directly in `verify_theorem13_quadratic_bohr.py`.) $`\blacksquare`$
 
 ---
 
 ## Theorem 14 (Quantitative Beurling–Selberg Short-Interval Equidistribution, Maximum-Gap Bound, and Global Counting-Function Asymptotic)
 
-Using **nonnegativity** $1_A \ge 0$ (which separates $1_A$ from the signed/complex chirps of Theorems 12 and 12B) together with the Beurling–Selberg bandlimited majorant/minorant kernels (which completely eliminate the minor-arc integral $|\theta| > \theta_*$), we convert any Abelian $L^2$ error bound on $e(n) = r_A(n) - c \log n$ into sharp quantitative bounds on the short-interval counts $|A \cap [a, b]|$, the maximum zero-gap length in $[X/2, 2X]$, and the global counting function $A(X) = |A \cap [0, X]|$ — exponentially outperforming real Tauberian remainder theorems (Freud–Korevaar's $O(1/\log(1/\varepsilon_X))$) and quantitatively sharpening Karamata's qualitative $a_{k+1} - a_k = o(a_k)$.
+Using **nonnegativity** $`1_A \ge 0`$ (which separates $`1_A`$ from the signed/complex chirps of Theorems 12 and 12B) together with the Beurling–Selberg bandlimited majorant/minorant kernels (which completely eliminate the minor-arc integral $`|\theta| > \theta_*`$), we convert any Abelian $`L^2`$ error bound on $`e(n) = r_A(n) - c \log n`$ into sharp quantitative bounds on the short-interval counts $`|A \cap [a, b]|`$, the maximum zero-gap length in $`[X/2, 2X]`$, and the global counting function $`A(X) = |A \cap [0, X]|`$ — exponentially outperforming real Tauberian remainder theorems (Freud–Korevaar's $`O(1/\log(1/\varepsilon_X))`$) and quantitatively sharpening Karamata's qualitative $`a_{k+1} - a_k = o(a_k)`$.
 
-**Theorem 14.** Let $A \subseteq \mathbb{N}$ and $c > 0$, with $e(0) := r_A(0) \in \{0, 1\}$, $e(n) := (1_A * 1_A)(n) - c \log n$ ($n \ge 1$), and smooth reference density $\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}$ ($a \ge 2$, $\rho_0 = \rho_1 = 0$). For $X \ge 10$, define the Abelian $L^2$ relative error
-$$\eta(X) \;:=\; \left(\frac{1}{c^2 X (\log X)^2} \sum_{n=0}^{\infty} e(n)^2 e^{-2n/X}\right)^{1/2}, \qquad \eta^*(X) \;:=\; \max\big(\eta(X),\; \eta(\tfrac{4}{3} X)\big), \qquad \tilde{\eta}(X) \;:=\; \max\!\left(\eta^*(X),\; \frac{1}{\sqrt{c \log X}}\right).$$
-There exist constants $X_0(c), C_1(c), C_*(c), C_{\mathrm{gap}}(c) > 0$ depending only on $c$ such that whenever $X \ge X_0(c)$ and $\tilde{\eta}(X) \le \frac{1}{144}$, setting $\theta_* := \min\!\left(\frac{1}{144\,\tilde{\eta}(X) X},\; \frac{c\log X}{48 C_1 X},\; X^{-1/2}\right)$:
-1. **(Quantitative Short-Interval Equidistribution):** For **every** interval $[a, b] \subseteq [X/2, 2X]$ of length $L = b - a > 0$,
-   $$\left|\;|A \cap [a, b]| - \sum_{a \le t \le b} \rho_t\;\right| \;\le\; C_*(c)\,\tilde{\eta}(X)\sqrt{1 + \log_+(L\theta_*)}\,\sqrt{c X \log X},$$
-   where $\log_+(u) := \max(0, \log u) \le \log\min(\tilde{\eta}(X)^{-1}, \log X) + O_c(1)$.
-2. **(Sharp Maximum-Gap Bound — zero $\log\log X$ loss):** Every gap $(a, b] \subseteq [X/2, 2X]$ with $A \cap (a, b] = \emptyset$ has length
-   $$b - a \;\le\; C_{\mathrm{gap}}(c)\,\tilde{\eta}(X)\,X.$$
-   In particular, if $A$ has finite Parseval ratio $\Gamma = \limsup_{X\to\infty} \frac{2}{c X \log X}\sum_{n=0}^\infty e(n)^2 e^{-2n/X} < \infty$ (which includes every set satisfying Handoff §7b, $|e(n)| \le K\sqrt{c\log n}$, as well as Erdős's 1956 random set $A_{\mathrm{rand}}$), then for all large $X$, every gap $(a, b] \subseteq [X/2, 2X]$ satisfies
-   $$b - a \;\ll_c\; \frac{\sqrt{\Gamma} + 1}{\sqrt{c \log X}}\, X.$$
-3. **(Quantitative Global Counting Function $A(X) = |A \cap [0, X]|$):** If $\bar{\eta}(X) := \sup_{u \in [X^{1/2}, 2X]} \max\!\big(\eta(u), (c\log u)^{-1/2}\big) \le \frac{1}{144}$ for $X \ge X_0(c)^2$, then
-   $$\left|A(X) - \frac{2}{\sqrt{\pi}}\sqrt{c X \log X}\right| \;\ll_c\; \bar{\eta}(X)\sqrt{1 + \log\!\left(\frac{1}{\bar{\eta}(X)}\right)}\,\sqrt{c X \log X}.$$
-   In particular, for **every** $A \subseteq \mathbb{N}$ with $\Gamma < \infty$ (including Handoff §7b and $A_{\mathrm{rand}}$),
-   $$\left|A(X) - \frac{2}{\sqrt{\pi}}\sqrt{c X \log X}\right| \;\ll_c\; (\sqrt{\Gamma} + 1)\sqrt{X \log\log X}.$$
+**Theorem 14.** Let $`A \subseteq \mathbb{N}`$ and $`c > 0`$, with $`e(0) := r_A(0) \in \{0, 1\}`$, $`e(n) := (1_A * 1_A)(n) - c \log n`$ ($`n \ge 1`$), and smooth reference density $`\rho_a := \sqrt{\frac{c \log(4a)}{\pi a}}`$ ($`a \ge 2`$, $`\rho_0 = \rho_1 = 0`$). For $`X \ge 10`$, define the Abelian $`L^2`$ relative error
+
+```math
+\eta(X) \;:=\; \left(\frac{1}{c^2 X (\log X)^2} \sum_{n=0}^{\infty} e(n)^2 e^{-2n/X}\right)^{1/2}, \qquad \eta^*(X) \;:=\; \max\big(\eta(X),\; \eta(\tfrac{4}{3} X)\big), \qquad \tilde{\eta}(X) \;:=\; \max\!\left(\eta^*(X),\; \frac{1}{\sqrt{c \log X}}\right).
+```
+
+There exist constants $`X_0(c), C_1(c), C_*(c), C_{\mathrm{gap}}(c) > 0`$ depending only on $`c`$ such that whenever $`X \ge X_0(c)`$ and $`\tilde{\eta}(X) \le \frac{1}{144}`$, setting $`\theta_* := \min\!\left(\frac{1}{144\,\tilde{\eta}(X) X},\; \frac{c\log X}{48 C_1 X},\; X^{-1/2}\right)`$:
+
+**1. (Quantitative Short-Interval Equidistribution):** For **every** interval $`[a, b] \subseteq [X/2, 2X]`$ of length $`L = b - a > 0`$,
+
+```math
+\left|\;|A \cap [a, b]| - \sum_{a \le t \le b} \rho_t\;\right| \;\le\; C_*(c)\,\tilde{\eta}(X)\sqrt{1 + \log_+(L\theta_*)}\,\sqrt{c X \log X},
+```
+
+where $`\log_+(u) := \max(0, \log u) \le \log\min(\tilde{\eta}(X)^{-1}, \log X) + O_c(1)`$.
+
+**2. (Sharp Maximum-Gap Bound — zero $`\log\log X`$ loss):** Every gap $`(a, b] \subseteq [X/2, 2X]`$ with $`A \cap (a, b] = \emptyset`$ has length
+
+```math
+b - a \;\le\; C_{\mathrm{gap}}(c)\,\tilde{\eta}(X)\,X.
+```
+
+In particular, if $`A`$ has finite Parseval ratio $`\Gamma = \limsup_{X\to\infty} \frac{2}{c X \log X}\sum_{n=0}^\infty e(n)^2 e^{-2n/X} < \infty`$ (which includes every set satisfying Handoff §7b, $`|e(n)| \le K\sqrt{c\log n}`$, as well as Erdős's 1956 random set $`A_{\mathrm{rand}}`$), then for all large $`X`$, every gap $`(a, b] \subseteq [X/2, 2X]`$ satisfies
+
+```math
+b - a \;\ll_c\; \frac{\sqrt{\Gamma} + 1}{\sqrt{c \log X}}\, X.
+```
+
+**3. (Quantitative Global Counting Function $`A(X) = |A \cap [0, X]|`$):** If $`\bar{\eta}(X) := \sup_{u \in [X^{1/2}, 2X]} \max\!\big(\eta(u), (c\log u)^{-1/2}\big) \le \frac{1}{144}`$ for $`X \ge X_0(c)^2`$, then
+
+```math
+\left|A(X) - \frac{2}{\sqrt{\pi}}\sqrt{c X \log X}\right| \;\ll_c\; \bar{\eta}(X)\sqrt{1 + \log\!\left(\frac{1}{\bar{\eta}(X)}\right)}\,\sqrt{c X \log X}.
+```
+
+In particular, for **every** $`A \subseteq \mathbb{N}`$ with $`\Gamma < \infty`$ (including Handoff §7b and $`A_{\mathrm{rand}}`$),
+
+```math
+\left|A(X) - \frac{2}{\sqrt{\pi}}\sqrt{c X \log X}\right| \;\ll_c\; (\sqrt{\Gamma} + 1)\sqrt{X \log\log X}.
+```
 
 ### Proof
 
-Fix $X \ge X_0(c)$ and $r := e^{-1/X}$. Write $F(z) = \sum_{a=0}^\infty 1_A(a) z^a$, $\Phi(z) = \sum_{a=0}^\infty \rho_a z^a$, $D(z) := F(z) - \Phi(z)$, $M(z) := \sum_{n=1}^\infty (c \log n) z^n$, $E(z) := \sum_{n=0}^\infty e(n) z^n$, and $R(z) := M(z) - \Phi(z)^2 = \sum_{n=0}^\infty \delta_n z^n$, so $F(z)^2 - \Phi(z)^2 = E(z) + R(z)$.
+Fix $`X \ge X_0(c)`$ and $`r := e^{-1/X}`$. Write $`F(z) = \sum_{a=0}^\infty 1_A(a) z^a`$, $`\Phi(z) = \sum_{a=0}^\infty \rho_a z^a`$, $`D(z) := F(z) - \Phi(z)`$, $`M(z) := \sum_{n=1}^\infty (c \log n) z^n`$, $`E(z) := \sum_{n=0}^\infty e(n) z^n`$, and $`R(z) := M(z) - \Phi(z)^2 = \sum_{n=0}^\infty \delta_n z^n`$, so $`F(z)^2 - \Phi(z)^2 = E(z) + R(z)`$.
 
-1. **Major-arc lower bounds on $|M(r e^{i\theta})|$ and $|\Phi(r e^{i\theta})|^2$:**
-   - By Theorem 12 (Part 1), $|\delta_n| = |c \log n - (\rho * \rho)(n)| \le C_0(c)$ for all $n \ge 1$ ($\delta_0 = 0$), so $|R(r e^{i\theta})| \le \frac{C_0(c)}{1 - e^{-1/X}} \le 2 C_0(c) X =: C_1 X$ uniformly for all $\theta \in [-\pi, \pi]$.
-   - Summation by parts gives $(1 - z) M(z) = c \sum_{n=1}^\infty \log(1 + \frac{1}{n}) z^{n+1}$ identically on $|z| < 1$. Since $0 \le \frac{1}{n} - \log(1 + \frac{1}{n}) \le \frac{1}{2 n^2}$ for all $n \ge 1$, comparing with $-c z \log(1 - z) = c \sum_{n=1}^\infty \frac{z^{n+1}}{n}$ yields
-     $$\left|(1 - z) M(z) - c z \log\!\left(\frac{1}{1 - z}\right)\right| \;\le\; c \sum_{n=1}^{\infty} \frac{|z|^{n+1}}{2 n^2} \;<\; \frac{\pi^2}{12} c \;<\; c \qquad \forall |z| < 1.$$
-   - For $z = e^{-1/X + i\theta}$ ($X \ge 10$, $|\theta| \le \pi$), $|1 - z| \le (1 - e^{-1/X}) + |1 - e^{i\theta}| \le X^{-1} + |\theta|$, and $|1 - z|^2 = (1 - r)^2 + 4 r \sin^2(\theta/2) \ge \frac{1}{4 X^2} + \frac{2 \theta^2}{\pi^2} \ge \frac{1}{9}(X^{-1} + |\theta|)^2$, so $\frac{1}{3}(|\theta| + X^{-1}) \le |1 - z| \le |\theta| + X^{-1}$.
-   - For $|\theta| \le X^{-1/2}$ and $X \ge X_0(c)$ (chosen with $X_0 \ge e^{12}$ and $\log X_0 \ge 48 C_1 / c$), $\operatorname{Re}\log\frac{1}{1-z} = \log\frac{1}{|1-z|} \ge \frac{1}{2}\log X - \frac{1}{2}$, so $|(1 - z) M(z)| \ge \frac{c}{4}\log X$ and hence $|M(r e^{i\theta})| \ge \frac{c\log X}{4(|\theta| + X^{-1})}$.
-   - Whenever $|\theta| \le \theta_*$, we have $X^{-1} \le \theta_*$ (as $\tilde{\eta}(X) \le \frac{1}{144}$ and $\log X \ge 48 C_1 / c$), so $|\theta| + X^{-1} \le 2\theta_* \le \frac{c\log X}{24 C_1 X}$, giving $C_1 X \le \frac{c\log X}{24(|\theta| + X^{-1})}$ and hence
-     $$|\Phi(r e^{i\theta})|^2 \;\ge\; |M(r e^{i\theta})| - |R(r e^{i\theta})| \;\ge\; \frac{c\log X}{6(|\theta| + X^{-1})} \qquad \forall |\theta| \le \theta_*.$$
+**1. Major-arc lower bounds on $`|M(r e^{i\theta})|`$ and $`|\Phi(r e^{i\theta})|^2`$:**
 
-2. **Pointwise square-root linearization on $|\theta| \le \theta_*$:**
-   By Cauchy–Schwarz,
-   $$|E(r e^{i\theta})| \;\le\; \sum_{n=0}^{\infty} |e(n)| e^{-n/X} \;\le\; \left(\sum_{n=0}^{\infty} e(n)^2 e^{-3n/(2X)}\right)^{1/2} \left(\sum_{n=0}^{\infty} e^{-n/(2X)}\right)^{1/2} \;\le\; 3\,\eta^*(X)\,c X \log X$$
-   (using $\sqrt{3}\sqrt{4/3} = 2$ and $\log(\frac{4}{3}X) \le \frac{3}{2}\log X$). Since $|\theta| + X^{-1} \le 2\theta_* \le \frac{1}{72\,\tilde{\eta}(X) X}$ on $[-\theta_*, \theta_*]$, we get $|E(r e^{i\theta})| \le \frac{c\log X}{24(|\theta| + X^{-1})}$, and combining with $|R(r e^{i\theta})| \le \frac{c\log X}{24(|\theta| + X^{-1})}$ yields
-   $$\big|E(r e^{i\theta}) + R(r e^{i\theta})\big| \;\le\; \frac{c\log X}{12(|\theta| + X^{-1})} \;\le\; \frac{1}{2}|\Phi(r e^{i\theta})|^2 \qquad \forall |\theta| \le \theta_*.$$
-   The continuous ratio $w(\theta) := F(r e^{i\theta}) / \Phi(r e^{i\theta})$ on $[-\theta_*, \theta_*]$ satisfies $w(0) = F(r)/\Phi(r) > 0$ and $|w(\theta)^2 - 1| \le \frac{1}{2}$. Since $\{u \in \mathbb{C} : |u^2 - 1| \le \frac{1}{2}\}$ splits into two disjoint connected components in $\{\operatorname{Re}(u) > \frac{1}{2}\}$ and $\{\operatorname{Re}(u) < -\frac{1}{2}\}$, continuity forces $\operatorname{Re}(w(\theta)) > \frac{1}{2}$ and hence $|F(r e^{i\theta}) + \Phi(r e^{i\theta})| = |w(\theta) + 1|\,|\Phi(r e^{i\theta})| \ge \frac{3}{2}|\Phi(r e^{i\theta})|$ for all $|\theta| \le \theta_*$. Consequently,
-   $$|D(r e^{i\theta})| \;=\; \frac{|E(r e^{i\theta}) + R(r e^{i\theta})|}{|F(r e^{i\theta}) + \Phi(r e^{i\theta})|} \;\le\; \frac{2\sqrt{6}}{3}\sqrt{\frac{|\theta| + X^{-1}}{c \log X}}\Big(|E(r e^{i\theta})| + C_1 X\Big) \qquad \forall |\theta| \le \theta_*.$$
+— By Theorem 12 (Part 1), $`|\delta_n| = |c \log n - (\rho * \rho)(n)| \le C_0(c)`$ for all $`n \ge 1`$ ($`\delta_0 = 0`$), so $`|R(r e^{i\theta})| \le \frac{C_0(c)}{1 - e^{-1/X}} \le 2 C_0(c) X =: C_1 X`$ uniformly for all $`\theta \in [-\pi, \pi]`$.
 
-3. **Beurling–Selberg bandlimited majorant/minorant and exact Fourier inversion:**
-   Let $B(x) := (\frac{\sin\pi x}{\pi})^2 [\sum_{n=0}^\infty \frac{1}{(x-n)^2} - \sum_{n=1}^\infty \frac{1}{(x+n)^2} + \frac{2}{x}]$ be Beurling's majorant of $\operatorname{sgn}(x)$ (Vaaler 1985, Theorems 18–19). Using Euler's identity $(\frac{\sin\pi x}{\pi})^2 \sum_{n\in\mathbb{Z}} (x-n)^{-2} = 1$ and the integral comparison $\frac{1}{x+1} \le \sum_{n=1}^\infty (x+n)^{-2} \le \frac{1}{x}$ ($x > 0$), we obtain directly
-   $$0 \;\le\; B(x) - \operatorname{sgn}(x) \;\le\; \min\!\left(2,\; \frac{2}{\pi^2 x^2}\right) \qquad \forall x \in \mathbb{R}.$$
-   For any interval $[a, b] \subseteq [X/2, 2X]$ of length $L = b - a > 0$, set $\delta := \frac{\theta_*}{2\pi}$ and define Selberg's majorant and minorant
-   $$w_+(t) := \frac{1}{2}\big(B(\delta(t - a)) + B(\delta(b - t))\big), \qquad w_-(t) := -\frac{1}{2}\big(B(\delta(a - t)) + B(\delta(t - b))\big).$$
-   Then $w_-(t) \le \mathbf{1}_{[a, b]}(t) \le w_+(t)$ for all $t \in \mathbb{R}$, and $\widehat{w_\pm}(\theta) = \int_{\mathbb{R}} w_\pm(t) e^{-it\theta}\, dt$ vanishes identically for $|\theta| \ge \theta_*$, while on $|\theta| < \theta_*$ ($t_0 := \theta/\theta_*$),
-   $$\widehat{w_\pm}(\theta) \;=\; \widehat{\mathbf{1}_{[a, b]}}(\theta)\, J_{\mathrm{Vaaler}}(t_0) \;\pm\; \frac{\pi}{\theta_*}\big(e^{-ia\theta} + e^{-ib\theta}\big)(1 - |t_0|), \qquad J_{\mathrm{Vaaler}}(t_0) := \pi|t_0|(1-|t_0|)\cot(\pi|t_0|) + |t_0| \in [0, 1].$$
-   In particular, $|\widehat{w_\pm}(\theta)| \le \min(L, \frac{2}{|\theta|}) + \frac{2\pi}{\theta_*}$. Since $w_\pm \in L^1(\mathbb{R})$, $\widehat{w_\pm} \in C_c([-\theta_*, \theta_*])$, and $\sum_{t=0}^\infty |1_A(t) - \rho_t| r^t < \infty$, Fourier inversion and Fubini's theorem yield the exact identity with **zero minor-arc contribution**:
-   $$\sum_{t=0}^{\infty} w_\pm(t)\big(1_A(t) - \rho_t\big) r^t \;=\; \frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} \widehat{w_\pm}(\theta)\, D(r e^{i\theta})\, d\theta.$$
-   Because $1_A(t) \ge 0$ for all $t \in \mathbb{N}$,
-   $$\sum_{t=0}^{\infty} w_-(t) 1_A(t) r^t \;\le\; \sum_{a \le t \le b} 1_A(t) r^t \;\le\; \sum_{t=0}^{\infty} w_+(t) 1_A(t) r^t,$$
-   and hence
-   $$\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big) r^t\right| \;\le\; \max_{\pm}\left(\sum_{t=0}^{\infty} |w_\pm(t) - \mathbf{1}_{[a, b]}(t)|\,\rho_t r^t \;+\; \frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|\,|D(r e^{i\theta})|\, d\theta\right).$$
+— Summation by parts gives $`(1 - z) M(z) = c \sum_{n=1}^\infty \log(1 + \frac{1}{n}) z^{n+1}`$ identically on $`|z| < 1`$. Since $`0 \le \frac{1}{n} - \log(1 + \frac{1}{n}) \le \frac{1}{2 n^2}`$ for all $`n \ge 1`$, comparing with $`-c z \log(1 - z) = c \sum_{n=1}^\infty \frac{z^{n+1}}{n}`$ yields
 
-4. **Bounding the three error terms:**
-   - *Smooth approximation error:* From $|w_\pm(t) - \mathbf{1}_{[a, b]}(t)| \le \min(1, \frac{4}{\theta_*^2(t-a)^2}) + \min(1, \frac{4}{\theta_*^2(t-b)^2})$ and $a \ge X/2$: on $t \in [2, a/2]$ both $|t-a|, |t-b| \ge X/4$, contributing $\le \frac{128}{\theta_*^2 X^2}\sum_{t \le a/2}\rho_t \ll \frac{\sqrt{c X \log X}}{(\theta_* X)^2}$; on $t > a/2$, $\rho_t r^t \le 3\sqrt{\frac{c\log X}{\pi X}}$ and $\sum_{t \in \mathbb{Z}} \min(1, \frac{4}{\theta_*^2(t-u)^2}) \le \frac{10}{\theta_*}$, contributing $\le \frac{60}{\theta_*}\sqrt{\frac{c\log X}{\pi X}}$. Since $\theta_* X \ge 1$ and $\theta_*^{-1} \ll_c \tilde{\eta}(X) X$, this total is $\ll_c \tilde{\eta}(X)\sqrt{c X \log X}$.
-   - *$E$-integral:* Splitting $[0, \theta_*]$ at $\theta_0 := \min(\theta_*, 2/L)$ (with $L \le \frac{3}{2} X$ and $\theta_* X \ge 1$) gives
-     $$\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|^2 (|\theta| + X^{-1})\, d\theta \;\le\; 42 + 3\log_+(L\theta_*).$$
-     By Cauchy–Schwarz and Parseval ($\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |E(r e^{i\theta})|^2\, d\theta \le \sum_{n=0}^\infty e(n)^2 r^{2n} = \eta(X)^2 c^2 X (\log X)^2$),
-     $$\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|\sqrt{\frac{|\theta| + X^{-1}}{c\log X}}\,|E(r e^{i\theta})|\, d\theta \;\le\; \sqrt{42 + 3\log_+(L\theta_*)}\,\eta(X)\sqrt{c X \log X}.$$
-   - *$R$-integral:* Integrating $(\min(L, \frac{2}{\theta}) + \frac{2\pi}{\theta_*})(\sqrt{\theta} + X^{-1/2})$ over $[0, \theta_*]$ gives $\ll \sqrt{\theta_*} + X^{-1/2}\log_+(L\theta_*)$. Multiplying by $\frac{C_1 X}{\sqrt{c\log X}}$ and using $\theta_* \le \frac{c\log X}{48 C_1 X}$ and $L\theta_* \ll_c \log X$ gives $\ll_c \sqrt{X} \le \tilde{\eta}(X)\sqrt{c X \log X}$.
+```math
+\left|(1 - z) M(z) - c z \log\!\left(\frac{1}{1 - z}\right)\right| \;\le\; c \sum_{n=1}^{\infty} \frac{|z|^{n+1}}{2 n^2} \;<\; \frac{\pi^2}{12} c \;<\; c \qquad \forall |z| < 1.
+```
 
-   Combining all three terms gives, uniformly for every $[a, b] \subseteq [X/2, 2X]$,
-   $$\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big) r^t\right| \;\le\; C_2(c)\,\tilde{\eta}(X)\sqrt{1 + \log_+(L\theta_*)}\,\sqrt{c X \log X}.$$
+— For $`z = e^{-1/X + i\theta}`$ ($`X \ge 10`$, $`|\theta| \le \pi`$), $`|1 - z| \le (1 - e^{-1/X}) + |1 - e^{i\theta}| \le X^{-1} + |\theta|`$, and $`|1 - z|^2 = (1 - r)^2 + 4 r \sin^2(\theta/2) \ge \frac{1}{4 X^2} + \frac{2 \theta^2}{\pi^2} \ge \frac{1}{9}(X^{-1} + |\theta|)^2`$, so $`\frac{1}{3}(|\theta| + X^{-1}) \le |1 - z| \le |\theta| + X^{-1}`$.
 
-5. **Deduction of Parts (1), (2), and (3):**
-   - *Part (1):* Let $S(u) := \sum_{a \le t \le u} (1_A(t) - \rho_t) r^t$ for $u \in [a, b] \subseteq [X/2, 2X]$. Since $[a, u] \subseteq [X/2, 2X]$ has length $u - a \le L$, $|S(u)|$ obeys the same uniform bound above for all $u \in [a, b]$. Abel summation with $e^{t/X}$ yields
-     $$\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big)\right| \;=\; \left|e^{b/X} S(b) - \sum_{t=a}^{b-1} \big(e^{(t+1)/X} - e^{t/X}\big) S(t)\right| \;\le\; 2 e^2 \max_{u \in [a, b]} |S(u)|,$$
-     proving Part (1) with $C_*(c) := 2 e^2 C_2(c)$.
-   - *Part (2):* If $(a, b] \subseteq [X/2, 2X]$ has $A \cap (a, b] = \emptyset$ and length $L = b - a > C_{\mathrm{gap}}(c)\,\tilde{\eta}(X) X$ (choose $C_{\mathrm{gap}}(c) := \max(1,\; 10\sqrt{\pi}\, C_*(c))$), replace $[a, b]$ by its subinterval $I_0 := [a + 1, a + L_0]$ of length $L_0 := C_{\mathrm{gap}}(c)\,\tilde{\eta}(X) X$ (if $L_0 > \frac{3}{2}X$ the bound is vacuous). Then $L_0 \theta_* \le C_{\mathrm{gap}}(c)/144 = O_c(1)$, so $\sqrt{1 + \log_+(L_0\theta_*)} = O_c(1)$ with **no** $\log\log X$ factor! For large $X$, $\sum_{t \in I_0} \rho_t \ge \frac{1}{2\sqrt{\pi}} L_0 \sqrt{\frac{c\log X}{X}}$, which strictly exceeds $C_*(c)\tilde{\eta}(X)\sqrt{1 + \log_+(L_0\theta_*)}\sqrt{c X \log X}$ once $C_{\mathrm{gap}}(c)$ is chosen large enough — contradicting $|A \cap I_0| = 0$. When $\Gamma < \infty$, $\eta(u) \le \sqrt{\frac{\Gamma + 1}{2 c \log u}}$ for all large $u$, so $\tilde{\eta}(X) \le \frac{\sqrt{\Gamma} + 1}{\sqrt{c \log X}}$.
-   - *Part (3):* Partition $(X^{1/2}, X]$ into dyadic intervals $I_j = (X/2^{j+1}, X/2^j]$ ($0 \le j < \frac{1}{2}\log_2 X$). Applying Part (1) at scale $X_j := X/2^j$ on each $I_j$ (noting $L_j \theta_{*, j} \le \frac{1}{144\,\bar{\eta}(X)}$) and summing the geometric series $\sum_{j \ge 0} 2^{-j/2} < 3.42$ gives
-     $$\left|\;|A \cap (X^{1/2}, X]| - \sum_{X^{1/2} < t \le X} \rho_t\;\right| \;\ll_c\; \bar{\eta}(X)\sqrt{1 + \log(1/\bar{\eta}(X))}\,\sqrt{c X \log X}.$$
-     On $[0, X^{1/2}]$, $A(X^{1/2})^2 \le \sum_{n=0}^{2 X^{1/2}} r_A(n) \le e^2 F(e^{-1/X^{1/2}})^2 \ll_c X^{1/2}\log X$, so both $A(X^{1/2})$ and $\sum_{t \le X^{1/2}} \rho_t$ are $O_c(X^{1/4}\sqrt{\log X}) = o(\sqrt{X})$. Finally, integration by parts gives $\sum_{t=2}^X \rho_t = \frac{2}{\sqrt{\pi}}\sqrt{c X \log X} + O_c(\sqrt{X / \log X})$, proving Part (3). When $\Gamma < \infty$, $\bar{\eta}(X) \ll (\sqrt{\Gamma}+1)/\sqrt{c\log X}$, giving $O_c((\sqrt{\Gamma}+1)\sqrt{X\log\log X})$. (All Beurling–Selberg identities, decay bounds, major-arc brackets, branch lower bounds, and Fubini identities are verified to $10^{-14}$ in `verify_theorem14_short_interval.py`.) $\blacksquare$
+— For $`|\theta| \le X^{-1/2}`$ and $`X \ge X_0(c)`$ (chosen with $`X_0 \ge e^{12}`$ and $`\log X_0 \ge 48 C_1 / c`$), $`\operatorname{Re}\log\frac{1}{1-z} = \log\frac{1}{|1-z|} \ge \frac{1}{2}\log X - \frac{1}{2}`$, so $`|(1 - z) M(z)| \ge \frac{c}{4}\log X`$ and hence $`|M(r e^{i\theta})| \ge \frac{c\log X}{4(|\theta| + X^{-1})}`$.
+
+— Whenever $`|\theta| \le \theta_*`$, we have $`X^{-1} \le \theta_*`$ (as $`\tilde{\eta}(X) \le \frac{1}{144}`$ and $`\log X \ge 48 C_1 / c`$), so $`|\theta| + X^{-1} \le 2\theta_* \le \frac{c\log X}{24 C_1 X}`$, giving $`C_1 X \le \frac{c\log X}{24(|\theta| + X^{-1})}`$ and hence
+
+```math
+|\Phi(r e^{i\theta})|^2 \;\ge\; |M(r e^{i\theta})| - |R(r e^{i\theta})| \;\ge\; \frac{c\log X}{6(|\theta| + X^{-1})} \qquad \forall |\theta| \le \theta_*.
+```
+
+**2. Pointwise square-root linearization on $`|\theta| \le \theta_*`$:**
+By Cauchy–Schwarz,
+
+```math
+|E(r e^{i\theta})| \;\le\; \sum_{n=0}^{\infty} |e(n)| e^{-n/X} \;\le\; \left(\sum_{n=0}^{\infty} e(n)^2 e^{-3n/(2X)}\right)^{1/2} \left(\sum_{n=0}^{\infty} e^{-n/(2X)}\right)^{1/2} \;\le\; 3\,\eta^*(X)\,c X \log X
+```
+
+(using $`\sqrt{3}\sqrt{4/3} = 2`$ and $`\log(\frac{4}{3}X) \le \frac{3}{2}\log X`$). Since $`|\theta| + X^{-1} \le 2\theta_* \le \frac{1}{72\,\tilde{\eta}(X) X}`$ on $`[-\theta_*, \theta_*]`$, we get $`|E(r e^{i\theta})| \le \frac{c\log X}{24(|\theta| + X^{-1})}`$, and combining with $`|R(r e^{i\theta})| \le \frac{c\log X}{24(|\theta| + X^{-1})}`$ yields
+
+```math
+\big|E(r e^{i\theta}) + R(r e^{i\theta})\big| \;\le\; \frac{c\log X}{12(|\theta| + X^{-1})} \;\le\; \frac{1}{2}|\Phi(r e^{i\theta})|^2 \qquad \forall |\theta| \le \theta_*.
+```
+
+The continuous ratio $`w(\theta) := F(r e^{i\theta}) / \Phi(r e^{i\theta})`$ on $`[-\theta_*, \theta_*]`$ satisfies $`w(0) = F(r)/\Phi(r) > 0`$ and $`|w(\theta)^2 - 1| \le \frac{1}{2}`$. Since $`\{u \in \mathbb{C} : |u^2 - 1| \le \frac{1}{2}\}`$ splits into two disjoint connected components in $`\{\operatorname{Re}(u) > \frac{1}{2}\}`$ and $`\{\operatorname{Re}(u) < -\frac{1}{2}\}`$, continuity forces $`\operatorname{Re}(w(\theta)) > \frac{1}{2}`$ and hence $`|F(r e^{i\theta}) + \Phi(r e^{i\theta})| = |w(\theta) + 1|\,|\Phi(r e^{i\theta})| \ge \frac{3}{2}|\Phi(r e^{i\theta})|`$ for all $`|\theta| \le \theta_*`$. Consequently,
+
+```math
+|D(r e^{i\theta})| \;=\; \frac{|E(r e^{i\theta}) + R(r e^{i\theta})|}{|F(r e^{i\theta}) + \Phi(r e^{i\theta})|} \;\le\; \frac{2\sqrt{6}}{3}\sqrt{\frac{|\theta| + X^{-1}}{c \log X}}\Big(|E(r e^{i\theta})| + C_1 X\Big) \qquad \forall |\theta| \le \theta_*.
+```
+
+**3. Beurling–Selberg bandlimited majorant/minorant and exact Fourier inversion:**
+Let $`B(x) := (\frac{\sin\pi x}{\pi})^2 [\sum_{n=0}^\infty \frac{1}{(x-n)^2} - \sum_{n=1}^\infty \frac{1}{(x+n)^2} + \frac{2}{x}]`$ be Beurling's majorant of $`\operatorname{sgn}(x)`$ (Vaaler 1985, Theorems 18–19). Using Euler's identity $`(\frac{\sin\pi x}{\pi})^2 \sum_{n\in\mathbb{Z}} (x-n)^{-2} = 1`$ and the integral comparison $`\frac{1}{x+1} \le \sum_{n=1}^\infty (x+n)^{-2} \le \frac{1}{x}`$ ($`x > 0`$), we obtain directly
+
+```math
+0 \;\le\; B(x) - \operatorname{sgn}(x) \;\le\; \min\!\left(2,\; \frac{2}{\pi^2 x^2}\right) \qquad \forall x \in \mathbb{R}.
+```
+
+For any interval $`[a, b] \subseteq [X/2, 2X]`$ of length $`L = b - a > 0`$, set $`\delta := \frac{\theta_*}{2\pi}`$ and define Selberg's majorant and minorant
+
+```math
+w_+(t) := \frac{1}{2}\big(B(\delta(t - a)) + B(\delta(b - t))\big), \qquad w_-(t) := -\frac{1}{2}\big(B(\delta(a - t)) + B(\delta(t - b))\big).
+```
+
+Then $`w_-(t) \le \mathbf{1}_{[a, b]}(t) \le w_+(t)`$ for all $`t \in \mathbb{R}`$, and $`\widehat{w_\pm}(\theta) = \int_{\mathbb{R}} w_\pm(t) e^{-it\theta}\, dt`$ vanishes identically for $`|\theta| \ge \theta_*`$, while on $`|\theta| < \theta_*`$ ($`t_0 := \theta/\theta_*`$),
+
+```math
+\widehat{w_\pm}(\theta) \;=\; \widehat{\mathbf{1}_{[a, b]}}(\theta)\, J_{\mathrm{Vaaler}}(t_0) \;\pm\; \frac{\pi}{\theta_*}\big(e^{-ia\theta} + e^{-ib\theta}\big)(1 - |t_0|), \qquad J_{\mathrm{Vaaler}}(t_0) := \pi|t_0|(1-|t_0|)\cot(\pi|t_0|) + |t_0| \in [0, 1].
+```
+
+In particular, $`|\widehat{w_\pm}(\theta)| \le \min(L, \frac{2}{|\theta|}) + \frac{2\pi}{\theta_*}`$. Since $`w_\pm \in L^1(\mathbb{R})`$, $`\widehat{w_\pm} \in C_c([-\theta_*, \theta_*])`$, and $`\sum_{t=0}^\infty |1_A(t) - \rho_t| r^t < \infty`$, Fourier inversion and Fubini's theorem yield the exact identity with **zero minor-arc contribution**:
+
+```math
+\sum_{t=0}^{\infty} w_\pm(t)\big(1_A(t) - \rho_t\big) r^t \;=\; \frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} \widehat{w_\pm}(\theta)\, D(r e^{i\theta})\, d\theta.
+```
+
+Because $`1_A(t) \ge 0`$ for all $`t \in \mathbb{N}`$,
+
+```math
+\sum_{t=0}^{\infty} w_-(t) 1_A(t) r^t \;\le\; \sum_{a \le t \le b} 1_A(t) r^t \;\le\; \sum_{t=0}^{\infty} w_+(t) 1_A(t) r^t,
+```
+
+and hence
+
+```math
+\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big) r^t\right| \;\le\; \max_{\pm}\left(\sum_{t=0}^{\infty} |w_\pm(t) - \mathbf{1}_{[a, b]}(t)|\,\rho_t r^t \;+\; \frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|\,|D(r e^{i\theta})|\, d\theta\right).
+```
+
+**4. Bounding the three error terms:**
+
+— *Smooth approximation error:* From $`|w_\pm(t) - \mathbf{1}_{[a, b]}(t)| \le \min(1, \frac{4}{\theta_*^2(t-a)^2}) + \min(1, \frac{4}{\theta_*^2(t-b)^2})`$ and $`a \ge X/2`$: on $`t \in [2, a/2]`$ both $`|t-a|, |t-b| \ge X/4`$, contributing $`\le \frac{128}{\theta_*^2 X^2}\sum_{t \le a/2}\rho_t \ll \frac{\sqrt{c X \log X}}{(\theta_* X)^2}`$; on $`t > a/2`$, $`\rho_t r^t \le 3\sqrt{\frac{c\log X}{\pi X}}`$ and $`\sum_{t \in \mathbb{Z}} \min(1, \frac{4}{\theta_*^2(t-u)^2}) \le \frac{10}{\theta_*}`$, contributing $`\le \frac{60}{\theta_*}\sqrt{\frac{c\log X}{\pi X}}`$. Since $`\theta_* X \ge 1`$ and $`\theta_*^{-1} \ll_c \tilde{\eta}(X) X`$, this total is $`\ll_c \tilde{\eta}(X)\sqrt{c X \log X}`$.
+
+— *$`E`$-integral:* Splitting $`[0, \theta_*]`$ at $`\theta_0 := \min(\theta_*, 2/L)`$ (with $`L \le \frac{3}{2} X`$ and $`\theta_* X \ge 1`$) gives
+
+```math
+\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|^2 (|\theta| + X^{-1})\, d\theta \;\le\; 42 + 3\log_+(L\theta_*).
+```
+
+By Cauchy–Schwarz and Parseval ($`\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |E(r e^{i\theta})|^2\, d\theta \le \sum_{n=0}^\infty e(n)^2 r^{2n} = \eta(X)^2 c^2 X (\log X)^2`$),
+
+```math
+\frac{1}{2\pi}\int_{-\theta_*}^{\theta_*} |\widehat{w_\pm}(\theta)|\sqrt{\frac{|\theta| + X^{-1}}{c\log X}}\,|E(r e^{i\theta})|\, d\theta \;\le\; \sqrt{42 + 3\log_+(L\theta_*)}\,\eta(X)\sqrt{c X \log X}.
+```
+
+— *$`R`$-integral:* Integrating $`(\min(L, \frac{2}{\theta}) + \frac{2\pi}{\theta_*})(\sqrt{\theta} + X^{-1/2})`$ over $`[0, \theta_*]`$ gives $`\ll \sqrt{\theta_*} + X^{-1/2}\log_+(L\theta_*)`$. Multiplying by $`\frac{C_1 X}{\sqrt{c\log X}}`$ and using $`\theta_* \le \frac{c\log X}{48 C_1 X}`$ and $`L\theta_* \ll_c \log X`$ gives $`\ll_c \sqrt{X} \le \tilde{\eta}(X)\sqrt{c X \log X}`$.
+
+Combining all three terms gives, uniformly for every $`[a, b] \subseteq [X/2, 2X]`$,
+
+```math
+\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big) r^t\right| \;\le\; C_2(c)\,\tilde{\eta}(X)\sqrt{1 + \log_+(L\theta_*)}\,\sqrt{c X \log X}.
+```
+
+**5. Deduction of Parts (1), (2), and (3):**
+
+— *Part (1):* Let $`S(u) := \sum_{a \le t \le u} (1_A(t) - \rho_t) r^t`$ for $`u \in [a, b] \subseteq [X/2, 2X]`$. Since $`[a, u] \subseteq [X/2, 2X]`$ has length $`u - a \le L`$, $`|S(u)|`$ obeys the same uniform bound above for all $`u \in [a, b]`$. Abel summation with $`e^{t/X}`$ yields
+
+```math
+\left|\sum_{a \le t \le b} \big(1_A(t) - \rho_t\big)\right| \;=\; \left|e^{b/X} S(b) - \sum_{t=a}^{b-1} \big(e^{(t+1)/X} - e^{t/X}\big) S(t)\right| \;\le\; 2 e^2 \max_{u \in [a, b]} |S(u)|,
+```
+
+proving Part (1) with $`C_*(c) := 2 e^2 C_2(c)`$.
+
+— *Part (2):* If $`(a, b] \subseteq [X/2, 2X]`$ has $`A \cap (a, b] = \emptyset`$ and length $`L = b - a > C_{\mathrm{gap}}(c)\,\tilde{\eta}(X) X`$ (choose $`C_{\mathrm{gap}}(c) := \max(1,\; 10\sqrt{\pi}\, C_*(c))`$), replace $`[a, b]`$ by its subinterval $`I_0 := [a + 1, a + L_0]`$ of length $`L_0 := C_{\mathrm{gap}}(c)\,\tilde{\eta}(X) X`$ (if $`L_0 > \frac{3}{2}X`$ the bound is vacuous). Then $`L_0 \theta_* \le C_{\mathrm{gap}}(c)/144 = O_c(1)`$, so $`\sqrt{1 + \log_+(L_0\theta_*)} = O_c(1)`$ with **no** $`\log\log X`$ factor! For large $`X`$, $`\sum_{t \in I_0} \rho_t \ge \frac{1}{2\sqrt{\pi}} L_0 \sqrt{\frac{c\log X}{X}}`$, which strictly exceeds $`C_*(c)\tilde{\eta}(X)\sqrt{1 + \log_+(L_0\theta_*)}\sqrt{c X \log X}`$ once $`C_{\mathrm{gap}}(c)`$ is chosen large enough — contradicting $`|A \cap I_0| = 0`$. When $`\Gamma < \infty`$, $`\eta(u) \le \sqrt{\frac{\Gamma + 1}{2 c \log u}}`$ for all large $`u`$, so $`\tilde{\eta}(X) \le \frac{\sqrt{\Gamma} + 1}{\sqrt{c \log X}}`$.
+
+— *Part (3):* Partition $`(X^{1/2}, X]`$ into dyadic intervals $`I_j = (X/2^{j+1}, X/2^j]`$ ($`0 \le j < \frac{1}{2}\log_2 X`$). Applying Part (1) at scale $`X_j := X/2^j`$ on each $`I_j`$ (noting $`L_j \theta_{*, j} \le \frac{1}{144\,\bar{\eta}(X)}`$) and summing the geometric series $`\sum_{j \ge 0} 2^{-j/2} < 3.42`$ gives
+
+```math
+\left|\;|A \cap (X^{1/2}, X]| - \sum_{X^{1/2} < t \le X} \rho_t\;\right| \;\ll_c\; \bar{\eta}(X)\sqrt{1 + \log(1/\bar{\eta}(X))}\,\sqrt{c X \log X}.
+```
+
+On $`[0, X^{1/2}]`$, $`A(X^{1/2})^2 \le \sum_{n=0}^{2 X^{1/2}} r_A(n) \le e^2 F(e^{-1/X^{1/2}})^2 \ll_c X^{1/2}\log X`$, so both $`A(X^{1/2})`$ and $`\sum_{t \le X^{1/2}} \rho_t`$ are $`O_c(X^{1/4}\sqrt{\log X}) = o(\sqrt{X})`$. Finally, integration by parts gives $`\sum_{t=2}^X \rho_t = \frac{2}{\sqrt{\pi}}\sqrt{c X \log X} + O_c(\sqrt{X / \log X})`$, proving Part (3). When $`\Gamma < \infty`$, $`\bar{\eta}(X) \ll (\sqrt{\Gamma}+1)/\sqrt{c\log X}`$, giving $`O_c((\sqrt{\Gamma}+1)\sqrt{X\log\log X})`$. (All Beurling–Selberg identities, decay bounds, major-arc brackets, branch lower bounds, and Fubini identities are verified to $`10^{-14}`$ in `verify_theorem14_short_interval.py`.) $`\blacksquare`$
 
 ---
 
 ## Theorem 15 (Quantitative Uniform Weyl-Sum, Growing-Modulus Arithmetic-Progression, and Bohr-Discrepancy Bounds)
 
-Combining the Beurling–Selberg bandlimited kernel $w_+$ with **binary boundedness** $0 \le 1_A(t) \le 1$ (truncating the difference $w_+ - \mathbf{1}_{[a, b]}$ in $\ell^1(\mathbb{Z})$ independently of $X$), Hölder's inequality with exponents $(4/3, 4)$, and the exact major-arc bound $|M(r e^{i\varphi})| \ll c \theta_1^{-1}(\log(3/\theta_1) + 1)$ from Theorem 14, we upgrade Theorem 11 from qualitative weak-* convergence to explicit power-saving quantitative bounds across all frequencies $\omega \in (0, 2\pi)$, all growing moduli $q \to \infty$, and all badly approximable irrational rotations.
+Combining the Beurling–Selberg bandlimited kernel $`w_+`$ with **binary boundedness** $`0 \le 1_A(t) \le 1`$ (truncating the difference $`w_+ - \mathbf{1}_{[a, b]}`$ in $`\ell^1(\mathbb{Z})`$ independently of $`X`$), Hölder's inequality with exponents $`(4/3, 4)`$, and the exact major-arc bound $`|M(r e^{i\varphi})| \ll c \theta_1^{-1}(\log(3/\theta_1) + 1)`$ from Theorem 14, we upgrade Theorem 11 from qualitative weak-* convergence to explicit power-saving quantitative bounds across all frequencies $`\omega \in (0, 2\pi)`$, all growing moduli $`q \to \infty`$, and all badly approximable irrational rotations.
 
-**Theorem 15.** Let $A \subseteq \mathbb{N}$, $c > 0$, $X \ge 10$, $r := e^{-1/X}$, and $E_2(X) := \sum_{n=0}^\infty e(n)^2 e^{-2n/X} = \eta(X)^2 c^2 X (\log X)^2$.
-1. **(Uniform Quantitative Weyl-Sum Bound):** For **every** interval $[a, b] \subseteq [0, X]$ of length $L = b - a > 0$ and **every** frequency $\omega \in (0, 2\pi)$, setting $\theta_1 := \frac{1}{2}\min(\omega, 2\pi - \omega) \in (0, \frac{\pi}{2}]$,
-   $$\left|\sum_{t \in A \cap [a, b]} e^{i t \omega}\right| \;\le\; 2 e \left[\frac{34}{\theta_1} \;+\; \big(3 L^{1/4} + 4 \theta_1^{-1/4}\big)\left(\frac{18 c^2}{\pi \theta_1}\left(\log\frac{3}{\theta_1} + 1\right)^2 + 2 E_2(X)\right)^{1/4}\right].$$
-   In particular, uniformly over all $\omega \in (0, 2\pi)$ with $\theta_1 \ge X^{-1/2}$:
-   - under general $L^2$-Cesàro Erdős #66 ($\eta(X) \to 0$): $\left|\sum_{t \in A \cap [1, X]} e^{i t \omega}\right| \ll_c \theta_1^{-1} + \eta(X)^{1/2}\sqrt{c X \log X}$;
-   - under finite Parseval ratio $\Gamma < \infty$ (including Handoff §7b and $A_{\mathrm{rand}}$): $\left|\sum_{t \in A \cap [1, X]} e^{i t \omega}\right| \ll_c \theta_1^{-1} + (\Gamma c)^{1/4} X^{1/2}(\log X)^{1/4}$, saving a full $(\log X)^{1/4}$ over $|A(X)| \asymp \sqrt{c X \log X}$.
-2. **(Uniform Equidistribution in Arithmetic Progressions up to Growing Moduli $q \to \infty$):** For **every** integer $q \ge 2$, **every** residue class $b_0 \in \mathbb{Z}/q\mathbb{Z}$, and **every** interval $[a, b] \subseteq [0, X]$ of length $L = b - a > 0$,
-   $$\left|\;|A \cap [a, b] \cap (q\mathbb{Z} + b_0)| - \frac{1}{q}|A \cap [a, b]|\;\right| \;\ll\; q \;+\; q^{-1/4}\big(L^{1/4} + q^{1/4}\big)\Big(c^2 q (\log q + 1)^2 + E_2(X)\Big)^{1/4}.$$
-   Consequently, $A \cap [1, X]$ is uniformly equidistributed across all residue classes modulo $q$ simultaneously for all $q = o((\log X)^{1/3})$ whenever $\Gamma < \infty$ (and for all $q = o(\eta(X)^{-2/3})$ under general $L^2$-Cesàro $\eta(X) \to 0$, and on every short interval $[a, b] \subseteq [X/2, X]$ of length $L \gg q X (\log X)^{-1/3}$ under $\Gamma < \infty$).
-3. **(Quantitative Bohr / Irrational Discrepancy):** For every badly approximable irrational $\alpha \in \mathbf{Bad}$ ($\|k\alpha\| \ge c_\alpha / k$ for all $k \ge 1$) and every $A \subseteq \mathbb{N}$ with $A(X) \asymp \sqrt{c X \log X}$ and $\tilde{\eta}_0(X) := \max(\eta(X), (c\log X)^{-1/2}) \to 0$, the discrepancy $D_X(A\alpha)$ of $\{a\alpha \bmod 1 : a \in A \cap [1, X]\}$ satisfies
-   $$D_X(A\alpha) \;\ll_{c, \alpha}\; \tilde{\eta}_0(X)^{1/2}\log\!\left(2 + \frac{1}{\tilde{\eta}_0(X)}\right)$$
-   (in particular $D_X(A\alpha) \ll_{c, \alpha} (\Gamma^{1/4} + 1)(\log X)^{-1/4}\log\log X$ whenever $\Gamma < \infty$).
+**Theorem 15.** Let $`A \subseteq \mathbb{N}`$, $`c > 0`$, $`X \ge 10`$, $`r := e^{-1/X}`$, and $`E_2(X) := \sum_{n=0}^\infty e(n)^2 e^{-2n/X} = \eta(X)^2 c^2 X (\log X)^2`$.
+
+**1. (Uniform Quantitative Weyl-Sum Bound):** For **every** interval $`[a, b] \subseteq [0, X]`$ of length $`L = b - a > 0`$ and **every** frequency $`\omega \in (0, 2\pi)`$, setting $`\theta_1 := \frac{1}{2}\min(\omega, 2\pi - \omega) \in (0, \frac{\pi}{2}]`$,
+
+```math
+\left|\sum_{t \in A \cap [a, b]} e^{i t \omega}\right| \;\le\; 2 e \left[\frac{34}{\theta_1} \;+\; \big(3 L^{1/4} + 4 \theta_1^{-1/4}\big)\left(\frac{18 c^2}{\pi \theta_1}\left(\log\frac{3}{\theta_1} + 1\right)^2 + 2 E_2(X)\right)^{1/4}\right].
+```
+
+In particular, uniformly over all $`\omega \in (0, 2\pi)`$ with $`\theta_1 \ge X^{-1/2}`$:
+
+— under general $`L^2`$-Cesàro Erdős #66 ($`\eta(X) \to 0`$): $`\left|\sum_{t \in A \cap [1, X]} e^{i t \omega}\right| \ll_c \theta_1^{-1} + \eta(X)^{1/2}\sqrt{c X \log X}`$;
+
+— under finite Parseval ratio $`\Gamma < \infty`$ (including Handoff §7b and $`A_{\mathrm{rand}}`$): $`\left|\sum_{t \in A \cap [1, X]} e^{i t \omega}\right| \ll_c \theta_1^{-1} + (\Gamma c)^{1/4} X^{1/2}(\log X)^{1/4}`$, saving a full $`(\log X)^{1/4}`$ over $`|A(X)| \asymp \sqrt{c X \log X}`$.
+
+**2. (Uniform Equidistribution in Arithmetic Progressions up to Growing Moduli $`q \to \infty`$):** For **every** integer $`q \ge 2`$, **every** residue class $`b_0 \in \mathbb{Z}/q\mathbb{Z}`$, and **every** interval $`[a, b] \subseteq [0, X]`$ of length $`L = b - a > 0`$,
+
+```math
+\left|\;|A \cap [a, b] \cap (q\mathbb{Z} + b_0)| - \frac{1}{q}|A \cap [a, b]|\;\right| \;\ll\; q \;+\; q^{-1/4}\big(L^{1/4} + q^{1/4}\big)\Big(c^2 q (\log q + 1)^2 + E_2(X)\Big)^{1/4}.
+```
+
+Consequently, $`A \cap [1, X]`$ is uniformly equidistributed across all residue classes modulo $`q`$ simultaneously for all $`q = o((\log X)^{1/3})`$ whenever $`\Gamma < \infty`$ (and for all $`q = o(\eta(X)^{-2/3})`$ under general $`L^2`$-Cesàro $`\eta(X) \to 0`$, and on every short interval $`[a, b] \subseteq [X/2, X]`$ of length $`L \gg q X (\log X)^{-1/3}`$ under $`\Gamma < \infty`$).
+
+**3. (Quantitative Bohr / Irrational Discrepancy):** For every badly approximable irrational $`\alpha \in \mathbf{Bad}`$ ($`\|k\alpha\| \ge c_\alpha / k`$ for all $`k \ge 1`$) and every $`A \subseteq \mathbb{N}`$ with $`A(X) \asymp \sqrt{c X \log X}`$ and $`\tilde{\eta}_0(X) := \max(\eta(X), (c\log X)^{-1/2}) \to 0`$, the discrepancy $`D_X(A\alpha)`$ of $`\{a\alpha \bmod 1 : a \in A \cap [1, X]\}`$ satisfies
+
+```math
+D_X(A\alpha) \;\ll_{c, \alpha}\; \tilde{\eta}_0(X)^{1/2}\log\!\left(2 + \frac{1}{\tilde{\eta}_0(X)}\right)
+```
+
+(in particular $`D_X(A\alpha) \ll_{c, \alpha} (\Gamma^{1/4} + 1)(\log X)^{-1/4}\log\log X`$ whenever $`\Gamma < \infty`$).
 
 ### Proof
 
-1. **Part (1):** Fix $\omega \in (0, 2\pi)$, $\theta_1 = \frac{1}{2}\min(\omega, 2\pi - \omega) \in (0, \frac{\pi}{2}]$, and any subinterval $[a, u] \subseteq [a, b] \subseteq [0, X]$ of length $L_u = u - a \le L$. Let $w_+(t)$ be Selberg's bandlimited majorant of $\mathbf{1}_{[a, u]}(t)$ of bandwidth $\theta_1$ from Theorem 14. Using $0 \le 1_A(t) \le 1$, $r^t \le 1$, and $0 \le w_+(t) - \mathbf{1}_{[a, u]}(t) \le \min(1, \frac{4}{\theta_1^2(t-a)^2}) + \min(1, \frac{4}{\theta_1^2(t-u)^2})$, we bound the discrete sum at each endpoint by splitting at $K := \lfloor 2/\theta_1 \rfloor \ge 1/\theta_1$ (valid for all $\theta_1 \in (0, \frac{\pi}{2}]$): at most $2 K + 3 \le \frac{9}{\theta_1}$ integers lie within $K + 1$ of $\operatorname{round}(a)$, while the tail contributes at most $2\sum_{m=K+1}^\infty \frac{4}{\theta_1^2 m^2} \le \frac{8}{\theta_1^2 K} \le \frac{8}{\theta_1}$, yielding $\frac{17}{\theta_1}$ per endpoint and hence
-   $$\left|\sum_{t \in A \cap [a, u]} e^{i t \omega} r^t - \sum_{t=0}^{\infty} w_+(t) 1_A(t) e^{i t \omega} r^t\right| \;\le\; \frac{34}{\theta_1}.$$
-   By Fourier inversion and Fubini's theorem ($\widehat{w_+}(\theta) = 0$ for $|\theta| \ge \theta_1$),
-   $$\sum_{t=0}^{\infty} w_+(t) 1_A(t) e^{i t \omega} r^t \;=\; \frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} \widehat{w_+}(\theta)\, F(r e^{i(\theta + \omega)})\, d\theta.$$
-   Applying Hölder's inequality with exponents $(4/3, 4)$ gives
-   $$\left|\frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} \widehat{w_+}(\theta)\, F(r e^{i(\theta + \omega)})\, d\theta\right| \;\le\; \left(\frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} |\widehat{w_+}(\theta)|^{4/3}\, d\theta\right)^{3/4}\left(\frac{1}{2\pi}\int_{\omega - \theta_1}^{\omega + \theta_1} |F(r e^{i\varphi})|^4\, d\varphi\right)^{1/4}.$$
-   From $|\widehat{w_+}(\theta)| \le \min(L_u, \frac{2}{|\theta|}) + \frac{2\pi}{\theta_1}$ and $(x + y)^{4/3} \le 2^{1/3}(x^{4/3} + y^{4/3})$, the first factor is at most $(4 L_u^{1/3} + 5\theta_1^{-1/3})^{3/4} \le 3 L^{1/4} + 4\theta_1^{-1/4}$. For the second factor, every $\varphi \in [\omega - \theta_1, \omega + \theta_1]$ has $\operatorname{dist}(\varphi, 2\pi\mathbb{Z}) \ge \theta_1$, so Theorem 14 (Step 1) gives $|1 - r e^{i\varphi}| \ge \theta_1 / 3$ and $|M(r e^{i\varphi})| \le \frac{3 c}{\theta_1}(\log\frac{3}{\theta_1} + 1)$. Using $|F|^4 = |M + E|^2 \le 2|M|^2 + 2|E|^2$ and Parseval on $E$,
-   $$\frac{1}{2\pi}\int_{\omega - \theta_1}^{\omega + \theta_1} |F(r e^{i\varphi})|^4\, d\varphi \;\le\; \frac{18 c^2}{\pi \theta_1}\left(\log\frac{3}{\theta_1} + 1\right)^2 + 2 E_2(X).$$
-   Finally, Abel summation with $e^{t/X} \in [1, e]$ over $[a, b] \subseteq [0, X]$ multiplies the uniform bound on $S(u) := \sum_{t \in A \cap [a, u]} e^{i t \omega} r^t$ by at most $2 e$, proving Part (1).
+**1. Part (1):** Fix $`\omega \in (0, 2\pi)`$, $`\theta_1 = \frac{1}{2}\min(\omega, 2\pi - \omega) \in (0, \frac{\pi}{2}]`$, and any subinterval $`[a, u] \subseteq [a, b] \subseteq [0, X]`$ of length $`L_u = u - a \le L`$. Let $`w_+(t)`$ be Selberg's bandlimited majorant of $`\mathbf{1}_{[a, u]}(t)`$ of bandwidth $`\theta_1`$ from Theorem 14. Using $`0 \le 1_A(t) \le 1`$, $`r^t \le 1`$, and $`0 \le w_+(t) - \mathbf{1}_{[a, u]}(t) \le \min(1, \frac{4}{\theta_1^2(t-a)^2}) + \min(1, \frac{4}{\theta_1^2(t-u)^2})`$, we bound the discrete sum at each endpoint by splitting at $`K := \lfloor 2/\theta_1 \rfloor \ge 1/\theta_1`$ (valid for all $`\theta_1 \in (0, \frac{\pi}{2}]`$): at most $`2 K + 3 \le \frac{9}{\theta_1}`$ integers lie within $`K + 1`$ of $`\operatorname{round}(a)`$, while the tail contributes at most $`2\sum_{m=K+1}^\infty \frac{4}{\theta_1^2 m^2} \le \frac{8}{\theta_1^2 K} \le \frac{8}{\theta_1}`$, yielding $`\frac{17}{\theta_1}`$ per endpoint and hence
 
-2. **Part (2):** By discrete orthogonality modulo $q$, for every $u \in [a, b]$:
-   $$|A \cap [a, u] \cap (q\mathbb{Z} + b_0)| - \frac{1}{q}|A \cap [a, u]| \;=\; \frac{1}{q}\sum_{j=1}^{q-1} e^{-2\pi i j b_0 / q} \sum_{t \in A \cap [a, u]} e^{2\pi i j t / q}.$$
-   Apply the weighted step of Part (1) to each $\omega_j := \frac{2\pi j}{q}$ with the **common** bandwidth $\theta_1 := \frac{\pi}{2 q} \in (0, \frac{\pi}{4}]$. The arcs $I_j := [\omega_j - \theta_1, \omega_j + \theta_1]$ ($1 \le j \le q - 1$) are pairwise disjoint and satisfy $\operatorname{dist}(\varphi, 2\pi\mathbb{Z}) \ge \frac{3\pi \min(j, q-j)}{2 q}$ on $I_j$. Hence on $I_j$ (putting $j' := \min(j, q - j)$), $|1 - r e^{i\varphi}| \ge \frac{\pi j'}{2 q}$ and $|M(r e^{i\varphi})| \le \frac{2 c q}{\pi j'}(\log q + 1)$, so
-   $$\sum_{j=1}^{q-1} \frac{1}{\pi}\int_{I_j} |M(r e^{i\varphi})|^2\, d\varphi \;\le\; 2\sum_{j'=1}^{\lfloor q/2 \rfloor} \frac{1}{q}\cdot\frac{4 c^2 q^2}{\pi^2 (j')^2}(\log q + 1)^2 \;\le\; \frac{4 c^2}{3} q (\log q + 1)^2.$$
-   By disjointness of $I_1, \dots, I_{q-1}$, $\sum_{j=1}^{q-1}\frac{1}{\pi}\int_{I_j} |E(r e^{i\varphi})|^2\, d\varphi \le 2 E_2(X)$. Applying Hölder's inequality $\frac{1}{q}\sum_{j=1}^{q-1} a_j^{1/4} \le q^{-1/4}(\sum_{j=1}^{q-1} a_j)^{1/4}$ to the $F$-integrals and adding the truncation error $\frac{1}{q}\sum_{j=1}^{q-1}\frac{34}{\pi/(2q)} \le \frac{68}{\pi} q$, then removing $r^t$ via Abel summation ($\le 2 e$), proves Part (2).
+```math
+\left|\sum_{t \in A \cap [a, u]} e^{i t \omega} r^t - \sum_{t=0}^{\infty} w_+(t) 1_A(t) e^{i t \omega} r^t\right| \;\le\; \frac{34}{\theta_1}.
+```
 
-3. **Part (3):** Apply the Erdős–Turán discrepancy inequality with parameter $H := \min(\lfloor X^{1/4}\rfloor,\; \lceil \tilde{\eta}_0(X)^{-1/2}\rceil)$ and plug Part (1) into each harmonic $\omega_k = 2\pi\{k\alpha\}$ ($\theta_{1, k} = \pi\|k\alpha\| \ge \pi c_\alpha / k$). Since $k(\log k + 1)^2 \ll X^{1/4}(\log X)^2 \ll \tilde{\eta}_0(X)^2 c^2 X (\log X)^2$ for all $1 \le k \le H$, summing $\frac{1}{k}$ over $1 \le k \le H$ yields $D_X(A\alpha) \ll_{c,\alpha} H^{-1} + \frac{H}{\sqrt{X\log X}} + (\log(2H))\tilde{\eta}_0(X)^{1/2} \ll_{c,\alpha} \tilde{\eta}_0(X)^{1/2}\log(2 + \tilde{\eta}_0(X)^{-1})$. (All truncation, $L^{4/3}$, and disjoint-arc $M$-integral constants are verified in `verify_theorem15_16.py`.) $\blacksquare$
+By Fourier inversion and Fubini's theorem ($`\widehat{w_+}(\theta) = 0`$ for $`|\theta| \ge \theta_1`$),
+
+```math
+\sum_{t=0}^{\infty} w_+(t) 1_A(t) e^{i t \omega} r^t \;=\; \frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} \widehat{w_+}(\theta)\, F(r e^{i(\theta + \omega)})\, d\theta.
+```
+
+Applying Hölder's inequality with exponents $`(4/3, 4)`$ gives
+
+```math
+\left|\frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} \widehat{w_+}(\theta)\, F(r e^{i(\theta + \omega)})\, d\theta\right| \;\le\; \left(\frac{1}{2\pi}\int_{-\theta_1}^{\theta_1} |\widehat{w_+}(\theta)|^{4/3}\, d\theta\right)^{3/4}\left(\frac{1}{2\pi}\int_{\omega - \theta_1}^{\omega + \theta_1} |F(r e^{i\varphi})|^4\, d\varphi\right)^{1/4}.
+```
+
+From $`|\widehat{w_+}(\theta)| \le \min(L_u, \frac{2}{|\theta|}) + \frac{2\pi}{\theta_1}`$ and $`(x + y)^{4/3} \le 2^{1/3}(x^{4/3} + y^{4/3})`$, the first factor is at most $`(4 L_u^{1/3} + 5\theta_1^{-1/3})^{3/4} \le 3 L^{1/4} + 4\theta_1^{-1/4}`$. For the second factor, every $`\varphi \in [\omega - \theta_1, \omega + \theta_1]`$ has $`\operatorname{dist}(\varphi, 2\pi\mathbb{Z}) \ge \theta_1`$, so Theorem 14 (Step 1) gives $`|1 - r e^{i\varphi}| \ge \theta_1 / 3`$ and $`|M(r e^{i\varphi})| \le \frac{3 c}{\theta_1}(\log\frac{3}{\theta_1} + 1)`$. Using $`|F|^4 = |M + E|^2 \le 2|M|^2 + 2|E|^2`$ and Parseval on $`E`$,
+
+```math
+\frac{1}{2\pi}\int_{\omega - \theta_1}^{\omega + \theta_1} |F(r e^{i\varphi})|^4\, d\varphi \;\le\; \frac{18 c^2}{\pi \theta_1}\left(\log\frac{3}{\theta_1} + 1\right)^2 + 2 E_2(X).
+```
+
+Finally, Abel summation with $`e^{t/X} \in [1, e]`$ over $`[a, b] \subseteq [0, X]`$ multiplies the uniform bound on $`S(u) := \sum_{t \in A \cap [a, u]} e^{i t \omega} r^t`$ by at most $`2 e`$, proving Part (1).
+
+**2. Part (2):** By discrete orthogonality modulo $`q`$, for every $`u \in [a, b]`$:
+
+```math
+|A \cap [a, u] \cap (q\mathbb{Z} + b_0)| - \frac{1}{q}|A \cap [a, u]| \;=\; \frac{1}{q}\sum_{j=1}^{q-1} e^{-2\pi i j b_0 / q} \sum_{t \in A \cap [a, u]} e^{2\pi i j t / q}.
+```
+
+Apply the weighted step of Part (1) to each $`\omega_j := \frac{2\pi j}{q}`$ with the **common** bandwidth $`\theta_1 := \frac{\pi}{2 q} \in (0, \frac{\pi}{4}]`$. The arcs $`I_j := [\omega_j - \theta_1, \omega_j + \theta_1]`$ ($`1 \le j \le q - 1`$) are pairwise disjoint and satisfy $`\operatorname{dist}(\varphi, 2\pi\mathbb{Z}) \ge \frac{3\pi \min(j, q-j)}{2 q}`$ on $`I_j`$. Hence on $`I_j`$ (putting $`j' := \min(j, q - j)`$), $`|1 - r e^{i\varphi}| \ge \frac{\pi j'}{2 q}`$ and $`|M(r e^{i\varphi})| \le \frac{2 c q}{\pi j'}(\log q + 1)`$, so
+
+```math
+\sum_{j=1}^{q-1} \frac{1}{\pi}\int_{I_j} |M(r e^{i\varphi})|^2\, d\varphi \;\le\; 2\sum_{j'=1}^{\lfloor q/2 \rfloor} \frac{1}{q}\cdot\frac{4 c^2 q^2}{\pi^2 (j')^2}(\log q + 1)^2 \;\le\; \frac{4 c^2}{3} q (\log q + 1)^2.
+```
+
+By disjointness of $`I_1, \dots, I_{q-1}`$, $`\sum_{j=1}^{q-1}\frac{1}{\pi}\int_{I_j} |E(r e^{i\varphi})|^2\, d\varphi \le 2 E_2(X)`$. Applying Hölder's inequality $`\frac{1}{q}\sum_{j=1}^{q-1} a_j^{1/4} \le q^{-1/4}(\sum_{j=1}^{q-1} a_j)^{1/4}`$ to the $`F`$-integrals and adding the truncation error $`\frac{1}{q}\sum_{j=1}^{q-1}\frac{34}{\pi/(2q)} \le \frac{68}{\pi} q`$, then removing $`r^t`$ via Abel summation ($`\le 2 e`$), proves Part (2).
+
+**3. Part (3):** Apply the Erdős–Turán discrepancy inequality with parameter $`H := \min(\lfloor X^{1/4}\rfloor,\; \lceil \tilde{\eta}_0(X)^{-1/2}\rceil)`$ and plug Part (1) into each harmonic $`\omega_k = 2\pi\{k\alpha\}`$ ($`\theta_{1, k} = \pi\|k\alpha\| \ge \pi c_\alpha / k`$). Since $`k(\log k + 1)^2 \ll X^{1/4}(\log X)^2 \ll \tilde{\eta}_0(X)^2 c^2 X (\log X)^2`$ for all $`1 \le k \le H`$, summing $`\frac{1}{k}`$ over $`1 \le k \le H`$ yields $`D_X(A\alpha) \ll_{c,\alpha} H^{-1} + \frac{H}{\sqrt{X\log X}} + (\log(2H))\tilde{\eta}_0(X)^{1/2} \ll_{c,\alpha} \tilde{\eta}_0(X)^{1/2}\log(2 + \tilde{\eta}_0(X)^{-1})`$. (All truncation, $`L^{4/3}`$, and disjoint-arc $`M`$-integral constants are verified in `verify_theorem15_16.py`.) $`\blacksquare`$
 
 ---
 
-## Theorem 16 (Sharp $(\log n)^{2/3}$ Nonnegative Perturbation Barrier and Below-$\rho$ Deficit Law — Refining Filter 4)
+## Theorem 16 (Sharp $`(\log n)^{2/3}`$ Nonnegative Perturbation Barrier and Below-$`\rho`$ Deficit Law — Refining Filter 4)
 
-Theorems 12 and 12B proved that **signed** real or complex perturbations $f = \rho + g$ with exact $\{0, 1\}$-Parseval energy $\sum f \sim \sum |f|^2 \sim \frac{2}{\sqrt{\pi}}\sqrt{c N \log N}$ can achieve $O(\sqrt{\log n}(\log\log n)^{1/4})$ error everywhere in $\mathbb{N}$. We now show that **nonnegativity** immediately creates a sharp **exponent jump from $1/2$ to $2/3$** for every additive perturbation $f = \rho + h \ge \rho$ ($h \ge 0$), matched within a constant factor $2^{1/3} \approx 1.26$ by thinned Sidon constructions in $\mathbb{Z}/N\mathbb{Z}$, and forces an unconditional below-$\rho$ deficit for every nonnegative function $f \ge 0$ solving Erdős #66 (and Handoff §7b).
+Theorems 12 and 12B proved that **signed** real or complex perturbations $`f = \rho + g`$ with exact $`\{0, 1\}`$-Parseval energy $`\sum f \sim \sum |f|^2 \sim \frac{2}{\sqrt{\pi}}\sqrt{c N \log N}`$ can achieve $`O(\sqrt{\log n}(\log\log n)^{1/4})`$ error everywhere in $`\mathbb{N}`$. We now show that **nonnegativity** immediately creates a sharp **exponent jump from $`1/2`$ to $`2/3`$** for every additive perturbation $`f = \rho + h \ge \rho`$ ($`h \ge 0`$), matched within a constant factor $`2^{1/3} \approx 1.26`$ by thinned Sidon constructions in $`\mathbb{Z}/N\mathbb{Z}`$, and forces an unconditional below-$`\rho`$ deficit for every nonnegative function $`f \ge 0`$ solving Erdős #66 (and Handoff §7b).
 
-**Theorem 16.** Fix $c > 0$, let $\rho_a := \sqrt{\frac{c\log(4a)}{\pi a}}$ ($a \ge 2$, $\rho_0 = \rho_1 = 0$), and let $f : \mathbb{N} \to [0, \infty)$ be any nonnegative sequence with exact $\{0, 1\}$-Parseval energy $\sum_{a=0}^\infty f(a)^2 e^{-2a/N} = (1 + o(1))\sqrt{\frac{c}{2} N \log N}$ as $N \to \infty$. Write $e(n) := (f * f)(n) - c \log n$ ($n \ge 1$).
-1. **(Sharp $(\log n)^{2/3}$ Lower Bound for All $f \ge \rho$ in $\mathbb{N}$):** If $f(a) \ge \rho_a$ for all $a \ge a_0$, then regardless of how $h := f - \rho \ge 0$ is chosen (deterministic, algebraic, or random),
-   $$\limsup_{n \to \infty} \frac{(f * f)(n) - c \log n}{(\log n)^{2/3}} \;\ge\; (4 c^2)^{1/3} \;\approx\; 1.5874\, c^{2/3}.$$
-   In particular, **no** nonnegative perturbation $f \ge \rho$ with exact $\{0, 1\}$-Parseval energy can satisfy Handoff §7b ($|e(n)| \le K\sqrt{c\log n}$) or match the signed real chirp of Theorem 12B ($O(\sqrt{\log n}(\log\log n)^{1/4})$).
-2. **(Exact Matching Upper and Lower Bounds in $\mathbb{Z}/N\mathbb{Z}$):** In $\mathbb{Z}/N\mathbb{Z}$ with $\rho := \sqrt{\frac{c\log N}{N}}$:
-   - *(a) Lower bound:* Every $f : \mathbb{Z}/N\mathbb{Z} \to [\rho, \infty)$ with $\sum_{a} (f(a) - \rho)^2 = (1 + o(1))\sqrt{c N \log N}$ satisfies
-     $$\max_{n \in \mathbb{Z}/N\mathbb{Z}} \big((f *_{\mathbb{Z}/N\mathbb{Z}} f)(n) - c \log N\big) \;\ge\; (3 - o(1))\, c^{2/3}(\log N)^{2/3}.$$
-   - *(b) Matching Sidon construction:* For every sufficiently large $N$ ($N > \exp(1024/c)$), choosing a prime $p \in [\frac{1}{4}\sqrt{N}, \frac{1}{2}\sqrt{N}]$ (by Bertrand's postulate), the Erdős–Turán Sidon set $T = \{2 p x + (x^2 \bmod p) : 0 \le x < p\} \subset [0, N/2)$, $M := (\frac{c\log N}{2})^{1/3}$, and any subset $T' \subseteq T$ of size $m := \lfloor \sqrt{c N \log N} / M^2 \rfloor \le p$, the nonnegative function $f(a) := \rho + M \mathbf{1}_{T'}(a) \ge \rho$ satisfies $\sum f \sim \sum f^2 \sim \sqrt{c N \log N}$ and, for **every** $n \in \mathbb{Z}/N\mathbb{Z}$,
-     $$(2^{4/3} - o(1))\, c^{2/3}(\log N)^{2/3} \;\le\; (f *_{\mathbb{Z}/N\mathbb{Z}} f)(n) - c\log N \;\le\; (3 \cdot 2^{1/3} + o(1))\, c^{2/3}(\log N)^{2/3}$$
-     (tight within the universal factor $2^{1/3} \approx 1.26$; for $N = q^2 - 1$ or $q^2 + q + 1$, Bose–Chowla or Singer Sidon sets yield the same bound for all $c\log N \ge 16$).
-3. **(Unified Below-$\rho$ Deficit Law for General Nonnegative $f \ge 0$ in $\mathbb{N}$):** Let $f : \mathbb{N} \to [0, \infty)$ satisfy $\sum_{a=0}^\infty f(a)^2 e^{-2a/N} \sim \sqrt{\frac{c}{2} N \log N}$ and $(f * f)(n) = c \log n + e(n)$ with $e(n) = o(\log n)$, and let $\lambda(N) := \Phi(e^{-2/N})^{-1}\sum_{a=0}^\infty (\rho_a - f(a))_+ e^{-2a/N} \in [0, 1]$ and $\varepsilon_1(N) := (\frac{c}{2} N \log N)^{-1}\sum_{n=0}^\infty |e(n)| e^{-2n/N}$.
-   - *(a)* Unconditionally, $\lambda(N) + \frac{1}{2}\varepsilon_1(N) \ge \frac{1 - o(1)}{\sqrt{c\log N}}$; hence whenever $\varepsilon_1(N) = o((c\log N)^{-1/2})$, $\liminf_{N\to\infty} \sqrt{c\log N}\,\lambda(N) \ge 1$.
-   - *(b)* If $f(a) \ge (1 - \delta_a)\rho_a$ for all $a \ge a_0$ ($\delta_a \in [0, 1)$, $\Delta(N) := \sup_{a \ge N^{1/2}} \delta_a \to 0$) and $\varepsilon_+(N) := \sup_{n \in [N_0, N(\log N)^2]} \frac{\max(0, e(n))}{c\log n}$, then
-     $$c\log N \cdot \big(2\Delta(N) + \varepsilon_+(N)\big)\left(\Delta(N) + \frac{1}{2}\varepsilon_1(N)\right)^2 \;\ge\; 1 - o(1).$$
-     In particular, if $\max(0, e(n)) = o((\log n)^{2/3})$ (including Handoff §7b), then $\limsup_{a\to\infty} \delta_a (\log a)^{1/3} \ge (2 c)^{-1/3}$.
+**Theorem 16.** Fix $`c > 0`$, let $`\rho_a := \sqrt{\frac{c\log(4a)}{\pi a}}`$ ($`a \ge 2`$, $`\rho_0 = \rho_1 = 0`$), and let $`f : \mathbb{N} \to [0, \infty)`$ be any nonnegative sequence with exact $`\{0, 1\}`$-Parseval energy $`\sum_{a=0}^\infty f(a)^2 e^{-2a/N} = (1 + o(1))\sqrt{\frac{c}{2} N \log N}`$ as $`N \to \infty`$. Write $`e(n) := (f * f)(n) - c \log n`$ ($`n \ge 1`$).
+
+**1. (Sharp $`(\log n)^{2/3}`$ Lower Bound for All $`f \ge \rho`$ in $`\mathbb{N}`$):** If $`f(a) \ge \rho_a`$ for all $`a \ge a_0`$, then regardless of how $`h := f - \rho \ge 0`$ is chosen (deterministic, algebraic, or random),
+
+```math
+\limsup_{n \to \infty} \frac{(f * f)(n) - c \log n}{(\log n)^{2/3}} \;\ge\; (4 c^2)^{1/3} \;\approx\; 1.5874\, c^{2/3}.
+```
+
+In particular, **no** nonnegative perturbation $`f \ge \rho`$ with exact $`\{0, 1\}`$-Parseval energy can satisfy Handoff §7b ($`|e(n)| \le K\sqrt{c\log n}`$) or match the signed real chirp of Theorem 12B ($`O(\sqrt{\log n}(\log\log n)^{1/4})`$).
+
+**2. (Exact Matching Upper and Lower Bounds in $`\mathbb{Z}/N\mathbb{Z}`$):** In $`\mathbb{Z}/N\mathbb{Z}`$ with $`\rho := \sqrt{\frac{c\log N}{N}}`$:
+
+— *(a) Lower bound:* Every $`f : \mathbb{Z}/N\mathbb{Z} \to [\rho, \infty)`$ with $`\sum_{a} (f(a) - \rho)^2 = (1 + o(1))\sqrt{c N \log N}`$ satisfies
+
+```math
+\max_{n \in \mathbb{Z}/N\mathbb{Z}} \big((f *_{\mathbb{Z}/N\mathbb{Z}} f)(n) - c \log N\big) \;\ge\; (3 - o(1))\, c^{2/3}(\log N)^{2/3}.
+```
+
+— *(b) Matching Sidon construction:* For every sufficiently large $`N`$ ($`N > \exp(1024/c)`$), choosing a prime $`p \in [\frac{1}{4}\sqrt{N}, \frac{1}{2}\sqrt{N}]`$ (by Bertrand's postulate), the Erdős–Turán Sidon set $`T = \{2 p x + (x^2 \bmod p) : 0 \le x < p\} \subset [0, N/2)`$, $`M := (\frac{c\log N}{2})^{1/3}`$, and any subset $`T' \subseteq T`$ of size $`m := \lfloor \sqrt{c N \log N} / M^2 \rfloor \le p`$, the nonnegative function $`f(a) := \rho + M \mathbf{1}_{T'}(a) \ge \rho`$ satisfies $`\sum f \sim \sum f^2 \sim \sqrt{c N \log N}`$ and, for **every** $`n \in \mathbb{Z}/N\mathbb{Z}`$,
+
+```math
+(2^{4/3} - o(1))\, c^{2/3}(\log N)^{2/3} \;\le\; (f *_{\mathbb{Z}/N\mathbb{Z}} f)(n) - c\log N \;\le\; (3 \cdot 2^{1/3} + o(1))\, c^{2/3}(\log N)^{2/3}
+```
+
+(tight within the universal factor $`2^{1/3} \approx 1.26`$; for $`N = q^2 - 1`$ or $`q^2 + q + 1`$, Bose–Chowla or Singer Sidon sets yield the same bound for all $`c\log N \ge 16`$).
+
+**3. (Unified Below-$`\rho`$ Deficit Law for General Nonnegative $`f \ge 0`$ in $`\mathbb{N}`$):** Let $`f : \mathbb{N} \to [0, \infty)`$ satisfy $`\sum_{a=0}^\infty f(a)^2 e^{-2a/N} \sim \sqrt{\frac{c}{2} N \log N}`$ and $`(f * f)(n) = c \log n + e(n)`$ with $`e(n) = o(\log n)`$, and let $`\lambda(N) := \Phi(e^{-2/N})^{-1}\sum_{a=0}^\infty (\rho_a - f(a))_+ e^{-2a/N} \in [0, 1]`$ and $`\varepsilon_1(N) := (\frac{c}{2} N \log N)^{-1}\sum_{n=0}^\infty |e(n)| e^{-2n/N}`$.
+
+— *(a)* Unconditionally, $`\lambda(N) + \frac{1}{2}\varepsilon_1(N) \ge \frac{1 - o(1)}{\sqrt{c\log N}}`$; hence whenever $`\varepsilon_1(N) = o((c\log N)^{-1/2})`$, $`\liminf_{N\to\infty} \sqrt{c\log N}\,\lambda(N) \ge 1`$.
+
+— *(b)* If $`f(a) \ge (1 - \delta_a)\rho_a`$ for all $`a \ge a_0`$ ($`\delta_a \in [0, 1)`$, $`\Delta(N) := \sup_{a \ge N^{1/2}} \delta_a \to 0`$) and $`\varepsilon_+(N) := \sup_{n \in [N_0, N(\log N)^2]} \frac{\max(0, e(n))}{c\log n}`$, then
+
+```math
+c\log N \cdot \big(2\Delta(N) + \varepsilon_+(N)\big)\left(\Delta(N) + \frac{1}{2}\varepsilon_1(N)\right)^2 \;\ge\; 1 - o(1).
+```
+
+In particular, if $`\max(0, e(n)) = o((\log n)^{2/3})`$ (including Handoff §7b), then $`\limsup_{a\to\infty} \delta_a (\log a)^{1/3} \ge (2 c)^{-1/3}`$.
 
 ### Proof
 
-1. **Part (1):** Modifying $f$ on the finite set $[0, a_0)$ shifts $(f * f)(n)$ by $O_{a_0}(n^{-1/2}\sqrt{\log n}) = o(1)$ and $\sum f^2 e^{-2a/N}$ by $O_{a_0}(1)$, so without loss of generality $h := f - \rho \ge 0$ everywhere. From $f^2 - h^2 = \rho^2 + 2\rho h$, Cauchy–Schwarz gives $\sum 2\rho h\, r^{2a} \le 2(\sum \rho^2 r^{2a})^{1/2}(\sum h^2 r^{2a})^{1/2} = O_c(N^{1/4}(\log N)^{5/4}) = o(\sqrt{N\log N})$ ($r := e^{-1/N}$), so $\sum_{a=0}^\infty h(a)^2 r^{2a} = (1 + o(1))\sqrt{\frac{c}{2} N \log N}$. Suppose for contradiction that $(f * f)(n) \le c\log n + (\Lambda - \delta)(\log n)^{2/3}$ for all $n \ge n_0$, where $\Lambda := (4 c^2)^{1/3}$ and $\delta > 0$. By Theorem 12 (Part 1), $(\rho * \rho)(n) = c\log n + O_c(1)$, so for all $n \ge n_0$,
-   $$0 \;\le\; 2(\rho * h)(n) + (h * h)(n) \;\le\; (\Lambda - \delta)(\log n)^{2/3} + C_0(c).$$
-   Since $\rho, h \ge 0$, both terms on the left are nonnegative. First, multiplying $2(\rho * h)(n)$ by $r^{2n}$ and summing over $n \ge 0$ gives
-   $$2\Phi(r^2) H(r^2) \;\le\; (\Lambda - \delta + o(1))(\log N)^{2/3}\cdot\frac{N}{2} \implies H(r^2) \;\le\; \frac{\Lambda - \delta + o(1)}{4}\sqrt{\frac{2}{c}}\, N^{1/2}(\log N)^{1/6}$$
-   (using $\Phi(r^2) \sim \sqrt{\frac{c}{2} N \log N}$). Second, splitting $\sum_{n=0}^\infty (h * h)(n)^2 r^{2n}$ into $n < n_0$ ($O_{n_0}(1)$), $n > N(\log N)^2$ ($O_c(N e^{-(\log N)^2}) = o(1)$ since $(h * h)(n) \ll (\log n)^{2/3}$), and $n_0 \le n \le N(\log N)^2$ (where $(h * h)(n) \le (\Lambda - \delta + o(1))(\log N)^{2/3}$), we get
-   $$\sum_{n=0}^{\infty} (h * h)(n)^2 r^{2n} \;\le\; (\Lambda - \delta + o(1))(\log N)^{2/3} \sum_{n=0}^{\infty} (h * h)(n) r^{2n} + O_{n_0}(1) \;=\; (\Lambda - \delta + o(1))(\log N)^{2/3}\, H(r^2)^2 + O_{n_0}(1).$$
-   On the other hand, Parseval and Cauchy–Schwarz give
-   $$\sum_{n=0}^{\infty} (h * h)(n)^2 r^{2n} \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} |H(r e^{i\theta})|^4\, d\theta \;\ge\; \left(\sum_{a=0}^{\infty} h(a)^2 r^{2a}\right)^2 \;=\; \left(\frac{1}{2} - o(1)\right) c N \log N.$$
-   Combining the two bounds yields $\frac{c}{2} \le \frac{(\Lambda - \delta)^3}{8 c} + o(1)$, i.e. $(\Lambda - \delta)^3 \ge 4 c^2 = \Lambda^3$, contradiction.
+**1. Part (1):** Modifying $`f`$ on the finite set $`[0, a_0)`$ shifts $`(f * f)(n)`$ by $`O_{a_0}(n^{-1/2}\sqrt{\log n}) = o(1)`$ and $`\sum f^2 e^{-2a/N}`$ by $`O_{a_0}(1)`$, so without loss of generality $`h := f - \rho \ge 0`$ everywhere. From $`f^2 - h^2 = \rho^2 + 2\rho h`$, Cauchy–Schwarz gives $`\sum 2\rho h\, r^{2a} \le 2(\sum \rho^2 r^{2a})^{1/2}(\sum h^2 r^{2a})^{1/2} = O_c(N^{1/4}(\log N)^{5/4}) = o(\sqrt{N\log N})`$ ($`r := e^{-1/N}`$), so $`\sum_{a=0}^\infty h(a)^2 r^{2a} = (1 + o(1))\sqrt{\frac{c}{2} N \log N}`$. Suppose for contradiction that $`(f * f)(n) \le c\log n + (\Lambda - \delta)(\log n)^{2/3}`$ for all $`n \ge n_0`$, where $`\Lambda := (4 c^2)^{1/3}`$ and $`\delta > 0`$. By Theorem 12 (Part 1), $`(\rho * \rho)(n) = c\log n + O_c(1)`$, so for all $`n \ge n_0`$,
 
-2. **Part (2):** For *(a)*, put $h := f - \rho \ge 0$, $u := \frac{2\rho H(0)}{c\log N}$, and $v := \frac{\max_n (h * h)(n)}{c\log N}$. Since $(\rho * \rho)(n) \equiv c\log N$ and $2(\rho * h)(n) \equiv 2\rho H(0)$ are identically constant in $n \in \mathbb{Z}/N\mathbb{Z}$, we have $\max_n ((f * f)(n) - c\log N) = (u + v) c\log N$. Meanwhile $H(0) = \frac{u}{2}\sqrt{c N \log N}$ and Parseval gives
-   $$(1 - o(1)) c \log N \;=\; \frac{1}{N}\left(\sum h^2\right)^2 \;\le\; \frac{1}{N}\sum_{n} (h * h)(n)^2 \;\le\; (v c\log N)\cdot\frac{H(0)^2}{N} \;=\; \frac{u^2 v}{4}(c\log N)^2,$$
-   so $u^2 v \ge \frac{4 - o(1)}{c\log N}$. By AM–GM, $u + v = \frac{u}{2} + \frac{u}{2} + v \ge 3(\frac{u^2 v}{4})^{1/3} \ge \frac{3 - o(1)}{(c\log N)^{1/3}}$, proving *(a)*. For *(b)*, $T = \{2 p x + (x^2 \bmod p) : 0 \le x < p\} \subset [0, 2 p^2) \subset [0, N/2)$ is a Sidon set in $\mathbb{Z}$ (if $a_{x_1} + a_{x_2} = a_{x_3} + a_{x_4}$, no carry mod $2p$ forces $x_1 + x_2 = x_3 + x_4$ and $x_1^2 + x_2^2 \equiv x_3^2 + x_4^2 \pmod p$, hence $\{x_1, x_2\} = \{x_3, x_4\}$), and $T \subset [0, N/2)$ prevents wraparound mod $N$, so $r_{T'}(n) \in \{0, 1, 2\}$ for every $n \in \mathbb{Z}/N\mathbb{Z}$. For $N > \exp(1024/c)$, $m = \lfloor \sqrt{c N \log N} / M^2 \rfloor \le \frac{2^{5/3}}{(c\log N)^{1/6}} \cdot \frac{\sqrt{N}}{4} \le p$. Direct evaluation gives $2\rho M m = (2^{4/3} - o(1)) c^{2/3}(\log N)^{2/3}$ and $2 M^2 = 2^{1/3} c^{2/3}(\log N)^{2/3}$, summing to $(3 \cdot 2^{1/3} + o(1)) c^{2/3}(\log N)^{2/3}$ (verified directly in `verify_theorem15_16.py`).
+```math
+0 \;\le\; 2(\rho * h)(n) + (h * h)(n) \;\le\; (\Lambda - \delta)(\log n)^{2/3} + C_0(c).
+```
 
-3. **Part (3):** Write $f = \rho + h_+ - h_-$ with $h_+ := (f - \rho)_+ \ge 0$ and $h_- := (\rho - f)_+ \in [0, \rho]$. Since $0 \le f - h_+ \le \rho$, Cauchy–Schwarz again gives $\sum h_+^2 r^{2a} \sim \sqrt{\frac{c}{2} N \log N}$, and $0 \le h_+ \le f$ gives $0 \le (h_+ * h_+)(n) \le (f * f)(n) = (1 + o(1)) c\log n$. Parseval on $h_+$ forces $(\frac{1}{2} - o(1)) c N \log N \le (1 + o(1)) c\log N \cdot H_+(r^2)^2$, so $H_+(r^2) \ge \frac{1 - o(1)}{\sqrt{c\log N}}\Phi(r^2)$. From $F(r^2)^2 - \Phi(r^2)^2 = E(r^2) + R(r^2)$ we have $|F(r^2) - \Phi(r^2)| \le (\frac{1}{2}\varepsilon_1(N) + O_c((\log N)^{-1}))\Phi(r^2)$, so $\lambda(N) = \frac{H_-(r^2)}{\Phi(r^2)} = \frac{H_+(r^2) - (F(r^2) - \Phi(r^2))}{\Phi(r^2)} \ge \frac{1 - o(1)}{\sqrt{c\log N}} - \frac{1}{2}\varepsilon_1(N) - O_c((\log N)^{-1})$, proving *(a)*. For *(b)*, writing $f * f = (\rho - h_-)*(\rho - h_-) + 2(\rho - h_-)*h_+ + h_+ * h_+$ (all three terms nonnegative) and noting that $\sum_{a < N^{1/2}} \rho_a = O_c(N^{1/4}\sqrt{\log N})$ contributes $o((\log N)^{-1})$ relative error, we have $2(1 - \Delta(N))\Phi(r^2) H_+(r^2) \le (2\Delta(N) + \varepsilon_1(N) + o(1))\frac{c}{2} N \log N$ (giving $H_+(r^2) \le (\Delta(N) + \frac{1}{2}\varepsilon_1(N) + O(\Delta^2) + o(1))\Phi(r^2)$) and $(h_+ * h_+)(n) \le (2\Delta(N) + \varepsilon_+(N) + o(1)) c\log N$ on $[N_0, N(\log N)^2]$. Plugging both into Parseval on $h_+$ gives $c\log N \cdot (2\Delta(N) + \varepsilon_+(N))(\Delta(N) + \frac{1}{2}\varepsilon_1(N))^2 \ge 1 - o(1)$. $\blacksquare$
+Since $`\rho, h \ge 0`$, both terms on the left are nonnegative. First, multiplying $`2(\rho * h)(n)`$ by $`r^{2n}`$ and summing over $`n \ge 0`$ gives
+
+```math
+2\Phi(r^2) H(r^2) \;\le\; (\Lambda - \delta + o(1))(\log N)^{2/3}\cdot\frac{N}{2} \implies H(r^2) \;\le\; \frac{\Lambda - \delta + o(1)}{4}\sqrt{\frac{2}{c}}\, N^{1/2}(\log N)^{1/6}
+```
+
+(using $`\Phi(r^2) \sim \sqrt{\frac{c}{2} N \log N}`$). Second, splitting $`\sum_{n=0}^\infty (h * h)(n)^2 r^{2n}`$ into $`n < n_0`$ ($`O_{n_0}(1)`$), $`n > N(\log N)^2`$ ($`O_c(N e^{-(\log N)^2}) = o(1)`$ since $`(h * h)(n) \ll (\log n)^{2/3}`$), and $`n_0 \le n \le N(\log N)^2`$ (where $`(h * h)(n) \le (\Lambda - \delta + o(1))(\log N)^{2/3}`$), we get
+
+```math
+\sum_{n=0}^{\infty} (h * h)(n)^2 r^{2n} \;\le\; (\Lambda - \delta + o(1))(\log N)^{2/3} \sum_{n=0}^{\infty} (h * h)(n) r^{2n} + O_{n_0}(1) \;=\; (\Lambda - \delta + o(1))(\log N)^{2/3}\, H(r^2)^2 + O_{n_0}(1).
+```
+
+On the other hand, Parseval and Cauchy–Schwarz give
+
+```math
+\sum_{n=0}^{\infty} (h * h)(n)^2 r^{2n} \;=\; \frac{1}{2\pi}\int_{-\pi}^{\pi} |H(r e^{i\theta})|^4\, d\theta \;\ge\; \left(\sum_{a=0}^{\infty} h(a)^2 r^{2a}\right)^2 \;=\; \left(\frac{1}{2} - o(1)\right) c N \log N.
+```
+
+Combining the two bounds yields $`\frac{c}{2} \le \frac{(\Lambda - \delta)^3}{8 c} + o(1)`$, i.e. $`(\Lambda - \delta)^3 \ge 4 c^2 = \Lambda^3`$, contradiction.
+
+**2. Part (2):** For *(a)*, put $`h := f - \rho \ge 0`$, $`u := \frac{2\rho H(0)}{c\log N}`$, and $`v := \frac{\max_n (h * h)(n)}{c\log N}`$. Since $`(\rho * \rho)(n) \equiv c\log N`$ and $`2(\rho * h)(n) \equiv 2\rho H(0)`$ are identically constant in $`n \in \mathbb{Z}/N\mathbb{Z}`$, we have $`\max_n ((f * f)(n) - c\log N) = (u + v) c\log N`$. Meanwhile $`H(0) = \frac{u}{2}\sqrt{c N \log N}`$ and Parseval gives
+
+```math
+(1 - o(1)) c \log N \;=\; \frac{1}{N}\left(\sum h^2\right)^2 \;\le\; \frac{1}{N}\sum_{n} (h * h)(n)^2 \;\le\; (v c\log N)\cdot\frac{H(0)^2}{N} \;=\; \frac{u^2 v}{4}(c\log N)^2,
+```
+
+so $`u^2 v \ge \frac{4 - o(1)}{c\log N}`$. By AM–GM, $`u + v = \frac{u}{2} + \frac{u}{2} + v \ge 3(\frac{u^2 v}{4})^{1/3} \ge \frac{3 - o(1)}{(c\log N)^{1/3}}`$, proving *(a)*. For *(b)*, $`T = \{2 p x + (x^2 \bmod p) : 0 \le x < p\} \subset [0, 2 p^2) \subset [0, N/2)`$ is a Sidon set in $`\mathbb{Z}`$ (if $`a_{x_1} + a_{x_2} = a_{x_3} + a_{x_4}`$, no carry mod $`2p`$ forces $`x_1 + x_2 = x_3 + x_4`$ and $`x_1^2 + x_2^2 \equiv x_3^2 + x_4^2 \pmod p`$, hence $`\{x_1, x_2\} = \{x_3, x_4\}`$), and $`T \subset [0, N/2)`$ prevents wraparound mod $`N`$, so $`r_{T'}(n) \in \{0, 1, 2\}`$ for every $`n \in \mathbb{Z}/N\mathbb{Z}`$. For $`N > \exp(1024/c)`$, $`m = \lfloor \sqrt{c N \log N} / M^2 \rfloor \le \frac{2^{5/3}}{(c\log N)^{1/6}} \cdot \frac{\sqrt{N}}{4} \le p`$. Direct evaluation gives $`2\rho M m = (2^{4/3} - o(1)) c^{2/3}(\log N)^{2/3}`$ and $`2 M^2 = 2^{1/3} c^{2/3}(\log N)^{2/3}`$, summing to $`(3 \cdot 2^{1/3} + o(1)) c^{2/3}(\log N)^{2/3}`$ (verified directly in `verify_theorem15_16.py`).
+
+**3. Part (3):** Write $`f = \rho + h_+ - h_-`$ with $`h_+ := (f - \rho)_+ \ge 0`$ and $`h_- := (\rho - f)_+ \in [0, \rho]`$. Since $`0 \le f - h_+ \le \rho`$, Cauchy–Schwarz again gives $`\sum h_+^2 r^{2a} \sim \sqrt{\frac{c}{2} N \log N}`$, and $`0 \le h_+ \le f`$ gives $`0 \le (h_+ * h_+)(n) \le (f * f)(n) = (1 + o(1)) c\log n`$. Parseval on $`h_+`$ forces $`(\frac{1}{2} - o(1)) c N \log N \le (1 + o(1)) c\log N \cdot H_+(r^2)^2`$, so $`H_+(r^2) \ge \frac{1 - o(1)}{\sqrt{c\log N}}\Phi(r^2)`$. From $`F(r^2)^2 - \Phi(r^2)^2 = E(r^2) + R(r^2)`$ we have $`|F(r^2) - \Phi(r^2)| \le (\frac{1}{2}\varepsilon_1(N) + O_c((\log N)^{-1}))\Phi(r^2)`$, so $`\lambda(N) = \frac{H_-(r^2)}{\Phi(r^2)} = \frac{H_+(r^2) - (F(r^2) - \Phi(r^2))}{\Phi(r^2)} \ge \frac{1 - o(1)}{\sqrt{c\log N}} - \frac{1}{2}\varepsilon_1(N) - O_c((\log N)^{-1})`$, proving *(a)*. For *(b)*, writing $`f * f = (\rho - h_-)*(\rho - h_-) + 2(\rho - h_-)*h_+ + h_+ * h_+`$ (all three terms nonnegative) and noting that $`\sum_{a < N^{1/2}} \rho_a = O_c(N^{1/4}\sqrt{\log N})`$ contributes $`o((\log N)^{-1})`$ relative error, we have $`2(1 - \Delta(N))\Phi(r^2) H_+(r^2) \le (2\Delta(N) + \varepsilon_1(N) + o(1))\frac{c}{2} N \log N`$ (giving $`H_+(r^2) \le (\Delta(N) + \frac{1}{2}\varepsilon_1(N) + O(\Delta^2) + o(1))\Phi(r^2)`$) and $`(h_+ * h_+)(n) \le (2\Delta(N) + \varepsilon_+(N) + o(1)) c\log N`$ on $`[N_0, N(\log N)^2]`$. Plugging both into Parseval on $`h_+`$ gives $`c\log N \cdot (2\Delta(N) + \varepsilon_+(N))(\Delta(N) + \frac{1}{2}\varepsilon_1(N))^2 \ge 1 - o(1)`$. $`\blacksquare`$
 
 ---
 
-## Theorem 17 (Full-Measure Obstruction for Finite-Union & Compact-Target Quadratic Bohr Sets, and Even-Degree $d = 2m$ Generalization)
+## Theorem 17 (Full-Measure Obstruction for Finite-Union & Compact-Target Quadratic Bohr Sets, and Even-Degree $`d = 2m`$ Generalization)
 
-Theorem 13 ruled out single-window quadratic Bohr sets $A \subseteq \{a : \|\gamma a^2 - \beta\| \le \delta_a\}$ by exploiting $\mathcal{O}_1 = \{\frac{1}{2}\} \subset \mathbb{T}$ (or $\mathcal{O}_s$ for bounded $s$). For a **finite union** of $R$ windows around arbitrary centers $B = \{\beta_1, \dots, \beta_R\} \subset \mathbb{T}$ (for instance $B = \{0, \frac{1}{2}\}$, where $\frac{1}{2} \in B - B$ defeats $\mathcal{O}_1$), we exploit the **pairwise disjointness** of the dyadic odd sets $\mathcal{O}_s := \{\frac{2j + 1}{2^s} : 0 \le j < 2^{s-1}\} \subset \mathbb{T}$ ($s = 1, 2, \dots$) together with an elementary $3$-step continued-fraction parity-steering argument to rule out **all** finite unions (and all compact targets $K \subset \mathbb{T}$ whose difference set misses some $\mathcal{O}_{s_0}$) simultaneously on a **single universal full-measure set $\mathcal{G}_{\mathrm{quad}} \subseteq \mathbb{R} \setminus \mathbb{Q}$**, and extend the mechanism to arbitrary even degrees $d = 2m \ge 2$.
+Theorem 13 ruled out single-window quadratic Bohr sets $`A \subseteq \{a : \|\gamma a^2 - \beta\| \le \delta_a\}`$ by exploiting $`\mathcal{O}_1 = \{\frac{1}{2}\} \subset \mathbb{T}`$ (or $`\mathcal{O}_s`$ for bounded $`s`$). For a **finite union** of $`R`$ windows around arbitrary centers $`B = \{\beta_1, \dots, \beta_R\} \subset \mathbb{T}`$ (for instance $`B = \{0, \frac{1}{2}\}`$, where $`\frac{1}{2} \in B - B`$ defeats $`\mathcal{O}_1`$), we exploit the **pairwise disjointness** of the dyadic odd sets $`\mathcal{O}_s := \{\frac{2j + 1}{2^s} : 0 \le j < 2^{s-1}\} \subset \mathbb{T}`$ ($`s = 1, 2, \dots`$) together with an elementary $`3`$-step continued-fraction parity-steering argument to rule out **all** finite unions (and all compact targets $`K \subset \mathbb{T}`$ whose difference set misses some $`\mathcal{O}_{s_0}`$) simultaneously on a **single universal full-measure set $`\mathcal{G}_{\mathrm{quad}} \subseteq \mathbb{R} \setminus \mathbb{Q}`$**, and extend the mechanism to arbitrary even degrees $`d = 2m \ge 2`$.
 
-**Theorem 17.** For each $s \ge 1$, let $\mathcal{O}_s := \{\frac{2j + 1}{2^s} \bmod 1 : 0 \le j < 2^{s-1}\} \subset \mathbb{T} = \mathbb{R}/\mathbb{Z}$, and define
-$$\mathcal{G}_{\mathrm{quad}} \;:=\; \bigcap_{s = 1}^{\infty} \bigcap_{M = 1}^{\infty} \Big\{\gamma \in \mathbb{R} \setminus \mathbb{Q} : \exists^\infty k \ge 1 \text{ with } v_2(q_k(\gamma)) = s \text{ and } a_{k+1}(\gamma) \ge M\Big\}.$$
-1. **(Full Lebesgue Measure):** $\mathbb{R} \setminus \mathcal{G}_{\mathrm{quad}}$ has **Lebesgue measure $0$**.
-2. **(Universal Finite-Union & Compact-Target Quadratic Bohr Obstruction):** Let $\gamma \in \mathcal{G}_{\mathrm{quad}}$, let $K \subset \mathbb{T}$ be any compact subset satisfying $(K - K) \cap \mathcal{O}_{s_0} = \emptyset$ for some $s_0 \ge 1$ — which holds **automatically for every finite set** $K = \{\beta_1, \dots, \beta_R\} \subset \mathbb{T}$ with some $s_0 \in \{1, \dots, R^2 + 1\}$, as well as every compact set with $(K - K) \cap \{\frac{1}{2}\} = \emptyset$ (e.g., any arc of length $< \frac{1}{2}$). Putting $\eta_0(K) := \operatorname{dist}_{\mathbb{T}}(\mathcal{O}_{s_0}, K - K) > 0$, there exist infinitely many odd integers $n_k \to \infty$ such that
-   $$\operatorname{dist}_{\mathbb{T}}\!\big(\gamma a^2 - \gamma(n_k - a)^2,\; K - K\big) \;\ge\; \frac{1}{2}\eta_0(K) \qquad \forall a \in \{0, 1, \dots, n_k\}.$$
-   Consequently, for every sequence $\delta_a \to 0$ and every subset
-   $$A \;\subseteq\; \big\{a \in \mathbb{N} : \operatorname{dist}_{\mathbb{T}}(\gamma a^2,\; K) \le \delta_a\big\},$$
-   choosing $a_0 \ge 1$ with $\delta_x < \frac{1}{4}\eta_0(K)$ for all $x \ge a_0$ yields $r_A(n_k) \le 2 a_0 < \infty$ for all $k$ (so $\liminf_{n\to\infty} r_A(n) < \infty$, and $r_A(n_k) = 0$ identically whenever $\sup_{a \ge 1} \delta_a < \frac{1}{4}\eta_0(K)$). In particular, this rules out all finite-union quadratic Bohr sets $\bigcup_{j=1}^R \{a : \|\gamma a^2 - \beta_j\| \le \delta_a\}$ and all multivariate quadratic Bohr sets whose projection onto some coordinate $\gamma_i \in \mathcal{G}_{\mathrm{quad}}$ satisfies $(K_i - K_i) \cap \mathcal{O}_{s_0} = \emptyset$.
-3. **(Even-Degree $d = 2m \ge 4$ Well-Approximable Generalization):** For any integer $m \ge 1$ ($d = 2m$), any compact $K \subset \mathbb{T}$ with $(K - K) \cap \mathcal{O}_{s_0} = \emptyset$, and any irrational $\gamma \in \mathbb{R} \setminus \mathbb{Q}$ satisfying $v_2(q_k(\gamma)) = s_0$ and $a_{k+1}(\gamma) > \frac{2 q_k(\gamma)^{2m - 2}}{2^{2m s_0} \eta_0(K)}$ for infinitely many $k$ (a dense $G_\delta$ set of irrationals containing all Liouville numbers with $v_2(q_k) = s_0$ i.o.), every subset $A \subseteq \{a \in \mathbb{N} : \operatorname{dist}_{\mathbb{T}}(\gamma a^{2m}, K) \le \delta_a\}$ ($\delta_a \to 0$) satisfies $\liminf_{n\to\infty} r_A(n) < \infty$ (and $r_A(n_k) = 0$ i.o. whenever $\sup \delta_a < \frac{1}{4}\eta_0(K)$).
+**Theorem 17.** For each $`s \ge 1`$, let $`\mathcal{O}_s := \{\frac{2j + 1}{2^s} \bmod 1 : 0 \le j < 2^{s-1}\} \subset \mathbb{T} = \mathbb{R}/\mathbb{Z}`$, and define
+
+```math
+\mathcal{G}_{\mathrm{quad}} \;:=\; \bigcap_{s = 1}^{\infty} \bigcap_{M = 1}^{\infty} \Big\{\gamma \in \mathbb{R} \setminus \mathbb{Q} : \exists^\infty k \ge 1 \text{ with } v_2(q_k(\gamma)) = s \text{ and } a_{k+1}(\gamma) \ge M\Big\}.
+```
+
+**1. (Full Lebesgue Measure):** $`\mathbb{R} \setminus \mathcal{G}_{\mathrm{quad}}`$ has **Lebesgue measure $`0`$**.
+
+**2. (Universal Finite-Union & Compact-Target Quadratic Bohr Obstruction):** Let $`\gamma \in \mathcal{G}_{\mathrm{quad}}`$, let $`K \subset \mathbb{T}`$ be any compact subset satisfying $`(K - K) \cap \mathcal{O}_{s_0} = \emptyset`$ for some $`s_0 \ge 1`$ — which holds **automatically for every finite set** $`K = \{\beta_1, \dots, \beta_R\} \subset \mathbb{T}`$ with some $`s_0 \in \{1, \dots, R^2 + 1\}`$, as well as every compact set with $`(K - K) \cap \{\frac{1}{2}\} = \emptyset`$ (e.g., any arc of length $`< \frac{1}{2}`$). Putting $`\eta_0(K) := \operatorname{dist}_{\mathbb{T}}(\mathcal{O}_{s_0}, K - K) > 0`$, there exist infinitely many odd integers $`n_k \to \infty`$ such that
+
+```math
+\operatorname{dist}_{\mathbb{T}}\!\big(\gamma a^2 - \gamma(n_k - a)^2,\; K - K\big) \;\ge\; \frac{1}{2}\eta_0(K) \qquad \forall a \in \{0, 1, \dots, n_k\}.
+```
+
+Consequently, for every sequence $`\delta_a \to 0`$ and every subset
+
+```math
+A \;\subseteq\; \big\{a \in \mathbb{N} : \operatorname{dist}_{\mathbb{T}}(\gamma a^2,\; K) \le \delta_a\big\},
+```
+
+choosing $`a_0 \ge 1`$ with $`\delta_x < \frac{1}{4}\eta_0(K)`$ for all $`x \ge a_0`$ yields $`r_A(n_k) \le 2 a_0 < \infty`$ for all $`k`$ (so $`\liminf_{n\to\infty} r_A(n) < \infty`$, and $`r_A(n_k) = 0`$ identically whenever $`\sup_{a \ge 1} \delta_a < \frac{1}{4}\eta_0(K)`$). In particular, this rules out all finite-union quadratic Bohr sets $`\bigcup_{j=1}^R \{a : \|\gamma a^2 - \beta_j\| \le \delta_a\}`$ and all multivariate quadratic Bohr sets whose projection onto some coordinate $`\gamma_i \in \mathcal{G}_{\mathrm{quad}}`$ satisfies $`(K_i - K_i) \cap \mathcal{O}_{s_0} = \emptyset`$.
+
+**3. (Even-Degree $`d = 2m \ge 4`$ Well-Approximable Generalization):** For any integer $`m \ge 1`$ ($`d = 2m`$), any compact $`K \subset \mathbb{T}`$ with $`(K - K) \cap \mathcal{O}_{s_0} = \emptyset`$, and any irrational $`\gamma \in \mathbb{R} \setminus \mathbb{Q}`$ satisfying $`v_2(q_k(\gamma)) = s_0`$ and $`a_{k+1}(\gamma) > \frac{2 q_k(\gamma)^{2m - 2}}{2^{2m s_0} \eta_0(K)}`$ for infinitely many $`k`$ (a dense $`G_\delta`$ set of irrationals containing all Liouville numbers with $`v_2(q_k) = s_0`$ i.o.), every subset $`A \subseteq \{a \in \mathbb{N} : \operatorname{dist}_{\mathbb{T}}(\gamma a^{2m}, K) \le \delta_a\}`$ ($`\delta_a \to 0`$) satisfies $`\liminf_{n\to\infty} r_A(n) < \infty`$ (and $`r_A(n_k) = 0`$ i.o. whenever $`\sup \delta_a < \frac{1}{4}\eta_0(K)`$).
 
 ### Proof
 
-1. **Part (1) (Elementary $3$-step parity steering):** Fix integers $s \ge 1$ and $M \ge 1$, and set $B_0 := \max(2^{s+1}, M)$. Given any continued-fraction cylinder $I(a_1, \dots, a_n) \subset (0, 1)$ ($n \ge 1$), the convergent denominators satisfy $\gcd(q_{n-1}, q_n) = 1$, so at least one of $q_{n-1}, q_n$ is odd. We construct a $3$-tuple $(b_1, b_2, b_3) \in \{1, \dots, B_0\}^3$ as follows:
-   - If $q_n$ is odd, let $b_1 \in \{1, \dots, 2^{s+1}\}$ be the unique residue solving $b_1 q_n + q_{n-1} \equiv 2^s \pmod{2^{s+1}}$, and set $(b_2, b_3) := (M, 1)$. Then $q_{n+1} = b_1 q_n + q_{n-1} \equiv 2^s \pmod{2^{s+1}}$ has $v_2(q_{n+1}) = s$ exactly and $a_{n+2} = M$.
-   - If $q_n$ is even (hence $q_{n-1}$ is odd), set $b_1 := 1$ so that $q_{n+1} = q_n + q_{n-1}$ is odd, let $b_2 \in \{1, \dots, 2^{s+1}\}$ be the unique residue solving $b_2 q_{n+1} + q_n \equiv 2^s \pmod{2^{s+1}}$, and set $b_3 := M$. Then $q_{n+2} \equiv 2^s \pmod{2^{s+1}}$ has $v_2(q_{n+2}) = s$ exactly and $a_{n+3} = M$.
+**1. Part (1) (Elementary $`3`$-step parity steering):** Fix integers $`s \ge 1`$ and $`M \ge 1`$, and set $`B_0 := \max(2^{s+1}, M)`$. Given any continued-fraction cylinder $`I(a_1, \dots, a_n) \subset (0, 1)`$ ($`n \ge 1`$), the convergent denominators satisfy $`\gcd(q_{n-1}, q_n) = 1`$, so at least one of $`q_{n-1}, q_n`$ is odd. We construct a $`3`$-tuple $`(b_1, b_2, b_3) \in \{1, \dots, B_0\}^3`$ as follows:
 
-   In both cases, $q_{n+3} \le (B_0 + 1)^3 q_n$ and $q_{n+2} \le q_{n+3}$, so the subcylinder measure ratio satisfies
-   $$\frac{|I(a_1, \dots, a_n, b_1, b_2, b_3)|}{|I(a_1, \dots, a_n)|} \;=\; \frac{q_n(q_n + q_{n-1})}{q_{n+3}(q_{n+3} + q_{n+2})} \;\ge\; \frac{q_n^2}{2 q_{n+3}^2} \;\ge\; \frac{1}{2(B_0 + 1)^6} \;=:\; c(s, M) \;>\; 0.$$
-   By induction over $J$ disjoint triples $(a_{3m+1}, a_{3m+2}, a_{3m+3})$ ($m = m_0, \dots, m_0 + J - 1$), the set of $\gamma \in (0, 1) \setminus \mathbb{Q}$ failing to hit $(v_2(q_k) = s, a_{k+1} \ge M)$ for all $k \ge 3 m_0 + 1$ has Lebesgue measure at most $\lim_{J\to\infty} (1 - c(s, M))^J = 0$. Taking the countable union over $m_0 \ge 1$, integer translates $\mathbb{Z}$, and all pairs $(s, M) \in \mathbb{N}_{\ge 1}^2$ proves $\operatorname{meas}(\mathbb{R} \setminus \mathcal{G}_{\mathrm{quad}}) = 0$.
+— If $`q_n`$ is odd, let $`b_1 \in \{1, \dots, 2^{s+1}\}`$ be the unique residue solving $`b_1 q_n + q_{n-1} \equiv 2^s \pmod{2^{s+1}}`$, and set $`(b_2, b_3) := (M, 1)`$. Then $`q_{n+1} = b_1 q_n + q_{n-1} \equiv 2^s \pmod{2^{s+1}}`$ has $`v_2(q_{n+1}) = s`$ exactly and $`a_{n+2} = M`$.
 
-2. **Parts (2) and (3):** If $K = \{\beta_1, \dots, \beta_R\}$ is finite, then $|K - K| \le R^2$; because the sets $\mathcal{O}_1, \mathcal{O}_2, \dots$ are pairwise disjoint, at least one $s_0 \in \{1, \dots, R^2 + 1\}$ satisfies $(K - K) \cap \mathcal{O}_{s_0} = \emptyset$. Since $K - K$ is compact and $\mathcal{O}_{s_0}$ is finite, $\eta_0(K) := \operatorname{dist}_{\mathbb{T}}(\mathcal{O}_{s_0}, K - K) > 0$.
+— If $`q_n`$ is even (hence $`q_{n-1}`$ is odd), set $`b_1 := 1`$ so that $`q_{n+1} = q_n + q_{n-1}`$ is odd, let $`b_2 \in \{1, \dots, 2^{s+1}\}`$ be the unique residue solving $`b_2 q_{n+1} + q_n \equiv 2^s \pmod{2^{s+1}}`$, and set $`b_3 := M`$. Then $`q_{n+2} \equiv 2^s \pmod{2^{s+1}}`$ has $`v_2(q_{n+2}) = s`$ exactly and $`a_{n+3} = M`$.
 
-   For any integer $m \ge 1$ ($d = 2m$) and any odd integer $n \ge 1$, $n - a \equiv -a \pmod n$ implies $a^{2m} - (n - a)^{2m} \equiv 0 \pmod n$, so $M_{2m}(a, n) := \frac{a^{2m} - (n - a)^{2m}}{n} \in \mathbb{Z}$; moreover, since $n$ is odd, $a$ and $n - a$ have opposite parity, so $a^{2m} - (n - a)^{2m} \equiv 1 \pmod 2$ and $M_{2m}(a, n)$ is **always odd** for every $a \in \mathbb{Z}$. For $a \in \{0, 1, \dots, n\}$, $0 \le a^{2m}, (n - a)^{2m} \le n^{2m}$ gives $|M_{2m}(a, n)| \le n^{2m - 1}$.
+In both cases, $`q_{n+3} \le (B_0 + 1)^3 q_n`$ and $`q_{n+2} \le q_{n+3}`$, so the subcylinder measure ratio satisfies
 
-   Now take infinitely many $k$ with $q_k = 2^{s_0} m_k$ ($m_k$ odd) and $a_{k+1} > \frac{2 q_k^{2m - 2}}{2^{2m s_0} \eta_0(K)}$ (for $m = 1$, i.e. $d = 2$, this is simply $a_{k+1} > \frac{2}{4^{s_0}\eta_0(K)}$, guaranteed by $\gamma \in \mathcal{G}_{\mathrm{quad}}$). Set $n_k := m_k = q_k / 2^{s_0} \to \infty$ (odd). Since $\gcd(p_k, q_k) = 1$, $p_k$ is odd, and $n_k \gamma = \frac{p_k}{2^{s_0}} + \frac{\theta_k}{2^{s_0}}$ with $|\theta_k| < q_{k+1}^{-1} < (a_{k+1} q_k)^{-1}$. Thus for every $a \in \{0, 1, \dots, n_k\}$:
-   $$\gamma a^{2m} - \gamma(n_k - a)^{2m} \;=\; M_{2m}(a, n_k)\,\frac{p_k}{2^{s_0}} + M_{2m}(a, n_k)\,\frac{\theta_k}{2^{s_0}}.$$
-   Because $M_{2m}(a, n_k) p_k$ is odd, the first term lies in $\mathcal{O}_{s_0} \pmod 1$, while the second term has magnitude at most
-   $$\frac{n_k^{2m - 1} |\theta_k|}{2^{s_0}} \;<\; \frac{q_k^{2m - 1}}{2^{2m s_0} a_{k+1} q_k} \;=\; \frac{q_k^{2m - 2}}{2^{2m s_0} a_{k+1}} \;<\; \frac{1}{2}\eta_0(K).$$
-   Hence $\operatorname{dist}_{\mathbb{T}}(\gamma a^{2m} - \gamma(n_k - a)^{2m},\; K - K) \ge \frac{1}{2}\eta_0(K)$ for all $a \in \{0, 1, \dots, n_k\}$. If $a, b \in A$ satisfy $a + b = n_k$, picking $\beta_a, \beta_b \in K$ with $\|\gamma a^{2m} - \beta_a\| \le \delta_a$ and $\|\gamma b^{2m} - \beta_b\| \le \delta_b$ forces $\frac{1}{2}\eta_0(K) \le \|(\gamma a^{2m} - \gamma b^{2m}) - (\beta_a - \beta_b)\| \le \delta_a + \delta_b$, impossible for $a, b \ge a_0$ (where $\delta_x < \frac{1}{4}\eta_0(K)$ for $x \ge a_0$). Hence $r_A(n_k) \le 2 a_0$ for all $k$, and $r_A(n_k) = 0$ identically whenever $\sup_{a \ge 1} \delta_a < \frac{1}{4}\eta_0(K)$. *(Remark: When all centers $\beta_1, \dots, \beta_R$ are rational with common denominator $Q \ge 1$, $\operatorname{dist}_{\mathbb{T}}(\gamma a^2, K) \le \delta_a$ implies $\|(Q\gamma) a^2\| \le Q\delta_a \to 0$, so Theorem 13(2) immediately rules out all $\gamma$ with $Q\gamma \notin \mathcal{E}_{\mathrm{dyad}}$ — including **every** badly approximable / quadratic irrational $\gamma \in \mathbf{Bad}$, since $Q\cdot\mathbf{Bad} = \mathbf{Bad}$.)* (All $3$-step steering states, cylinder ratios, finite-union tests on $\pi, e, \ln 2$, and $M_{2m}$ factorizations are verified directly in `verify_theorem17_union_bohr.py`.) $\blacksquare$
+```math
+\frac{|I(a_1, \dots, a_n, b_1, b_2, b_3)|}{|I(a_1, \dots, a_n)|} \;=\; \frac{q_n(q_n + q_{n-1})}{q_{n+3}(q_{n+3} + q_{n+2})} \;\ge\; \frac{q_n^2}{2 q_{n+3}^2} \;\ge\; \frac{1}{2(B_0 + 1)^6} \;=:\; c(s, M) \;>\; 0.
+```
+
+By induction over $`J`$ disjoint triples $`(a_{3m+1}, a_{3m+2}, a_{3m+3})`$ ($`m = m_0, \dots, m_0 + J - 1`$), the set of $`\gamma \in (0, 1) \setminus \mathbb{Q}`$ failing to hit $`(v_2(q_k) = s, a_{k+1} \ge M)`$ for all $`k \ge 3 m_0 + 1`$ has Lebesgue measure at most $`\lim_{J\to\infty} (1 - c(s, M))^J = 0`$. Taking the countable union over $`m_0 \ge 1`$, integer translates $`\mathbb{Z}`$, and all pairs $`(s, M) \in \mathbb{N}_{\ge 1}^2`$ proves $`\operatorname{meas}(\mathbb{R} \setminus \mathcal{G}_{\mathrm{quad}}) = 0`$.
+
+**2. Parts (2) and (3):** If $`K = \{\beta_1, \dots, \beta_R\}`$ is finite, then $`|K - K| \le R^2`$; because the sets $`\mathcal{O}_1, \mathcal{O}_2, \dots`$ are pairwise disjoint, at least one $`s_0 \in \{1, \dots, R^2 + 1\}`$ satisfies $`(K - K) \cap \mathcal{O}_{s_0} = \emptyset`$. Since $`K - K`$ is compact and $`\mathcal{O}_{s_0}`$ is finite, $`\eta_0(K) := \operatorname{dist}_{\mathbb{T}}(\mathcal{O}_{s_0}, K - K) > 0`$.
+
+For any integer $`m \ge 1`$ ($`d = 2m`$) and any odd integer $`n \ge 1`$, $`n - a \equiv -a \pmod n`$ implies $`a^{2m} - (n - a)^{2m} \equiv 0 \pmod n`$, so $`M_{2m}(a, n) := \frac{a^{2m} - (n - a)^{2m}}{n} \in \mathbb{Z}`$; moreover, since $`n`$ is odd, $`a`$ and $`n - a`$ have opposite parity, so $`a^{2m} - (n - a)^{2m} \equiv 1 \pmod 2`$ and $`M_{2m}(a, n)`$ is **always odd** for every $`a \in \mathbb{Z}`$. For $`a \in \{0, 1, \dots, n\}`$, $`0 \le a^{2m}, (n - a)^{2m} \le n^{2m}`$ gives $`|M_{2m}(a, n)| \le n^{2m - 1}`$.
+
+Now take infinitely many $`k`$ with $`q_k = 2^{s_0} m_k`$ ($`m_k`$ odd) and $`a_{k+1} > \frac{2 q_k^{2m - 2}}{2^{2m s_0} \eta_0(K)}`$ (for $`m = 1`$, i.e. $`d = 2`$, this is simply $`a_{k+1} > \frac{2}{4^{s_0}\eta_0(K)}`$, guaranteed by $`\gamma \in \mathcal{G}_{\mathrm{quad}}`$). Set $`n_k := m_k = q_k / 2^{s_0} \to \infty`$ (odd). Since $`\gcd(p_k, q_k) = 1`$, $`p_k`$ is odd, and $`n_k \gamma = \frac{p_k}{2^{s_0}} + \frac{\theta_k}{2^{s_0}}`$ with $`|\theta_k| < q_{k+1}^{-1} < (a_{k+1} q_k)^{-1}`$. Thus for every $`a \in \{0, 1, \dots, n_k\}`$:
+
+```math
+\gamma a^{2m} - \gamma(n_k - a)^{2m} \;=\; M_{2m}(a, n_k)\,\frac{p_k}{2^{s_0}} + M_{2m}(a, n_k)\,\frac{\theta_k}{2^{s_0}}.
+```
+
+Because $`M_{2m}(a, n_k) p_k`$ is odd, the first term lies in $`\mathcal{O}_{s_0} \pmod 1`$, while the second term has magnitude at most
+
+```math
+\frac{n_k^{2m - 1} |\theta_k|}{2^{s_0}} \;<\; \frac{q_k^{2m - 1}}{2^{2m s_0} a_{k+1} q_k} \;=\; \frac{q_k^{2m - 2}}{2^{2m s_0} a_{k+1}} \;<\; \frac{1}{2}\eta_0(K).
+```
+
+Hence $`\operatorname{dist}_{\mathbb{T}}(\gamma a^{2m} - \gamma(n_k - a)^{2m},\; K - K) \ge \frac{1}{2}\eta_0(K)`$ for all $`a \in \{0, 1, \dots, n_k\}`$. If $`a, b \in A`$ satisfy $`a + b = n_k`$, picking $`\beta_a, \beta_b \in K`$ with $`\|\gamma a^{2m} - \beta_a\| \le \delta_a`$ and $`\|\gamma b^{2m} - \beta_b\| \le \delta_b`$ forces $`\frac{1}{2}\eta_0(K) \le \|(\gamma a^{2m} - \gamma b^{2m}) - (\beta_a - \beta_b)\| \le \delta_a + \delta_b`$, impossible for $`a, b \ge a_0`$ (where $`\delta_x < \frac{1}{4}\eta_0(K)`$ for $`x \ge a_0`$). Hence $`r_A(n_k) \le 2 a_0`$ for all $`k`$, and $`r_A(n_k) = 0`$ identically whenever $`\sup_{a \ge 1} \delta_a < \frac{1}{4}\eta_0(K)`$. *(Remark: When all centers $`\beta_1, \dots, \beta_R`$ are rational with common denominator $`Q \ge 1`$, $`\operatorname{dist}_{\mathbb{T}}(\gamma a^2, K) \le \delta_a`$ implies $`\|(Q\gamma) a^2\| \le Q\delta_a \to 0`$, so Theorem 13(2) immediately rules out all $`\gamma`$ with $`Q\gamma \notin \mathcal{E}_{\mathrm{dyad}}`$ — including **every** badly approximable / quadratic irrational $`\gamma \in \mathbf{Bad}`$, since $`Q\cdot\mathbf{Bad} = \mathbf{Bad}`$.)* (All $`3`$-step steering states, cylinder ratios, finite-union tests on $`\pi, e, \ln 2`$, and $`M_{2m}`$ factorizations are verified directly in `verify_theorem17_union_bohr.py`.) $`\blacksquare`$
