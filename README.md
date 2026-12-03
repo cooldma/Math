@@ -22,14 +22,14 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   (arXiv:2611.32519) that F_m ∉ 𝒜 = {n : n | F₁+⋯+Fₙ} for odd m ≥ 5. The counterexamples are m = 743 · 1579991745839949349 and
   m = 197 · 222087470150943658753, found by a structured m = k·P search that factors F_k ± t. An exhaustive sieve shows there is no
   counterexample below 10¹³.
-* [`Erdos66-log-reps/`](Erdos66-log-reps/): 33 audited theorems and 24 verification scripts on Erdős Problem #66
+* [`Erdos66-log-reps/`](Erdos66-log-reps/): 34 audited theorems and 25 verification scripts on Erdős Problem #66
   (whether $`(1_A * 1_A)(n)/\log n \to c \neq 0`$ for some $`A \subseteq \mathbb{N}`$, which remains open), including optimal
   $`(3+o(1))\sqrt{c\log N}`$ resolutions in $`\mathbb{F}_{q_0^r}^2`$, $`O((\log N)^{2/3})`$ in all prime $`\mathbb{F}_p^2`$,
   $`O((\log N)^{2/3}(\log\log N)^{1/3})`$ in cyclic $`\mathbb{Z}/(L_1 L_3 p^2)\mathbb{Z}`$, $`O((\log P)^{3/4}(\log\log P)^{1/4})`$ in all prime $`\mathbb{Z}/P\mathbb{Z}`$,
   global sharp $`\limsup = c`$ and dual global sharp $`\liminf = c`$ + quantitative density-$`1`$ constructions in $`\mathbb{N}`$,
   unconditional $`\Gamma \ge 1.0450 > 1`$ beating Erdős–Sárközy/Horváth via closed-form Cayley–Szegő Parseval, Beurling–Selberg short-interval/gap/Weyl-sum/AP/Dirichlet-character bounds (up to $`q = o(\log X)`$ in $`L^2`$),
   a sharp nonnegative dip phase diagram down to $`\sqrt{c\log N}`$ vs. a strictly real $`O(\sqrt{c\log n})`$ dyadic chirp, full-measure
-  polynomial/quadratic Bohr obstructions, and impossibilities for block-stratified/hypergeometric sets, all Hermitian Determinantal
+  shrinking & macroscopic antipode-free quadratic Bohr obstructions + dense-$`G_\delta`$ all-degree polynomial equidistribution, and impossibilities for block-stratified/hypergeometric sets, all Hermitian Determinantal
   Point Processes, overlapping perturbed lattices, renewal processes, and all $`\beta`$-mixing / $`\phi`$-mixing / Markov / 1D Gibbs / hard-core / $`m`$-dependent random sets.
 * [`PatternMinerKL-2611.33966/`](PatternMinerKL-2611.33966/): settles both open Kazhdan–Lusztig conjectures of arXiv:2611.33966
   (PatternMiner, App. B.6.2). **B.6.1 is false.** The S₁₀ pair x = (4,3,2,1,9,8,7,6,10,5), w = (7,8,9,2,10,3,4,5,6,1) has genus

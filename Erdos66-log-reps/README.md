@@ -8,7 +8,7 @@
 
 exists for some real constant $`c \neq 0`$, where $`r_A(n) = (1_A * 1_A)(n) = |\{(a, b) \in A \times A : a + b = n\}|`$.
 
-**Status:** Full Erdős Problem #66 over $`\mathbb{N}`$ (and the intermediate $`\sqrt{\log n}`$-window problem $`|r_A(n) - c \log n| \le K \sqrt{c \log n}`$ over $`\mathbb{N}`$ and prime $`\mathbb{Z}/P\mathbb{Z}`$) remains **open**. This directory presents **33 rigorously proved, line-by-line audited theorems** (plus Corollary 11A, Lemmas 1.1, 6.1, 20.1, 20.2, 21.1, 23.1, and 3 structural obstruction propositions) with **24 independent computational verification scripts**, establishing:
+**Status:** Full Erdős Problem #66 over $`\mathbb{N}`$ (and the intermediate $`\sqrt{\log n}`$-window problem $`|r_A(n) - c \log n| \le K \sqrt{c \log n}`$ over $`\mathbb{N}`$ and prime $`\mathbb{Z}/P\mathbb{Z}`$) remains **open**. This directory presents **34 rigorously proved, line-by-line audited theorems** (plus Corollary 11A, Lemmas 1.1, 6.1, 20.1, 20.2, 21.1, 23.1, 24.1, and 3 structural obstruction propositions) with **25 independent computational verification scripts**, establishing:
 - affirmative resolutions in all finite settings ($`\mathbb{F}_q^2`$ down to the exact optimal Parseval floor $`(3 + o(1))\sqrt{c \log N}`$, all finite cyclic groups $`\mathbb{Z}/N\mathbb{Z}`$ including all primes $`P`$, almost-power-width integer intervals $`[X \exp(-\frac{\log X}{\omega(X)}), X]`$, global sharp upper bound $`\limsup r_A/\log = c`$, global sharp lower bound $`\liminf r_S/\log = c`$ with quantitative full natural density $`1`$, exact zero-exception bipartite $`1_A * 1_B`$, and strictly real-valued analytic chirps reaching the exact $`O(\sqrt{c \log n})`$ floor everywhere in $`\mathbb{N}`$);
 - unconditional analytic, probabilistic, Diophantine, and structural obstructions on every hypothetical solution $`A \subseteq \mathbb{N}`$ (improving the Erdős–Sárközy / Horváth constant $`1`$ to $`\Gamma \ge 1.0450 > 1`$ via the shifted-Euler operator $`G_{1/4}`$ and closed-form Cayley–Szegő outer factor, quantitative Beurling–Selberg short-interval / max-gap / counting-function / Weyl-sum / AP / Dirichlet-character / Bohr-discrepancy bounds, sharp nonnegative dip phase diagrams, full-measure polynomial/quadratic Bohr obstructions, and impossibilities for arbitrary block-stratified/hypergeometric sets, all Hermitian Determinantal Point Processes, overlapping perturbed lattices, renewal processes, and all $`\beta`$-mixing / $`\phi`$-mixing / Markov / 1D Gibbs / hard-core / $`m`$-dependent random sets);
 - the **Four-Filter Vise**, proving precisely why 14 standard disproof toolkits fail and what exact combination of properties ($`1_A \in \{0, 1\}`$ plus $`\mathbb{N}`$ causality/multi-scale geometry) any genuine disproof must fuse.
@@ -52,6 +52,7 @@ Full proofs are in [`results.md`](results.md), and the chronological research lo
 | **Theorem 21** | NA of overlapping set indicators + even/odd renewal-bridge conditioning + Esscher tilt | Rules out **both** arbitrary overlapping perturbed deterministic sequences $`\{x_k + \xi_k\}`$ (even with massive multi-cell overlap and zero separation on $`X`$) and **renewal processes** $`a_k = \sum_{j=1}^k G_j`$ with infinite-range global dependence (down to minimal $`1`$-bit gaps $`G_j \in \{g_j, g_j + 1\}`$): $`\mathbb{P}(\lim r_A/\log = c) = 0`$ | [`verify/verify_theorem21_perturbed_renewal.py`](verify/verify_theorem21_perturbed_renewal.py) |
 | **Theorem 22** | Integrated Beurling–Selberg $`\widetilde{W}_\pm`$ + disjoint-arc Hölder $`(4/3, 4)`$ + Gauss sums | Cube-power upgrade to **unweighted $`L^2`$ AP equidistribution** up to $`q = o(\log X)`$ ($`o(\eta(X)^{-2})`$ generally), universal residue-class coverage $`\lvert A_X \bmod q \rvert \gg \min(q, \frac{\sqrt{q}}{\eta(X)}, \sqrt{X})`$ for all $`2 \le q \le X`$, and growing-modulus primitive Dirichlet character decay + $`L^2`$ character large sieve | [`verify/verify_theorem22_modular_l2.py`](verify/verify_theorem22_modular_l2.py) |
 | **Theorem 23** | $`K`$-block Berbee TV decoupling + tail $`0\text{--}1`$ law + two-regime Esscher IVT / dyadic-bucket tilt | Rules out **all** polynomially/exponentially $`\beta`$-mixing, $`\phi`$-mixing, $`m`$-dependent, finite-order Markov, and 1D finite-range Gibbs / Ising / hard-core random sets (with arbitrary local clustering/repulsion and arbitrary sparse deterministic core of size $`o(\sqrt{M\log M})`$), plus explicit a.s. overshoot $`\limsup r_A/\log \ge \alpha_{\mathrm{mix}}(c,\gamma)\cdot c > c`$ | [`verify/verify_theorem23_mixing_gibbs.py`](verify/verify_theorem23_mixing_gibbs.py) |
+| **Theorem 24** | Quadratic antipode identity + CF parity cylinders + Lemma 24.1 + Thm 22 | **Full-measure** macroscopic antipode-free quadratic impossibility ($`K \cap (K+\frac{1}{2}) = \emptyset`$, measure up to $`\frac{1}{2}`$, forcing $`r_A(q_k)=0`$ i.o.; and for **every** irrational $`\gamma`$ + a.e. $`\alpha`$ on $`\gamma a^2 + \alpha a`$), plus **dense-$`G_\delta`$** all-degree ($`d \ge 2`$) polynomial Weyl-sum decay & macroscopic equidistribution (cannot avoid any open arc) | [`verify/verify_theorem24_macro_poly_bohr.py`](verify/verify_theorem24_macro_poly_bohr.py) |
 
 ## Running Verifications
 
@@ -81,12 +82,13 @@ python verify/verify_theorem20_dpp.py
 python verify/verify_theorem21_perturbed_renewal.py
 python verify/verify_theorem22_modular_l2.py
 python verify/verify_theorem23_mixing_gibbs.py
+python verify/verify_theorem24_macro_poly_bohr.py
 ```
 
 ## Directory Layout
 
-- [`results.md`](results.md): Complete line-by-line audited proofs of all 33 theorems, Corollary 11A, Lemmas 1.1/6.1/20.1/20.2/21.1/23.1, and Propositions 5A–5C.
+- [`results.md`](results.md): Complete line-by-line audited proofs of all 34 theorems, Corollary 11A, Lemmas 1.1/6.1/20.1/20.2/21.1/23.1/24.1, and Propositions 5A–5C.
 - [`notes.md`](notes.md): Chronological research log, Four-Filter Vise, dead ends, and diagnostic measurements.
-- [`verify/`](verify/): 24 standalone Python verification scripts certifying identities, bounds, and explicit constructions.
+- [`verify/`](verify/): 25 standalone Python verification scripts certifying identities, bounds, and explicit constructions.
 - [`experiments/`](experiments/): C++ simulated-annealing / multiscale diagnostics (`diag_zn.cpp`, `opt_zp_prefix.cpp`, `exp_multiscale_diag.cpp`) and exploratory Python scripts (`test_*.py`).
 - [`references/`](references/): Parallel-run handoff documents (`HANDOFF_from_parallel_run.md`, `SIR_analysis.md`) referenced and audited in `notes.md` and `results.md`.

@@ -2783,3 +2783,116 @@ contradicting $`\mathbb{P}(E_{\mathrm{good}}(M)) \ge 1 - \delta > \frac{2}{3}`$ 
 ```
 
 Applying the standard binary Esscher tilt at $`\lambda := \log \alpha > 0`$ with window $`[\alpha(1 - \varepsilon)\mu_n^{\mathrm{iso}},\, \alpha(1 + \varepsilon)\mu_n^{\mathrm{iso}}]`$ (choosing $`\delta, \varepsilon`$ small enough so the lower endpoint exceeds $`\frac{1}{2}\alpha' c \log M`$ for a given $`1 < \alpha' < \alpha`$) gives diagonal second moment $`\le M^{\frac{c}{2}(\alpha\log\alpha - \alpha + 1) + \eta} = M^{\frac{1}{2} - \gamma - 2\eta}`$, while the average collision exponent over $`I_M^2`$ is $`O(L M^{-1/2} (\log M)^{3/2}) = O(M^{-(\frac{1}{2} - \gamma)}(\log M)^{3/2})`$. Hence bad pairs contribute $`O(M^{-\eta}) = o(1)`$, and Paley–Zygmund plus Lemma 23.1(1) yields $`\mathbb{P}(\max_{n \in I_M} r_A(n) \ge \alpha' c \log M) \ge \frac{1}{2} - o(1)`$ for all large $`M`$. By Fatou's lemma and Lemma 23.1(2) (tail $`0\text{--}1`$ law), $`\mathbb{P}(\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha' c) = 1`$; letting $`\alpha' \uparrow \alpha_{\mathrm{mix}}(c, \gamma)`$ along a countable sequence completes Part (2). (Exact $`K`$-block Berbee TV decoupling, Case 1 IVT and Case 2 Chebyshev bounds, and empirical overshoot across 1D hard-core Gibbs, soft-core Gibbs, attractive burst $`m`$-dependent, and persistent Markov + deterministic-core models are verified in `verify_theorem23_mixing_gibbs.py`.) $`\blacksquare`$
+
+
+---
+
+## Theorem 24 (Full-Measure Macroscopic Antipode-Free Quadratic Bohr Impossibility & Dense-$`G_\delta`$ All-Degree Polynomial Equidistribution)
+
+Theorems 13 and 17 ruled out quadratic and polynomial Bohr sets confined to **shrinking** target windows of width $`\delta_a \to 0`$. Here we lift the obstruction to **macroscopic** sets of fixed positive measure (up to half of $`\mathbb{T}`$ on full Lebesgue measure, and avoiding **any** open arc of arbitrarily small positive width on a dense $`G_\delta`$).
+
+**Lemma 24.1 (Elementary Complete Polynomial Exponential Sum Bound).** For every integer $`d \ge 2`$, every prime $`q > d`$, and every polynomial $`f(r) = a_d r^d + \dots + a_1 r + a_0 \in \mathbb{F}_q[r]`$ with $`a_d \not\equiv 0 \pmod q`$,
+
+```math
+\left|\sum_{r = 0}^{q - 1} e\!\left(\frac{f(r)}{q}\right)\right| \;\le\; 2\, q^{1 - 2^{-(d - 1)}}, \qquad e(t) := e^{2\pi i t}.
+```
+
+*Proof.* Induction on $`d`$. For $`d = 2`$, squaring and shifting $`r \mapsto r + h`$ gives
+
+```math
+\left|\sum_{r \in \mathbb{F}_q} e\!\left(\frac{f(r)}{q}\right)\right|^2 \;=\; \sum_{h \in \mathbb{F}_q} e\!\left(\frac{a_2 h^2 + a_1 h}{q}\right) \sum_{r \in \mathbb{F}_q} e\!\left(\frac{2 a_2 h r}{q}\right) \;=\; q,
+```
+
+since $`2 a_2 \not\equiv 0 \pmod q`$ makes the inner sum vanish for all $`h \not\equiv 0 \pmod q`$; hence $`|S_2(f)| = q^{1/2} \le 2 q^{1 - 1/2}`$. For $`d \ge 3`$, the same shift yields $`|S_d(f)|^2 = q + \sum_{h \in \mathbb{F}_q^\times} S_{d - 1}(\Delta_h f)`$, where $`\Delta_h f(r) := f(r + h) - f(r)`$ has degree $`d - 1`$ and leading coefficient $`d a_d h \not\equiv 0 \pmod q`$ (since $`q > d`$). By the induction hypothesis,
+
+```math
+\big|S_d(f)\big|^2 \;\le\; q + (q - 1)\cdot 2\,q^{1 - 2^{-(d - 2)}} \;<\; 3\,q^{2 - 2^{-(d - 2)}} \;<\; 4\,q^{2 - 2^{-(d - 2)}},
+```
+
+and taking square roots gives $`|S_d(f)| < 2\,q^{1 - 2^{-(d - 1)}}`$. $`\square`$
+
+**Theorem 24.** Let $`\mathbb{T} = \mathbb{R}/\mathbb{Z}`$.
+
+**1. (Full-Measure Macroscopic Antipode-Free Quadratic Impossibility — Not Even an Asymptotic Basis):** Let $`\mathcal{G}_{\mathrm{odd}} \subset \mathbb{R}`$ be the set of all $`\gamma \in \mathbb{R}`$ for which $`2\gamma`$ has infinitely many continued-fraction convergents $`p_k / q_k`$ with $`p_k q_k`$ **odd** and $`q_{k+1}/q_k \to \infty`$. Then $`\mathbb{R} \setminus \mathcal{G}_{\mathrm{odd}}`$ has **Lebesgue measure zero**, and for every $`\gamma \in \mathcal{G}_{\mathrm{odd}}`$ and every closed **antipode-free** set $`K \subset \mathbb{T}`$ (meaning $`K \cap (K + \frac{1}{2}) = \emptyset`$, which permits Lebesgue measure arbitrarily close to $`\frac{1}{2}`$, e.g. any closed subinterval of length $`< \frac{1}{2}`$), every subset
+
+```math
+A \;\subseteq\; \big\{a \in \mathbb{N} : \gamma a^2 \bmod 1 \in K\big\}
+```
+
+satisfies $`r_A(q_k) = 0`$ for infinitely many $`k`$ (so $`A`$ is not even an asymptotic basis of order $`2`$, and in particular cannot solve Erdős Problem #66). More generally, if $`m K \cap (m K + \frac{1}{2}) = \emptyset`$ for some integer $`m \ge 1`$, the same conclusion holds for every $`\gamma \in \frac{1}{m}\mathcal{G}_{\mathrm{odd}}`$.
+
+**2. (Every Irrational $`\gamma`$ and Almost Every $`\alpha`$ — Macroscopic Inhomogeneous Quadratic Impossibility):** For **every** irrational $`\gamma \in \mathbb{R} \setminus \mathbb{Q}`$ (with zero exceptions — including badly approximable numbers such as $`\sqrt{2}`$ and $`\frac{1+\sqrt{5}}{2}`$) and **Lebesgue-almost every** $`\alpha \in \mathbb{R}`$, for every closed antipode-free set $`K \subset \mathbb{T}`$, every subset
+
+```math
+A \;\subseteq\; \big\{a \in \mathbb{N} : (\gamma a^2 + \alpha a) \bmod 1 \in K\big\}
+```
+
+satisfies $`r_A(n) = 0`$ for infinitely many odd integers $`n`$.
+
+**3. (Unconditional All-Degree Polynomial Weyl-Sum Decay & Macroscopic Equidistribution on a Dense $`G_\delta`$):** Fix any integer $`d \ge 2`$. Let $`A \subseteq \mathbb{N}`$ be any solution of $`L^2`$-Cesàro Erdős #66 ($`\eta(X) \to 0`$). There exists a dense $`G_\delta`$ subset $`\mathcal{L}_d(A) \subset \mathbb{R}`$ (which can be taken to be the **universal** $`A`$-independent dense $`G_\delta`$ set $`\mathcal{L}_d^* := \bigcap_{M=1}^\infty \bigcup_{q \ge M\text{ prime}} \bigcup_{(p, q)=1} (\frac{p}{q} - e^{-2 d q^2},\, \frac{p}{q} + e^{-2 d q^2})`$ whenever $`\Gamma < \infty`$) such that for every $`\gamma \in \mathcal{L}_d(A)`$, there exists a sequence of scales $`X_k \to \infty`$ along which the polynomial sequence $`\{\gamma a^d \bmod 1 : a \in A \cap [1, X_k]\}`$ converges weakly to Lebesgue measure on $`\mathbb{T}`$:
+
+```math
+\lim_{k \to \infty} \frac{1}{|A \cap [1, X_k]|} \sum_{a \in A \cap [1, X_k]} e\!\left(m \gamma a^d\right) \;=\; 0 \qquad \forall m \in \mathbb{Z} \setminus \{0\}.
+```
+
+The identical conclusion holds for general degree-$`d`$ polynomials $`P(a) = \gamma a^d + \alpha_{d-1} a^{d-1} + \dots + \alpha_1 a`$ on a dense $`G_\delta`$ in $`\mathbb{R}^d`$. In particular, for every $`\gamma \in \mathcal{L}_d(A)`$, $`A`$ cannot avoid **any** open arc $`(\beta - \delta, \beta + \delta) \subset \mathbb{T}`$ of any positive width $`2\delta > 0`$ along $`\gamma a^d \bmod 1`$, nor maintain any persistent nonzero $`d`$-th-degree Weyl bias.
+
+### Proof
+
+**Part 1.** *Exact antipode identity:* Let $`p_k / q_k`$ be a convergent of $`2\gamma`$ with $`p_k q_k`$ odd, so $`2\gamma = \frac{p_k}{q_k} + \frac{\theta_k}{q_k^2}`$ where $`|\theta_k| < \frac{q_k}{q_{k+1}}`$. For any integers $`a, b \ge 0`$ with $`a + b = q_k`$,
+
+```math
+\gamma a^2 - \gamma b^2 \;=\; \gamma (a + b)(a - b) \;=\; \left(\frac{p_k}{2} + \frac{\theta_k}{2 q_k}\right)(2a - q_k) \;=\; p_k a - \frac{p_k q_k}{2} + \theta_k\!\left(\frac{a}{q_k} - \frac{1}{2}\right).
+```
+
+Since $`p_k a \in \mathbb{Z}`$, $`p_k q_k`$ is odd, and $`|\frac{a}{q_k} - \frac{1}{2}| \le \frac{1}{2}`$, we have $`\|\gamma a^2 - \gamma b^2 - \frac{1}{2}\| \le \frac{1}{2}|\theta_k| < \frac{q_k}{2 q_{k+1}}`$. Because $`K`$ is compact and $`K \cap (K + \frac{1}{2}) = \emptyset`$, the distance $`\delta_K := \min_{x, y \in K} \|x - y - \frac{1}{2}\| > 0`$. Hence whenever $`\frac{q_k}{2 q_{k+1}} < \delta_K`$, no pair $`(a, b) \in A \times A`$ can satisfy $`a + b = q_k`$, forcing $`r_A(q_k) = 0`$. Replacing $`\gamma`$ by $`m\gamma`$ yields the $`m K`$ statement.
+
+*Full Lebesgue measure of $`\mathcal{G}_{\mathrm{odd}}`$:* By periodicity and scaling, it suffices to show that for every fixed integers $`M \ge 2`$ and $`K_0 \ge 1`$, the set $`E_{M, K_0} \subset (0, 1) \setminus \mathbb{Q}`$ of irrationals $`x = [0; a_1, a_2, \dots]`$ having no index $`k \ge K_0`$ with $`p_k q_k`$ odd and $`a_{k+1} \ge M`$ has Lebesgue measure $`0`$. Take any continued-fraction cylinder $`I_k := I(a_1, \dots, a_k)`$ with $`k \ge K_0`$; its endpoints are $`\frac{p_k}{q_k}`$ and $`\frac{p_k + p_{k-1}}{q_k + q_{k-1}}`$, giving length $`|I_k| = \frac{1}{q_k(q_k + q_{k-1})} \in [\frac{1}{2 q_k^2}, \frac{1}{q_k^2}]`$. Because $`p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}`$, the vectors $`(p_{k-1}, q_{k-1})`$ and $`(p_k, q_k)`$ are distinct nonzero elements of $`\mathbb{F}_2^2`$.
+- If $`(p_k, q_k) \equiv (1, 1) \pmod 2`$, then $`J := \bigcup_{a \ge M} I(a_1, \dots, a_k, a) \subset I_k \setminus E_{M, K_0}`$ has endpoints $`\frac{p_k}{q_k}`$ and $`\frac{M p_k + p_{k-1}}{M q_k + q_{k-1}}`$, hence $`|J| = \frac{1}{q_k(M q_k + q_{k-1})} \ge \frac{1}{M + 1}|I_k|`$.
+- If $`(p_k, q_k) \not\equiv (1, 1) \pmod 2`$, then either $`b = 1`$ or $`b = 2`$ gives $`(p_{k+1}, q_{k+1}) = (b p_k + p_{k-1}, b q_k + q_{k-1}) \equiv (1, 1) \pmod 2`$ with $`q_{k+1} \le 3 q_k`$. Then $`J := \bigcup_{a \ge M} I(a_1, \dots, a_k, b, a) \subset I_k \setminus E_{M, K_0}`$ has $`|J| = \frac{1}{q_{k+1}(M q_{k+1} + q_k)} \ge \frac{1}{9(M + 1)}|I_k|`$.
+
+In both cases, for every $`x \in E_{M, K_0}`$ and every $`k \ge K_0`$, the ball $`B_k := (x - |I_k|, x + |I_k|)`$ contains $`I_k`$ and satisfies $`\frac{|B_k \setminus E_{M, K_0}|}{|B_k|} \ge \frac{|J|}{2|I_k|} \ge \frac{1}{18(M + 1)}`$, so $`E_{M, K_0}`$ has no Lebesgue density point and thus $`\operatorname{meas}(E_{M, K_0}) = 0`$. Taking the countable union over $`M \ge 2, K_0 \ge 1`$ proves $`\operatorname{meas}(\mathbb{R} \setminus \mathcal{G}_{\mathrm{odd}}) = 0`$.
+
+**Part 2.** Fix any irrational $`\gamma \in \mathbb{R} \setminus \mathbb{Q}`$, and let $`p_k / q_k`$ be the convergents of $`2\gamma`$. For any $`\varepsilon \in (0, \frac{1}{4}]`$ and $`q_k \ge 8`$, define the $`L_k := \lfloor q_k / 4 \rfloor`$ odd integers $`n_j := 2 j + 1 \le \frac{1}{2} q_k`$ ($`0 \le j < L_k`$) and points $`x_j := \gamma n_j - \frac{1}{2} = (2\gamma) j + (\gamma - \frac{1}{2}) \pmod 1`$. Since $`|2\gamma - \frac{p_k}{q_k}| < \frac{1}{q_k^2}`$, for any $`0 \le j_1 < j_2 < L_k`$ we have
+
+```math
+\big\|x_{j_2} - x_{j_1}\big\| \;=\; \big\|2\gamma(j_2 - j_1)\big\| \;\ge\; \left\|\frac{p_k(j_2 - j_1)}{q_k}\right\| - \frac{j_2 - j_1}{q_k^2} \;\ge\; \frac{1}{q_k} - \frac{1}{4 q_k} \;=\; \frac{3}{4 q_k}.
+```
+
+Hence the arcs $`V_{k, j}(\varepsilon) := (-x_j - \frac{\varepsilon}{q_k},\, -x_j + \frac{\varepsilon}{q_k}) \subset \mathbb{T}`$ ($`0 \le j < L_k`$) are pairwise disjoint; let $`U_k(\varepsilon) := \bigcup_{j = 0}^{L_k - 1} V_{k, j}(\varepsilon)`$. Because $`2\gamma`$ is irrational, Weyl's equidistribution theorem implies that for every open arc $`I \subset \mathbb{T}`$, $`\lim_{k \to \infty} \frac{1}{L_k}\#\{0 \le j < L_k : -x_j \in I\} = \operatorname{meas}(I)`$, and hence $`\liminf_{k \to \infty} \operatorname{meas}(I \cap U_k(\varepsilon)) \ge \frac{1}{4}\cdot 2\varepsilon\,\operatorname{meas}(I) = \frac{\varepsilon}{2}\operatorname{meas}(I)`$. Setting $`F_\varepsilon := \limsup_{k \to \infty} U_k(\varepsilon)`$, reverse Fatou's lemma gives
+
+```math
+\operatorname{meas}(I \cap F_\varepsilon) \;=\; \int_I \limsup_{k \to \infty} \mathbf{1}_{U_k(\varepsilon)} \;\ge\; \limsup_{k \to \infty} \operatorname{meas}(I \cap U_k(\varepsilon)) \;\ge\; \frac{\varepsilon}{2}\operatorname{meas}(I)
+```
+
+for every open arc $`I \subset \mathbb{T}`$. Thus $`\mathbb{T} \setminus F_\varepsilon`$ has no Lebesgue density point, so $`\operatorname{meas}(F_\varepsilon) = 1`$. Consequently, $`\mathcal{A}_\gamma := (\bigcap_{m = 1}^{\infty} F_{1/m}) \setminus (\mathbb{Q} + \mathbb{Q}\gamma)`$ has full Lebesgue measure in $`\mathbb{T}`$. For any $`\alpha \in \mathcal{A}_\gamma`$ and any $`m \ge 1`$, there exists an odd integer $`n = n_j \le \frac{1}{2} q_k`$ with $`\|\gamma n + \alpha - \frac{1}{2}\| \le \frac{1}{m q_k} \le \frac{1}{2 m n}`$; because $`\alpha \notin \mathbb{Q} + \mathbb{Q}\gamma`$, these odd integers $`n`$ tend to $`\infty`$ as $`m \to \infty`$. Writing $`2\gamma n + 2\alpha = M_n + \frac{\theta_n}{n}`$ with $`M_n`$ odd and $`|\theta_n| \le \frac{1}{m}`$, every pair $`a + b = n`$ satisfies
+
+```math
+(\gamma a^2 + \alpha a) - (\gamma b^2 + \alpha b) \;=\; (2a - n)\!\left(\frac{M_n}{2} + \frac{\theta_n}{2 n}\right) \;\equiv\; -\frac{M_n n}{2} + \theta_n\!\left(\frac{a}{n} - \frac{1}{2}\right) \;\equiv\; \frac{1}{2} + O\!\left(\frac{1}{m}\right) \pmod 1,
+```
+
+which forces $`r_A(n) = 0`$ once $`\frac{1}{2 m} < \delta_K`$.
+
+**Part 3.** Given $`A`$ with $`\eta(X) \to 0`$, choose an increasing sequence $`X(q) \ge e^q`$ for primes $`q \ge 2`$ such that $`\eta(X(q)) \le q^{-1}`$ (when $`\Gamma < \infty`$, take the universal $`A`$-independent choice $`X(q) := \lfloor e^{q^2} \rfloor`$, where $`\eta(X(q)) \ll q^{-1}`$). Define
+
+```math
+\mathcal{L}_d(A) \;:=\; \bigcap_{M = 1}^{\infty} \bigcup_{\substack{q \ge M \\ q\text{ prime}}} \bigcup_{\gcd(p, q) = 1} \left(\frac{p}{q} - X(q)^{-2 d},\; \frac{p}{q} + X(q)^{-2 d}\right),
+```
+
+which is a countable intersection of open dense sets in $`\mathbb{R}`$, hence a dense $`G_\delta`$. For any $`\gamma \in \mathcal{L}_d(A)`$, there exist primes $`q_k \to \infty`$ and $`\gcd(p_k, q_k) = 1`$ with $`|\gamma - p_k / q_k| < X_k^{-2 d}`$ ($`X_k := X(q_k)`$). Fix any nonzero integer $`m \in \mathbb{Z} \setminus \{0\}`$. For all sufficiently large $`k`$, $`q_k > \max(|m|, d)`$, so $`\gcd(m p_k, q_k) = 1`$, and for every $`a \in [1, X_k]`$,
+
+```math
+\left|e(m\gamma a^d) - e\!\left(\frac{m p_k a^d}{q_k}\right)\right| \;\le\; 2\pi |m|\, X_k^d \cdot X_k^{-2 d} \;=\; O_m(X_k^{-d}) \;\to\; 0.
+```
+
+Grouping $`A_{X_k} := A \cap [1, X_k]`$ by residue classes $`r \pmod{q_k}`$ and applying Lemma 24.1, Cauchy–Schwarz, and Theorem 22(1) yields
+
+```math
+\left|\sum_{a \in A_{X_k}} e\!\left(\frac{m p_k a^d}{q_k}\right)\right| \;\le\; \frac{|A_{X_k}|}{q_k}\left|\sum_{r = 0}^{q_k - 1} e\!\left(\frac{m p_k r^d}{q_k}\right)\right| + \sqrt{q_k}\left(\sum_{r = 0}^{q_k - 1}\!\left(A_{X_k}(q_k, r) - \frac{|A_{X_k}|}{q_k}\right)^2\right)^{1/2}
+```
+
+```math
+\ll\; |A_{X_k}|\left(q_k^{-2^{-(d - 1)}} + q_k^{1/4}\eta(X_k)^{1/2} + \frac{q_k^{1/2}}{X_k^{1/4}}\right) \;=\; o\big(|A_{X_k}|\big) \qquad (k \to \infty).
+```
+
+Dividing by $`|A_{X_k}|`$ proves $`\frac{1}{|A_{X_k}|}\sum_{a \in A_{X_k}} e(m\gamma a^d) \to 0`$ simultaneously for all $`m \in \mathbb{Z} \setminus \{0\}`$, so by Weyl's criterion the empirical measures of $`\{\gamma a^d \bmod 1 : a \in A_{X_k}\}`$ converge weakly to Lebesgue measure on $`\mathbb{T}`$. For general degree-$`d`$ polynomials $`P(a) = \sum_{j=1}^d \alpha_j a^j`$, the exact same proof applies on the dense $`G_\delta`$ in $`\mathbb{R}^d`$ of tuples $`(\alpha_1, \dots, \alpha_d)`$ simultaneously approximated within $`X(q)^{-2 d}`$ by $`(p_1/q, \dots, p_d/q)`$ with $`q`$ prime and $`\gcd(p_d, q) = 1`$. (The continued-fraction parity transition, exact antipode identities with $`r_A(q_k) = 0`$ and golden-ratio $`r_A(n) = 0`$, disjointness of $`U_k(\varepsilon)`$, and Lemma 24.1 across 875 test polynomials are verified in `verify_theorem24_macro_poly_bohr.py`.) $`\blacksquare`$
