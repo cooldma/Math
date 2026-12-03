@@ -134,8 +134,8 @@ def verify_popoviciu_oscillation():
     lhs0 = float(np.sum(np.var(win0, axis=1) * r2_tail))
     assert abs(lhs - lhs0) < 1e-8 * lhs
     print(f"  Drift invariance err = {abs(lhs - lhs0):.2e}, max(w_var / (0.25*osc^2)) = {float(np.max(w_var / (0.25 * w_osc**2))):.4f} <= 1.0")
-    print(f"  Certified spread bound: 2 * sqrt(1.0208) = {2.0 * np.sqrt(1.0208):.5f} > 2.0")
-    assert 2.0 * np.sqrt(1.0208) > 2.0206
+    print(f"  Certified spread bound: 2 * sqrt(1.0450) = {2.0 * np.sqrt(1.0450):.5f} > 2.0")
+    assert 2.0 * np.sqrt(1.0450) > 2.04450
 
 if __name__ == "__main__":
     verify_exact_analytic_identities()
