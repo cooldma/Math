@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the thirty-one rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the thirty-two rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, 19, 20, and 21 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`, `verify_theorem20_dpp.py`, `verify_theorem21_perturbed_renewal.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, 19, 20, 21, and 22 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`, `verify_theorem20_dpp.py`, `verify_theorem21_perturbed_renewal.py`, `verify_theorem22_modular_l2.py`).
 
 ---
 
@@ -2467,3 +2467,117 @@ Subtracting the collision probability $`\mathbb{P}(\mathrm{Coll}_n \ge 1 \mid \m
 ```
 
 Integrating over $`\{|G| \ge \frac{c_6}{8} K\}`$ gives $`\frac{\eta_0}{2} - o(1) \le \mathbb{P}(\mathcal{E}_{m_0} \cap \{|G| \ge \frac{c_6}{8} K\}) \le \exp(-\frac{c_6}{16} M^{1/8}) \to 0`$, contradicting $`\eta_0 > 0`$. (Lemma 21.1, overlapping perturbed lattices with $`20\times`$ cell overlap, and $`1`$-bit renewal bridge conditioning are verified in `verify_theorem21_perturbed_renewal.py`.) $`\blacksquare`$
+
+
+---
+
+## Theorem 22 (Cube-Power Upgrade to Unweighted $`L^2`$ Arithmetic-Progression Equidistribution up to $`q = o(\log X)`$, Universal Residue-Class Coverage up to $`q = X`$, and Growing-Modulus Dirichlet Character Decay)
+
+Theorem 15 established **pointwise ($`L^\infty`$)** equidistribution of $`A \cap [1, X]`$ across all residue classes modulo $`q`$ up to $`q = o((\log X)^{1/3})`$ under $`\Gamma < \infty`$ (and $`q = o(\eta(X)^{-2/3})`$ under general $`L^2`$-Cesàro convergence). By pairing an integrated Beurling–Selberg majorant/minorant of $`e^{t/X}\mathbf{1}_{[1, X]}(t)`$ at exact bandwidth $`\delta = \frac{1}{2q}`$ with Hölder $`(4/3, 4)`$ summation over **pairwise disjoint** frequency intervals $`[\frac{j}{q} - \frac{1}{2q}, \frac{j}{q} + \frac{1}{2q}]`$ ($`1 \le j \le q - 1`$), Theorem 22 achieves a **cube-power improvement** in the modulus range for unweighted $`L^2`$ AP equidistribution and primitive Dirichlet character decay (all the way up to $`q = o(\log X)`$ under $`\Gamma < \infty`$, or $`q = o(\eta(X)^{-2})`$ under general Erdős #66), and yields a universal residue-class coverage lower bound valid across **every** modulus $`2 \le q \le X`$.
+
+**Theorem 22.** Let $`A \subseteq \mathbb{N}`$ and $`c > 0`$ satisfy the $`L^2`$-Cesàro hypothesis $`\eta(X) := \big(\frac{1}{c^2 X (\log X)^2}\sum_{n=0}^\infty e(n)^2 e^{-2n/X}\big)^{1/2} \to 0`$ as $`X \to \infty`$ (in particular, any solution to Erdős Problem #66; under $`\Gamma < \infty`$ or Handoff §7b, $`\eta(X) \le (\sqrt{\Gamma/(2c)} + o(1))(\log X)^{-1/2}`$). Put $`A_X := A \cap [1, X]`$ and $`A_X(q, r) := |\{a \in A_X : a \equiv r \pmod q\}|`$. Then for all sufficiently large $`X`$ and **every** integer modulus $`2 \le q \le X`$:
+
+**1. (Unweighted $`L^2`$ AP Equidistribution up to $`q = o(\eta(X)^{-2})`$ / $`q = o(\log X)`$):**
+
+```math
+\frac{\sum_{r = 0}^{q - 1} \left(A_X(q, r) - \frac{|A_X|}{q}\right)^2}{q \left(\frac{|A_X|}{q}\right)^2} \;\ll\; \sqrt{q}\,\eta(X) + \frac{q}{\sqrt{X}}.
+```
+
+In particular, $`A \cap [1, X]`$ is $`L^2`$-equidistributed across residue classes modulo **every** $`q = o(\min(\eta(X)^{-2}, \sqrt{X}))`$ (and modulo **every** $`q = o(\log X)`$ whenever $`\Gamma < \infty`$), ruling out missing any fixed positive fraction $`\delta > 0`$ of residue classes modulo any $`q = o(\log X)`$ (such as quadratic residues, $`k`$-th powers, or multiplicative subgroups).
+
+**2. (Universal Residue-Class Coverage up to $`q = X`$):**
+
+```math
+\big|A_X \bmod q\big| \;\gg\; \min\!\left(q,\; \frac{\sqrt{q}}{\eta(X)},\; \sqrt{X}\right) \qquad \left(\gg\; \min\!\left(q,\; \sqrt{\frac{c q \log X}{\Gamma}},\; \sqrt{X}\right) \text{ under } \Gamma < \infty\right).
+```
+
+**3. (Growing-Modulus Primitive Dirichlet Character Decay & $`L^2`$ Character Large Sieve):** For **every** primitive Dirichlet character $`\chi \pmod q`$ ($`3 \le q \le X`$),
+
+```math
+\frac{1}{|A_X|} \left|\sum_{a \in A_X} \chi(a)\right| \;\ll\; q^{1/4} \eta(X)^{1/2} + \frac{q^{1/2}}{X^{1/4}} \qquad \left(\ll\; \left(\frac{\Gamma q}{c\log X}\right)^{1/4} + \frac{q^{1/2}}{X^{1/4}} \text{ under } \Gamma < \infty\right),
+```
+
+which tends to $`0`$ uniformly for all $`q = o(\min(\eta(X)^{-2}, \sqrt{X}))`$ (all $`q = o(\log X)`$ under $`\Gamma < \infty`$). Moreover, averaging over **all** non-principal Dirichlet characters modulo $`q`$ satisfies
+
+```math
+\frac{1}{\phi(q)} \sum_{\substack{\chi \pmod q \\ \chi \neq \chi_0}} \left|\sum_{a \in A_X} \chi(a)\right|^2 \;\ll\; \left(\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}}\right) c X \log X.
+```
+
+### Proof
+
+Set $`r_0 := e^{-1/X}`$ and $`\delta := \frac{1}{2q}`$. By Theorem 6 / Theorem 14, $`|A_X| = (\frac{2}{\sqrt{\pi}} + o(1))\sqrt{c X \log X}`$ as $`X \to \infty`$.
+
+**1. Integrated Beurling–Selberg majorant/minorant of $`e^{t/X}\mathbf{1}_{[1, X]}(t)`$:** For each $`u \in [1, X]`$, let $`W_\pm^{[u, X]}(t)`$ denote Vaaler's bandlimited Beurling–Selberg majorant/minorant of $`\mathbf{1}_{[u, X]}(t)`$ with $`\operatorname{supp}(\widehat{W_\pm^{[u, X]}}) \subseteq [-\delta, \delta]`$, satisfying $`W_-^{[u, X]}(t) \le \mathbf{1}_{[u, X]}(t) \le W_+^{[u, X]}(t)`$ for all $`t \in \mathbb{R}`$ and $`\int_{\mathbb{R}} |W_\pm^{[u, X]}(t) - \mathbf{1}_{[u, X]}(t)|\, dt = \frac{1}{\delta} = 2q`$. Using the exact identity
+
+```math
+e^{t/X} \mathbf{1}_{[1, X]}(t) \;=\; e^{1/X} \mathbf{1}_{[1, X]}(t) + \int_1^X \frac{e^{u/X}}{X} \mathbf{1}_{[u, X]}(t)\, du \qquad (t \in \mathbb{R}),
+```
+
+define $`\widetilde{W}_\pm(t) := e^{1/X} W_\pm^{[1, X]}(t) + \int_1^X \frac{e^{u/X}}{X} W_\pm^{[u, X]}(t)\, du`$. Then $`\operatorname{supp}(\widehat{\widetilde{W}_\pm}) \subseteq [-\frac{1}{2q}, \frac{1}{2q}]`$, $`\widetilde{W}_-(t) \le e^{t/X}\mathbf{1}_{[1, X]}(t) \le \widetilde{W}_+(t)`$ for all $`t \in \mathbb{R}`$, and
+
+```math
+\int_{\mathbb{R}} \big(\widetilde{W}_+(t) - \widetilde{W}_-(t)\big)\, dt \;=\; 4 e q.
+```
+
+Furthermore, for each $`u \in [1, X]`$ and $`|\xi| \le \delta`$, $`|\widehat{W_\pm^{[u, X]}}(\xi)| \le |\widehat{\mathbf{1}_{[u, X]}}(\xi)| + 2q \le \min(X, \frac{1}{\pi|\xi|}) + 2q`$. Integrating the $`\frac{4}{3}`$-power over $`[-\frac{1}{2q}, \frac{1}{2q}]`$ yields
+
+```math
+\big\|\widehat{W_\pm^{[u, X]}}\big\|_{L^{4/3}} \;\le\; \left(2\int_0^{1/X} X^{4/3}\, d\xi + 2\int_{1/X}^{\infty} (\pi\xi)^{-4/3}\, d\xi\right)^{3/4} + \left(\frac{1}{q} (2q)^{4/3}\right)^{3/4} \;\ll\; X^{1/4} + q^{1/4} \;\ll\; X^{1/4}
+```
+
+uniformly in $`u \in [1, X]`$ and $`2 \le q \le X`$. By Minkowski's integral inequality, $`\|\widehat{\widetilde{W}_\pm}\|_{L^{4/3}} \ll X^{1/4}`$.
+
+**2. Disjoint-arc Hölder $`(4/3, 4)`$ fourth-moment bound:** Define $`f_\pm(a) := 1_A(a) e^{-a/X} \widetilde{W}_\pm(a)`$ ($`a \ge 0`$), $`A_X^\pm(q, r) := \sum_{a \equiv r \pmod q} f_\pm(a)`$, and $`A_X^\pm := \sum_{a \ge 0} f_\pm(a)`$. Since $`\operatorname{supp}(\widehat{\widetilde{W}_\pm}) \subseteq [-\frac{1}{2q}, \frac{1}{2q}] \subseteq [-\frac{1}{4}, \frac{1}{4}]`$, Fourier inversion gives $`\widetilde{W}_\pm(a) = \int_{-1/(2q)}^{1/(2q)} \widehat{\widetilde{W}_\pm}(\xi) e^{2\pi i a \xi}\, d\xi`$ for every integer $`a`$, so Fubini yields
+
+```math
+\widehat{f_\pm}\!\left(\frac{j}{q}\right) \;=\; \sum_{a = 0}^{\infty} f_\pm(a) e^{2\pi i j a / q} \;=\; \int_{-1/(2q)}^{1/(2q)} \widehat{\widetilde{W}_\pm}(\xi)\, F\!\left(r_0 e^{2\pi i(\frac{j}{q} + \xi)}\right) d\xi \qquad (j \in \mathbb{Z}).
+```
+
+For $`j = 1, 2, \dots, q - 1`$, the intervals $`I_j := [\frac{j}{q} - \frac{1}{2q}, \frac{j}{q} + \frac{1}{2q}]`$ are **pairwise disjoint** modulo $`1`$ and contained in $`[\frac{1}{2q}, 1 - \frac{1}{2q}]`$. Applying Hölder $`(4/3, 4)`$ to each $`j`$ and summing the fourth powers over $`j = 1, \dots, q - 1`$ gives
+
+```math
+\sum_{j = 1}^{q - 1} \left|\widehat{f_\pm}\!\left(\frac{j}{q}\right)\right|^4 \;\le\; \big\|\widehat{\widetilde{W}_\pm}\big\|_{L^{4/3}}^4 \int_{\frac{1}{2q}}^{1 - \frac{1}{2q}} \big|F(r_0 e^{2\pi i\theta})\big|^4\, d\theta \;\ll\; X \int_{\frac{1}{2q}}^{1 - \frac{1}{2q}} \Big(|M(r_0 e^{2\pi i\theta})|^2 + |E(r_0 e^{2\pi i\theta})|^2\Big)\, d\theta.
+```
+
+Because $`|M(r_0 e^{2\pi i\theta})| \ll \frac{c\log X}{\|\theta\|}`$ (Theorem 11) and $`\int_0^1 |E(r_0 e^{2\pi i\theta})|^2\, d\theta = \sum_{n=0}^\infty e(n)^2 e^{-2n/X} = c^2 \eta(X)^2 X (\log X)^2`$, we obtain
+
+```math
+\sum_{j = 1}^{q - 1} \left|\widehat{f_\pm}\!\left(\frac{j}{q}\right)\right|^4 \;\ll\; X \Big(q c^2 (\log X)^2 + c^2 \eta(X)^2 X (\log X)^2\Big) \;=\; c^2 X^2 (\log X)^2 \left(\eta(X)^2 + \frac{q}{X}\right).
+```
+
+**3. Bound on $`A_X^+ - A_X^-`$ ($`j = 0`$ mode):** At $`j = 0`$, $`|\widehat{\widetilde{W}_+}(\xi) - \widehat{\widetilde{W}_-}(\xi)| \le \int_{\mathbb{R}}(\widetilde{W}_+ - \widetilde{W}_-) = 4 e q`$, and $`|F| \le \sqrt{|M|} + \sqrt{|E|}`$ with $`|M(r_0 e^{-2\pi i\xi})| \ll \frac{c\log X}{X^{-1} + |\xi|}`$, so Hölder $`(4/3, 4)`$ on $`|E|^{1/2}`$ gives
+
+```math
+0 \;\le\; A_X^+ - A_X^- \;\le\; 4 e q \int_{-1/(2q)}^{1/(2q)} \big|F(r_0 e^{-2\pi i\xi})\big|\, d\xi \;\ll\; \sqrt{c q \log X} + q^{1/4} \big(c^2 \eta(X)^2 X (\log X)^2\big)^{1/4}.
+```
+
+**4. Deduction of Parts (1)–(3):**
+— *Part (1):* By discrete Parseval on $`\mathbb{Z}/q\mathbb{Z}`$ and Cauchy–Schwarz,
+
+```math
+\sum_{r = 0}^{q - 1} \left(A_X^\pm(q, r) - \frac{A_X^\pm}{q}\right)^2 \;=\; \frac{1}{q}\sum_{j = 1}^{q - 1} \left|\widehat{f_\pm}\!\left(\frac{j}{q}\right)\right|^2 \;\le\; \frac{1}{\sqrt{q}} \left(\sum_{j=1}^{q-1} \left|\widehat{f_\pm}\!\left(\frac{j}{q}\right)\right|^4\right)^{1/2} \;\ll\; c X \log X \left(\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}}\right).
+```
+
+Since $`A_X^-(q, r) \le A_X(q, r) \le A_X^+(q, r)`$ pointwise for every $`r \in \mathbb{Z}/q\mathbb{Z}`$ and $`A_X^- \le |A_X| \le A_X^+`$, we have $`|A_X(q, r) - \frac{|A_X|}{q}| \le |A_X^+(q, r) - \frac{A_X^+}{q}| + |A_X^-(q, r) - \frac{A_X^-}{q}| + \frac{A_X^+ - A_X^-}{q}`$. Squaring and summing over $`r`$ yields
+
+```math
+\sum_{r = 0}^{q - 1} \left(A_X(q, r) - \frac{|A_X|}{q}\right)^2 \;\ll\; c X \log X \left(\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}}\right) + \frac{1}{q}(A_X^+ - A_X^-)^2 \;\ll\; c X \log X \left(\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}}\right),
+```
+
+since Step 3 gives $`\frac{1}{q}(A_X^+ - A_X^-)^2 \ll c\log X + \frac{c\eta(X)\sqrt{X}\log X}{\sqrt{q}} \ll c X \log X (\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}})`$. Dividing by $`q(|A_X|/q)^2 \asymp \frac{c X \log X}{q}`$ establishes Part (1).
+
+— *Part (2):* From Part (1), $`\sum_{r=0}^{q-1} A_X(q, r)^2 = \frac{|A_X|^2}{q} + \sum_{r=0}^{q-1}(A_X(q, r) - \frac{|A_X|}{q})^2 \ll c X \log X(\frac{1}{q} + \frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}})`$. Cauchy–Schwarz gives $`|A_X \bmod q| \ge |A_X|^2 / \sum_{r=0}^{q-1} A_X(q, r)^2 \gg \min(q, \frac{\sqrt{q}}{\eta(X)}, \sqrt{X})`$.
+
+— *Part (3):* For any primitive Dirichlet character $`\chi \pmod q`$, using $`|\chi(a)| \le 1`$ and $`\widetilde{W}_+(a) \ge e^{a/X}\mathbf{1}_{[1, X]}(a)`$ for all $`a \ge 0`$ gives $`|\sum_{a \in A_X} \chi(a) - \sum_{a \ge 0} \chi(a) f_+(a)| \le A_X^+ - |A_X| \le A_X^+ - A_X^-`$. By the Gauss-sum inversion $`\chi(a) = \frac{1}{\tau(\bar{\chi})}\sum_{j=1}^{q-1} \bar{\chi}(j) e^{2\pi i j a / q}`$ ($`|\tau(\bar{\chi})| = \sqrt{q}`$), Hölder $`(4/3, 4)`$, and Step 2,
+
+```math
+\left|\sum_{a \ge 0} \chi(a) f_+(a)\right| \;\le\; \frac{1}{\sqrt{q}}\sum_{j = 1}^{q - 1} \left|\widehat{f_+}\!\left(\frac{j}{q}\right)\right| \;\le\; q^{1/4} \left(\sum_{j=1}^{q-1} \left|\widehat{f_+}\!\left(\frac{j}{q}\right)\right|^4\right)^{1/4} \;\ll\; \left(q^{1/4}\eta(X)^{1/2} + \frac{q^{1/2}}{X^{1/4}}\right)\sqrt{c X \log X}.
+```
+
+Adding $`A_X^+ - A_X^- \ll (q^{1/2} X^{-1/2} + q^{1/4}\eta(X)^{1/2} X^{-1/4})\sqrt{c X \log X}`$ (absorbed into the main bound) and dividing by $`|A_X| \asymp \sqrt{c X \log X}`$ proves the primitive character bound. Finally, for every non-principal $`\chi \neq \chi_0 \pmod q`$, $`\sum_{(r, q)=1} \chi(r) = 0`$, so orthogonality of characters on $`(\mathbb{Z}/q\mathbb{Z})^\times`$ and Part (1) yield
+
+```math
+\frac{1}{\phi(q)} \sum_{\substack{\chi \pmod q \\ \chi \neq \chi_0}} \left|\sum_{a \in A_X} \chi(a)\right|^2 \;=\; \frac{1}{\phi(q)} \sum_{\chi \neq \chi_0} \left|\sum_{(r, q) = 1} \chi(r)\!\left(A_X(q, r) - \frac{|A_X|}{q}\right)\right|^2 \;\le\; \sum_{r = 0}^{q - 1} \left(A_X(q, r) - \frac{|A_X|}{q}\right)^2 \;\ll\; \left(\frac{\eta(X)}{\sqrt{q}} + \frac{1}{\sqrt{X}}\right) c X \log X.
+```
+
+(Weighted Beurling–Selberg majorant/minorant $`L^{4/3}`$ norms, unweighted $`L^2`$ AP variance, coverage, and character orthogonality are verified in `verify_theorem22_modular_l2.py`.) $`\blacksquare`$
