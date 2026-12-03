@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the twenty-eight rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the twenty-nine rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, and 18 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, and 19 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`).
 
 ---
 
@@ -2064,3 +2064,82 @@ For the local window oscillation bound, let $`v_H(n) := \frac{1}{H}\sum_{j=0}^{H
 ```
 
 On $`J_H := \{\theta \in [-\pi, \pi] : |\theta| \ge H^{-1/2}\}`$, the parenthetical weight equals $`1 - O(H/N + H^{-1}) = 1 - o(1)`$ uniformly, while $`\frac{1}{2\pi}\int_{|\theta| < H^{-1/2}} |F|^2 \ll (\log N)^2 + H^{-1/4}\sqrt{\Gamma(r)}\,\Sigma(r) = o(\Sigma(r))`$ (since $`\Gamma(r) = o(H)`$). Hence Cauchy–Schwarz on $`J_H`$ yields $`\sum_{n=0}^{\infty} v_H^{(e)}(n) r^{2n} \ge (1 - o(1))\Sigma(r)^2`$, giving $`\sum_{n \ge H-1} \frac{1}{4}\operatorname{osc}_H(r_A; n)^2 r^{2n} \ge (1 - o(1))\frac{c}{2} N\log N`$ and $`\limsup_{n\to\infty} \operatorname{osc}_H(r_A; n)/\sqrt{c\log n} \ge 2`$. (All analytic identities, Poisson sharpness, binary block-random bounds, and Popoviciu drift invariance are verified in `verify_theorem18_uncertainty.py`.) $`\blacksquare`$
+
+---
+
+## Theorem 19 (Impossibility of Arbitrary Block-Stratified and Hypergeometric Random Sets with Unbounded Dependence Range)
+
+Extending Theorems C and C′ of `HANDOFF_from_parallel_run.md` (which require independent or fixed-range $`m`$-dependent variables) to **unbounded dependence ranges all the way up to dyadic blocks $`[2^j, 2^{j+1})`$**, we prove that **no** block-stratified or block-hypergeometric random set — including $`1`$-per-block stratified sets with exact $`O(1)`$ counting error and $`O(\sqrt{X/\log X})`$ maximum gaps, and dyadic-block uniform subsets with exact deterministic counts — can solve Erdős Problem #66 almost surely. The proof fuses three clean tools: (i) **upper-tail** Negative Association (bypassing shared-variable conditioning entirely via $`U(n) \ge \mathrm{Pr}_n`$), (ii) a $`4`$-line Rolle/Leibniz proof of real-rootedness of hypergeometric PGFs (decomposing each block count into independent Bernoullis), and (iii) a $`3`$-line Esscher exponential tilt requiring only the hypergeometric variance lower bound $`\mathbb{E}[\mathrm{Var}(\mathrm{Pr}_n \mid \mathcal{G}_0)] \ge \delta^2 \mu_n`$.
+
+**Theorem 19.** Let $`\mathbb{N}_0 = \bigsqcup_{j=1}^{\infty} I_j`$ be **any** partition of $`\mathbb{N}_0`$ into finite disjoint integer intervals satisfying $`\max I_j \le \Lambda \min I_j`$ for all sufficiently large $`j`$ (for some fixed constant $`\Lambda \ge 2`$). Fix $`\delta \in (0, 1)`$, and suppose the random subsets $`(A \cap I_j)_{j=1}^{\infty}`$ are mutually independent across blocks $`j`$, where for every sufficiently large $`j`$ the block distribution is **either**:
+
+— *(a) Independent Bernoulli:* $`|I_j| = 1`$ ($`I_j = \{v\}`$) with $`\mathbb{P}(v \in A) = p_v \le 1 - \delta`$; **or**
+
+— *(b) Stratified / Hypergeometric:* $`|I_j| = N_j \ge 2`$ and $`A \cap I_j \sim \mathrm{Unif}\binom{I_j}{k_j}`$ for a deterministic integer $`0 \le k_j \le (1 - \delta) N_j`$ (so $`p_v = k_j / N_j \le 1 - \delta`$ on $`I_j`$).
+
+Then, almost surely, $`(1_A * 1_A)(n) / \log n`$ does not converge to any limit in $`(0, \infty)`$. More quantitatively, if $`\mu_n := \mathbb{E}[U(n)] \sim \frac{c}{2}\log n`$ for some $`c > 0`$, then almost surely
+
+```math
+\limsup_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} \;\ge\; c\left(1 + \min\!\left(\frac{\delta^2}{20 e},\; \frac{\delta}{20\sqrt{c e^3}}\right)\right) \;>\; c.
+```
+
+### Proof
+
+Write $`x_v := 1_A(v) \in \{0, 1\}`$, $`p_v := \mathbb{P}(x_v = 1)`$, $`U(n) := \sum_{0 \le a < n/2} x_a x_{n-a}`$, and $`R(n) := (1_A * 1_A)(n) = 2 U(n) + x_{n/2}`$. By Joag-Dev & Proschan (1983, Theorem 2.11 and Property P7), each uniform $`k_j`$-subset vector $`(x_v)_{v \in I_j}`$ is negatively associated (NA), and hence the full indicator family $`(x_v)_{v \ge 0}`$ is globally NA. Fix $`a_0 \ge 1`$ such that $`p_v \le 1 - \delta`$ and $`\max I_j \le \Lambda \min I_j`$ for all blocks intersecting $`[a_0, \infty)`$.
+
+**1. 0–1 law, $`\mu_n \sim \frac{c}{2}\log n`$, and $`P(x)`$ bound:** Altering finitely many blocks $`I_1, \dots, I_{j_0}`$ shifts $`R(n)`$ by at most $`2\max I_{j_0} = O(1)`$, so $`\Omega^* := \{\lim R(n)/\log n \in (0, \infty)\}`$ and the limit $`L`$ are tail-measurable for the independent sequence $`(A \cap I_j)_{j \ge 1}`$. Suppose toward a contradiction that $`\mathbb{P}(\Omega^*) > 0`$; by Kolmogorov's 0–1 law, $`\mathbb{P}(\Omega^*) = 1`$ and $`L = c > 0`$ a.s. For distinct $`a \neq b < n/2`$, the four indices $`a, n - a, b, n - b`$ are pairwise distinct, so NA gives $`\mathrm{Cov}(x_a x_{n-a}, x_b x_{n-b}) \le 0`$, whence $`\mathrm{Var}(U(n)) \le \sum_{a < n/2} \mathrm{Var}(x_a x_{n-a}) \le \mu_n`$. Chebyshev therefore forces $`\mu_n = (\frac{c}{2} + o(1))\log n`$. By Jensen's inequality, $`P(x)^2 := (\sum_{a \le x} p_a)^2 = (\mathbb{E}|A \cap [0, x]|)^2 \le \mathbb{E}[|A \cap [0, x]|^2] \le \sum_{n \le 2x}(2\mu_n + 1) = (2c + o(1)) x \log x`$, so $`P(x) \le (\sqrt{2c} + o(1))\sqrt{x \log x}`$.
+
+**2. Scale selection and two-regime light block boundary:** Fix $`\varepsilon := \min\!\left(\frac{\delta^2}{40 e},\; \frac{\delta}{40\sqrt{c e^3}}\right) \in (0, \frac{1}{10})`$, set $`\eta := \frac{\varepsilon}{1000 \Lambda (c + 1)}`$, and let $`M_0`$ be large. We select a **block boundary** $`M \in [M_0, 2\Lambda M_0 + 1]`$ (no block $`I_j`$ straddles $`M`$) and an interval $`J = [M - h, M)`$:
+
+— *Case A (all blocks intersecting $`[M_0, 2 M_0)`$ have length $`\le \frac{1}{4}\eta M_0`$):* Partition $`[M_0, 2 M_0)`$ into $`\lfloor 1/\eta \rfloor`$ intervals $`J_i`$ of length $`\approx \eta M_0`$. By pigeonhole, some $`J_i = [u_i, v_i)`$ has $`\sum_{a \in J_i} p_a \le 2\eta P(2 M_0)`$. Since every block in $`[M_0, 2 M_0)`$ has length $`\le \frac{1}{4}\eta M_0`$, there is a block boundary $`M \in [\frac{u_i + v_i}{2}, v_i]`$. Set $`h := M - u_i \in [\frac{1}{2}\eta M_0, \eta M_0]`$ and $`J := [M - h, M) \subseteq J_i`$; then $`\frac{(\sum_{a \in J} p_a)^2}{h} \le \frac{4\eta^2 P(2 M)^2}{\frac{1}{4}\eta M} \le 64 c \eta \log M \le \frac{\varepsilon}{15}\log M`$.
+
+— *Case B (some block $`I_{j^*}`$ intersecting $`[M_0, 2 M_0)`$ has length $`|I_{j^*}| > \frac{1}{4}\eta M_0`$):* Set $`M := \max(I_{j^*}) + 1 \in (M_0, 2\Lambda M_0 + 1]`$ (so $`|I_{j^*}| > \frac{\eta}{9\Lambda} M`$), $`h := \lfloor \eta^2 |I_{j^*}| \rfloor \in [\frac{\eta^3}{10\Lambda} M, \eta^2 M]`$, and $`J := [M - h, M) \subseteq I_{j^*}`$. Because $`p_a`$ is constant on $`I_{j^*}`$, $`\sum_{a \in J} p_a = \frac{h}{|I_{j^*}|} k_{j^*} \le \eta^2 P(M)`$, whence $`\frac{(\sum_{a \in J} p_a)^2}{h} \le \frac{\eta^4 P(M)^2}{\eta^2 |I_{j^*}|} \le 18 \Lambda c \eta \log M \le \frac{\varepsilon}{50}\log M`$.
+
+In both cases, put $`I := [2M - h, 2M)`$ ($`|I| = h \ge \frac{\eta^3}{10\Lambda} M`$), $`K := \lfloor M^{3/8} \rfloor`$, and let $`F \subset I`$ be a uniformly random $`K`$-subset independent of $`A`$. Set $`B := A \cap [0, M)`$, $`V_n := \{v \in [M, 2M) : n - v \in B\}`$, $`S := \bigcup_{n \neq n' \in F} (V_n \cap V_{n'})`$, and $`\mathcal{G}_0 := \sigma(F, B)`$. Every $`n \in F`$ satisfies the **pointwise lower bound**
+
+```math
+U(n) \;=\; D_n + \mathrm{Sh}_n + \mathrm{Pr}_n \;\ge\; \mathrm{Pr}_n \;:=\; \sum_{v \in V_n \setminus S} x_v,
+```
+
+where $`D_n := \sum_{a < n/2;\, a, n-a \in J} x_a x_{n-a}`$. Since $`M`$ is a block boundary, $`(x_v)_{v \ge M}`$ is independent of $`\mathcal{G}_0`$ and globally NA; because the sets $`V_n \setminus S`$ ($`n \in F`$) are pairwise disjoint $`\mathcal{G}_0`$-measurable subsets of $`[M, 2M)`$, **conditionally on $`\mathcal{G}_0`$, the variables $`(\mathrm{Pr}_n)_{n \in F}`$ are negatively associated**.
+
+**3. Good rows ($`\mathcal{G}_0`$-measurable):** For each $`n \in F`$, put $`m_{j, n} := |(V_n \setminus S) \cap I_j|`$, $`\tilde{m}_{j, n} := |V_n \cap I_j|`$, $`m_n := \mathbb{E}[\mathrm{Pr}_n \mid \mathcal{G}_0] = \sum_{v \in V_n \setminus S} p_v`$, and $`v_n := \mathrm{Var}(\mathrm{Pr}_n \mid \mathcal{G}_0)`$. On each block $`I_j \subseteq [M, 2M)`$:
+— if $`I_j = \{v\}`$ is Bernoulli, its contribution to $`v_n`$ is $`p_v (1 - p_v) m_{j, n} \ge \delta p_v m_{j, n}`$;
+— if $`I_j`$ is hypergeometric ($`N_j \ge 2`$, $`p_j := k_j / N_j \le 1 - \delta`$), its contribution is $`p_j(1 - p_j) m_{j, n}\frac{N_j - m_{j, n}}{N_j - 1} \ge \delta p_j (m_{j, n} - \frac{m_{j, n}(m_{j, n} - 1)}{N_j - 1})`$.
+
+Call $`n \in F`$ *good* ($`\mathcal{G}_0`$-measurable) if $`m_n \ge (1 - \varepsilon)\mu_n`$ and $`v_n \ge \frac{\delta^2}{4}\mu_n`$. Write $`\tilde{m}_n := \sum_{b \in B,\, b \le n - M} p_{n-b}`$ and $`s_n := \sum_{v \in V_n \cap S} p_v`$, so $`m_n = \tilde{m}_n - s_n`$.
+— *Mean and concentration of $`\tilde{m}_n`$:* Since $`\sum_{n \in I} \mathbb{E}[D_n] \le \mathbb{E}[|A \cap J|^2] \le (\sum_{a \in J} p_a)^2 + \sum_{a \in J} p_a`$, the bound from Step 2 gives $`\mathbb{E}_{n \in I}[\mathbb{E}[D_n]] \le \frac{\varepsilon}{10}\log M`$, so at least $`1 - \frac{\delta}{20}`$ of $`n \in I`$ satisfy $`\mathbb{E}[D_n] \le \frac{\varepsilon}{4}\mu_n`$ (hence $`\mathbb{E}[\tilde{m}_n] = \mu_n - \mathbb{E}[D_n] \ge (1 - \frac{\varepsilon}{4})\mu_n`$). By NA of $`B`$, $`\mathrm{Var}(\tilde{m}_n) \le \sum_{b \le n-M} p_{n-b}^2 p_b \le \mu_n`$, so Chebyshev gives $`\mathbb{P}(|\tilde{m}_n - \mathbb{E}[\tilde{m}_n]| > \frac{\varepsilon}{4}\mu_n) = o(1)`$.
+— *Shared sites $`s_n`$:* By NA of $`B`$, $`\mathbb{E}[s_n] \le \frac{K}{|I|} P(2M) \sum_{v \in [M, 2M)} p_v p_{n-v} = O(\frac{(\log M)^{3/2}}{\eta^3 M^{1/8}}) \to 0`$, so $`\mathbb{P}(s_n > \min(\frac{\varepsilon}{2}, \frac{\delta}{24})\mu_n) \to 0`$.
+— *Conditional variance $`v_n`$:* Put $`Q_n := \sum_{I_j \subseteq [M, 2M),\, N_j \ge 2} \frac{p_j}{N_j - 1} \tilde{m}_{j, n}(\tilde{m}_{j, n} - 1)`$ and $`Y_n := \tilde{m}_n - Q_n`$. Note $`0 \le Y_n \le \tilde{m}_n`$ pointwise, and since $`m(N - m)/(N - 1)`$ is $`2`$-Lipschitz in $`m \in [0, N]`$, we have $`v_n \ge \delta Y_n - 2\delta s_n`$. By NA of $`B`$, for every block $`I_j`$ with $`N_j \ge 2`$, $`\mathbb{E}[\tilde{m}_{j, n}(\tilde{m}_{j, n} - 1)] \le \sum_{u \neq v \in I_j} p_{n-u} p_{n-v} \le (1 - \delta)(N_j - 1)\sum_{v \in I_j} p_{n-v}`$ whenever $`n - I_j \subseteq [a_0, \infty)`$, while the at most one block intersecting $`(n - a_0, n]`$ contributes at most $`2 a_0`$ extra. Hence $`\mathbb{E}[Q_n] \le (1 - \delta)\mathbb{E}[\tilde{m}_n] + 2 a_0`$ and $`\mathbb{E}[Y_n] \ge \delta\mathbb{E}[\tilde{m}_n] - 2 a_0 \ge \frac{3}{4}\delta\mu_n`$. Since $`Y_n \le \frac{\delta}{3}\mu_n + \tilde{m}_n \mathbf{1}_{Y_n \ge \frac{\delta}{3}\mu_n}`$ and $`\mathbb{E}[\tilde{m}_n \mathbf{1}_{\tilde{m}_n > (1 + \varepsilon)\mu_n}] \le (\mathbb{E}[\tilde{m}_n^2])^{1/2} \mathbb{P}(\tilde{m}_n > (1 + \varepsilon)\mu_n)^{1/2} = o(\mu_n)`$, we get $`\mathbb{P}(Y_n \ge \frac{\delta}{3}\mu_n) \ge \frac{\delta}{3}`$.
+
+Thus every $`n \in F`$ is good with probability $`\ge \frac{\delta}{4}`$ for large $`M_0`$, so $`\mathbb{E}[|G|] \ge \frac{\delta}{4} K`$ and reverse Markov gives $`\mathbb{P}(|G| \ge \frac{\delta}{8} K) \ge \frac{\delta}{8}`$.
+
+**4. Real-rootedness decomposition & Esscher exponential tilt for each good row:** Fix a good $`n \in G`$. Conditionally on $`\mathcal{G}_0`$, $`\mathrm{Pr}_n = \sum_{I_j \subseteq [M, 2M)} Z_{j, n}`$ is a sum of independent variables, each either Bernoulli or $`Z \sim \mathrm{Hypergeometric}(N, k, m)`$. For any hypergeometric $`Z`$ ($`1 \le k, m \le N - 1`$), the polynomial $`h(x) := x^{N - k}(x - 1)^k`$ has all $`N`$ roots in $`[0, 1]`$, so by Rolle's theorem $`h^{(m)}(x)`$ has all $`N - m`$ roots in $`[0, 1]`$. By Leibniz's rule,
+
+```math
+\frac{h^{(m)}(x)}{m!} \;=\; \binom{N}{m}\, x^{N - k - m} (x - 1)^k\, P_Z\!\left(\frac{x}{x - 1}\right), \qquad P_Z(z) := \sum_{t} \frac{\binom{k}{t}\binom{N-k}{m-t}}{\binom{N}{m}} z^t.
+```
+
+Because $`x \mapsto \frac{x}{x - 1}`$ maps $`(0, 1)`$ bijectively onto $`(-\infty, 0)`$, all roots of $`P_Z(z)`$ are real and nonpositive, so $`P_Z(z) = \prod_{i=1}^{\min(k, m)} (1 - \pi_i + \pi_i z)`$ with $`\pi_i \in (0, 1]`$. Consequently, conditionally on $`\mathcal{G}_0`$, $`\mathrm{Pr}_n \stackrel{d}{=} \sum_i W_i`$ is a sum of **independent** $`\mathrm{Bernoulli}(\pi_i)`$ variables with $`\sum_i \pi_i = m_n`$ and $`\sum_i \pi_i(1 - \pi_i) = v_n \ge \frac{\delta^2}{4}\mu_n`$.
+
+Consider the Esscher exponential tilt $`d Q_\beta \propto e^{\beta \mathrm{Pr}_n} d P`$ for $`\beta := \frac{4 e \varepsilon \mu_n}{v_n} \le \frac{16 e \varepsilon}{\delta^2} \le 1`$, with log-MGF $`\psi(t) := \sum_i \log(1 - \pi_i + \pi_i e^t)`$. Since $`1 \le 1 - \pi_i + \pi_i e^t \le e^t`$ for all $`\pi_i \in [0, 1]`$ and $`t \in [0, 1]`$, we have
+
+```math
+e^{-t}\, v_n \;\le\; \psi''(t) \;=\; \sum_i \frac{\pi_i(1 - \pi_i) e^t}{(1 - \pi_i + \pi_i e^t)^2} \;\le\; e^t\, v_n \qquad \forall\, t \in [0, 1].
+```
+
+Integrating gives $`\mathbb{E}_{Q_\beta}[\mathrm{Pr}_n] = m_n + \int_0^\beta \psi''(t)\,dt \ge m_n + \frac{\beta}{e} v_n \ge (1 + 3\varepsilon)\mu_n`$, $`\mathrm{Var}_{Q_\beta}(\mathrm{Pr}_n) = \psi''(\beta) \le e v_n \le e\mu_n`$, and $`D(Q_\beta \| P) = \int_0^\beta t\,\psi''(t)\,dt \le \frac{e}{2}\beta^2 v_n = \frac{8 e^3 \varepsilon^2 \mu_n^2}{v_n} \le \frac{32 e^3 \varepsilon^2}{\delta^2}\mu_n`$. Chebyshev gives $`Q_\beta(\mathrm{Pr}_n \ge (1 + 2\varepsilon)\mu_n) \ge 1 - \frac{e\mu_n}{(\varepsilon\mu_n)^2} \ge \frac{1}{2}`$ for large $`M_0`$, and the change-of-measure inequality $`P(E) \ge Q(E)\exp(-(D(Q\|P) + e^{-1})/Q(E))`$ yields
+
+```math
+\mathbb{P}\big(\mathrm{Pr}_n \ge (1 + 2\varepsilon)\mu_n \mid \mathcal{G}_0\big) \;\ge\; \frac{1}{2}\exp\!\left(-2 - \frac{64 e^3 \varepsilon^2}{\delta^2}\mu_n\right) \;\ge\; M^{-\theta},
+```
+
+where $`\theta := \frac{40 e^3 c \varepsilon^2}{\delta^2} \le \frac{1}{8}`$.
+
+**5. Negative-association product bound and contradiction:** On the event $`\{|G| \ge \frac{\delta}{8} K\}`$, NA of $`(\mathrm{Pr}_n)_{n \in G}`$ given $`\mathcal{G}_0`$ implies
+
+```math
+\mathbb{P}\big(\forall\, n \in G,\; U(n) < (1 + 2\varepsilon)\mu_n \;\big|\; \mathcal{G}_0\big) \;\le\; \prod_{n \in G} \mathbb{P}\big(\mathrm{Pr}_n < (1 + 2\varepsilon)\mu_n \mid \mathcal{G}_0\big) \;\le\; \big(1 - M^{-\theta}\big)^{\frac{\delta}{8} K} \;\le\; \exp\!\left(-\frac{\delta}{8} M^{1/4}\right) \;\to\; 0.
+```
+
+Hence $`\mathbb{P}(\exists\, n \in [M_0, 4\Lambda M_0 + 2) : U(n) \ge (1 + 2\varepsilon)\mu_n) \ge \frac{\delta}{8} - o(1) \ge \frac{\delta}{16}`$ for all large $`M_0`$. Applying reverse Fatou along $`M_0 = (8\Lambda)^r`$ and Kolmogorov's 0–1 law gives $`\limsup R(n)/\log n \ge (1 + 2\varepsilon) c = c\big(1 + \min(\frac{\delta^2}{20 e}, \frac{\delta}{20\sqrt{c e^3}})\big) > c`$ almost surely, contradicting $`R(n)/\log n \to c`$ a.s. (Real-rootedness, Esscher tilt inequalities, and empirical upper-tail overshoots for $`1`$-per-block stratified and dyadic-block hypergeometric sets are verified in `verify_theorem19_stratified.py`.) $`\blacksquare`$
