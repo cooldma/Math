@@ -1,0 +1,68 @@
+{
+  "paper": "https://arxiv.org/abs/2611.03879v1",
+  "retrieval_date": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip",
+      "archive_sha256": "aa113f4a64c0a05260e381987de19c8ad7d66f8c372639f2543f1dd08c6ed500",
+      "member": "preuves_spectrales/index_conjectures.csv",
+      "member_sha256": "0fe17238cd725ea6237bb24d18c6da48e9d17488b26d79c682ed8c8bcad46aec"
+    },
+    {
+      "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/Conjectures.zip",
+      "archive_sha256": "1349f791447c58275cc5029736f354cab1336240449a56713b55dc115b217ada",
+      "member": "open.txt",
+      "member_sha256": "faf0e6fb9196b2b1a57f37c554a31d2e33ecb710356d1466f23cf269fac2c954",
+      "symbol_sha256": "81d8306c30f31fd651211cb2486aa8c07b3da397af359503c887e8ffec0764ef"
+    }
+  ],
+  "index_rows": [
+    {
+      "id": "121071",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "λ2 ≤ (tr(L) / Randić)",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-1.616524048510973",
+      "formule_prefixe": "<= large-2 eigen Adj / sum eigen laplac Adj IndRand Adj"
+    },
+    {
+      "id": "722460",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "λ2 ≤ ((rank(A) + λ1) / 2)",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-0.07243347790559618",
+      "formule_prefixe": "<= large-2 eigen Adj / + rank Adj large eigen Adj 2"
+    },
+    {
+      "id": "1053551",
+      "statut": "ouverte",
+      "profondeur": "",
+      "enonce": "λ2 ≤ (Randić * sqrt(log(diam)))",
+      "lemmes_utilises": "",
+      "conditionnelle_a": "",
+      "verifiee_lean": "non",
+      "fichier_lean": "",
+      "theoreme_lean": "",
+      "contre_exemple": "",
+      "marge_base": "-0.675073855988567",
+      "formule_prefixe": "<= large-2 eigen Adj * IndRand Adj sqrt log dia Adj"
+    }
+  ],
+  "original_open_entries": [
+    "121071 : <= large-2 eigen Adj / sum eigen laplac Adj IndRand Adj",
+    "722460 : <= large-2 eigen Adj / + rank Adj large eigen Adj 2",
+    "1053551 : <= large-2 eigen Adj * IndRand Adj sqrt log dia Adj"
+  ]
+}

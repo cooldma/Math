@@ -6,9 +6,9 @@ Write $A$ for the adjacency matrix, $L$ for the ordinary Laplacian, and $\lambda
 
 | Corpus ID | Conjectured bound | Counterexample | Certified failure |
 | --- | --- | --- | --- |
-| 121071 | $\lambda_2\le \operatorname{tr}(L)/R$ | Two $K_7$ graphs linked by a path with 46 internal vertices | $\lambda_2R>1248/7>178=\operatorname{tr}(L)$ |
-| 722460 | $\lambda_2\le(\operatorname{rank}A+\lambda_1)/2$ | Two $K_{8,8}$ graphs joined by a bridge | $\lambda_2\ge 127/16>15/2\ge(\operatorname{rank}A+\lambda_1)/2$ |
-| 1053551 | $\lambda_2\le R\sqrt{\log(\operatorname{diam}G)}$ | Two $K_{12}$ graphs joined by a perfect matching | $\lambda_2^2=100>144\log 2=R^2\log(\operatorname{diam}G)$ |
+| 121071 | $\lambda_2\le \mathrm{tr}(L)/R$ | Two $K_7$ graphs linked by a path with 46 internal vertices | $\lambda_2R>1248/7>178=\mathrm{tr}(L)$ |
+| 722460 | $\lambda_2\le(\mathrm{rank}A+\lambda_1)/2$ | Two $K_{8,8}$ graphs joined by a bridge | $\lambda_2\ge 127/16>15/2\ge(\mathrm{rank}A+\lambda_1)/2$ |
+| 1053551 | $\lambda_2\le R\sqrt{\log(\mathrm{diam}G)}$ | Two $K_{12}$ graphs joined by a perfect matching | $\lambda_2^2=100>144\log 2=R^2\log(\mathrm{diam}G)$ |
 
 ## 121071
 
@@ -24,11 +24,11 @@ Hence $\lambda_2R>1248/7>178=2|E|$. With $t\ge46$ internal vertices the same arg
 
 ## 722460
 
-Join two disjoint copies of $K_{8,8}$ by one edge. The graph has 32 vertices and 129 edges. Each bipartite adjacency block has rank two, and the two symmetric entries for the bridge add a matrix of rank two. Thus $\operatorname{rank}A\le6$. The maximum degree gives $\lambda_1\le9$.
+Join two disjoint copies of $K_{8,8}$ by one edge. The graph has 32 vertices and 129 edges. Each bipartite adjacency block has rank two, and the two symmetric entries for the bridge add a matrix of rank two. Thus $\mathrm{rank}A\le6$. The maximum degree gives $\lambda_1\le9$.
 
 The normalized indicator vectors of the two copies have entries $1/4$ on their respective copies and zero elsewhere. They are orthonormal. The adjacency form restricted to their span has diagonal entries 8 and off-diagonal entries $1/16$, from the bridge. Its smallest eigenvalue is $8-1/16=127/16$, so the max–min characterization gives $\lambda_2\ge127/16>15/2$.
 
-More generally, two copies of $K_{q,q}$ joined by a single edge give bounds $\lambda_2\ge q-1/(2q)$ and $(\operatorname{rank}A+\lambda_1)/2\le(q+7)/2$. These are strictly separated for every $q\ge8$.
+More generally, two copies of $K_{q,q}$ joined by a single edge give bounds $\lambda_2\ge q-1/(2q)$ and $(\mathrm{rank}A+\lambda_1)/2\le(q+7)/2$. These are strictly separated for every $q\ge8$.
 
 Eriksson's work on corpus entries 631 and 642 gives a different low-rank graph family that also yields violations of 722460. [Eriksson's preprint](https://airr.science/papers/ARR-2026-78FH04CDV39EFB35/)
 
