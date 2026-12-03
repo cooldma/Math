@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the twenty-five rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the twenty-seven rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 2, 2A, 2A-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, and 17 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, and 17 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem17_union_bohr.py`).
 
 ---
 
@@ -138,6 +138,110 @@ Therefore $`\max_{g \neq (0,0)} |r_{A_0}(g) - q_0^2| \le 3 q_0 - 2`$ with zero p
 
 ---
 
+## Theorem 1-prime-sharp (Subfield-Free $`O((\log N)^{2/3})`$ Resolution in EVERY Prime Field Plane $`\mathbb{F}_p^2`$ via Repeated-Paley Self-Convolution)
+
+Theorem 1-sharp required a proper subfield $`\mathbb{F}_{q_0} \subsetneq \mathbb{F}_{q_0^r}`$ ($`r \ge 2`$). For prime fields $`\mathbb{F}_p`$ (which have no proper additive subgroups), we nevertheless sharpen Theorem 1's $`O((\log N)^{3/4})`$ bound to $`O((\log N)^{2/3})`$ for **every** prime $`p`$, by repeating a Paley sign vector of prime period $`q_0 \asymp k^{2/3}`$ across $`D_0 = \{0, 1, \dots, k - 1\} \subset \mathbb{F}_p`$ and proving an explicit, completely self-contained discrete $`L^4`$ Marcinkiewicz–Zygmund bound via cotangent identities.
+
+**Lemma 1.1 (Self-Contained Discrete $`L^4`$ Marcinkiewicz–Zygmund Bound).** Let $`q \ge 2`$ be an integer, $`\omega := e^{2\pi i / q}`$, and let $`P(z) = \sum_{u=0}^{q-1} c_u z^u \in \mathbb{C}[z]`$. Then
+
+```math
+\frac{1}{2\pi}\int_0^{2\pi} \left|P(e^{i\theta})\right|^4 d\theta \;\le\; \frac{493}{q}\sum_{h=0}^{q-1} \left|P(\omega^h)\right|^4.
+```
+
+In particular, for an odd prime $`q_0 \ge 3`$ and the Paley vector $`\phi(0) := 1`$, $`\phi(u) := \chi_{q_0}(u)`$ ($`1 \le u < q_0`$), the aperiodic integer self-convolution satisfies $`\|\phi *_{\mathbb{Z}} \phi\|_2 \le 89 q_0`$ and $`\|\phi *_{\mathbb{Z}} \phi\|_1 \le 126 q_0^{3/2}`$.
+
+### Proof of Lemma 1.1
+
+Put $`a_j := P(\omega^j)`$ and $`b_h := P(z_h)`$ where $`z_h := e^{i\pi/q}\omega^h`$ ($`0 \le j, h < q`$). Since $`\deg(P^2) \le 2q - 2 < 2q`$, exact discrete Parseval at the $`2q`$ roots of unity gives
+
+```math
+\frac{1}{2\pi}\int_0^{2\pi} \left|P(e^{i\theta})\right|^4 d\theta \;=\; \frac{1}{2q}\left(\sum_{j=0}^{q-1} |a_j|^4 + \sum_{h=0}^{q-1} |b_h|^4\right).
+```
+
+Set $`\alpha_j := \frac{\pi j}{q}`$ and $`\gamma_h := \frac{\pi(h + 1/2)}{q}`$. By Lagrange interpolation at $`\{\omega^j\}`$ (using $`z_h^q = -1`$ and $`\frac{-2}{e^{i\theta} - 1} = 1 + i\cot(\theta/2)`$ with $`\theta = 2(\gamma_h - \alpha_j)`$),
+
+```math
+b_h \;=\; \frac{1}{q}\sum_{j=0}^{q-1} a_j \frac{-2}{\omega^{-j} z_h - 1} \;=\; \bar{a} + i\, T(a)_h, \qquad T(x)_h := \frac{1}{q}\sum_{j=0}^{q-1} x_j \cot(\gamma_h - \alpha_j),
+```
+
+where $`\bar{a} := \frac{1}{q}\sum_{j=0}^{q-1} a_j`$. Also define the centered discrete Hilbert operator $`\widetilde{T}(x)_h := \frac{1}{q}\sum_{j \neq h} x_j \cot(\alpha_h - \alpha_j)`$.
+
+**1. Exact $`\ell^2`$ norms and $`\csc^2`$ kernel sums:** For any real $`x \in \mathbb{R}^q`$, discrete Parseval on the degree-$`< q`$ interpolant $`Q(\omega^j) = x_j`$ gives $`q\bar{x}^2 + \|T(x)\|_2^2 = \sum_h |Q(z_h)|^2 = \|x\|_2^2`$, hence $`\|T(x)\|_2 \le \|x\|_2`$; taking $`x = e_0 = (1, 0, \dots, 0)`$ gives $`\frac{1}{q^2}\sum_{h=0}^{q-1}\cot^2(\gamma_h) = 1 - \frac{1}{q}`$, so $`\frac{1}{q^2}\sum_{h=0}^{q-1}\csc^2(\gamma_h) = 1`$. For the circulant operator $`\widetilde{T}`$, its eigenvalues $`\lambda_u := \frac{1}{q}\sum_{m=1}^{q-1}\cot(\frac{\pi m}{q}) e^{-2\pi i u m / q}`$ satisfy $`\lambda_0 = 0`$ and
+
+```math
+\lambda_u - \lambda_{u-1} \;=\; \frac{-2i}{q}\sum_{m=1}^{q-1} \cos\!\left(\frac{\pi m}{q}\right) e^{-i\pi(2u-1)m/q} \;=\; \frac{-i}{q}\sum_{m=1}^{q-1}\Big(e^{-2\pi i (u-1)m/q} + e^{-2\pi i u m/q}\Big),
+```
+
+yielding $`\lambda_1 = -i(1 - \frac{2}{q})`$ and $`\lambda_u - \lambda_{u-1} = \frac{2i}{q}`$ ($`2 \le u \le q - 1`$), hence $`\lambda_u = -i(1 - \frac{2u}{q})`$ for $`1 \le u \le q - 1`$. Thus $`\|\widetilde{T}\|_{2 \to 2} = 1 - \frac{2}{q} < 1`$, and Parseval on $`e_0`$ yields $`\frac{1}{q^2}\sum_{m=1}^{q-1}\cot^2(\frac{\pi m}{q}) = \frac{1}{q}\sum_{u=1}^{q-1}(1 - \frac{2u}{q})^2 = \frac{(q-1)(q-2)}{3q^2} < \frac{1}{3}`$ and $`\frac{1}{q^2}\sum_{m=1}^{q-1}\csc^2(\frac{\pi m}{q}) = \frac{q^2 - 1}{3q^2} < \frac{1}{3}`$.
+
+**2. Exact cotangent squaring identities and $`\ell^4`$ bounds:** Using the trigonometric identity $`\cot A \cot B = \cot(A - B)(\cot B - \cot A) - 1`$ on the off-diagonal terms $`j \neq k`$ in $`\widetilde{T}(x)_h^2`$ (with $`A = \alpha_h - \alpha_j`$, $`B = \alpha_h - \alpha_k`$, $`A - B = \alpha_k - \alpha_j`$), symmetrizing $`j \leftrightarrow k`$, and adding/subtracting the $`j = h`$ term inside the inner sum gives the exact pointwise identity for every real $`x \in \mathbb{R}^q`$ and $`h \in \mathbb{Z}/q\mathbb{Z}`$:
+
+```math
+\widetilde{T}(x)_h^2 \;=\; 2\,\widetilde{T}(x \cdot \widetilde{T}(x))_h \;+\; \frac{2 x_h}{q^2}\sum_{k \neq h} x_k \cot^2(\alpha_h - \alpha_k) \;+\; \frac{1}{q^2}\sum_{j \neq h} x_j^2 \csc^2(\alpha_h - \alpha_j) \;-\; \left(\bar{x} - \frac{x_h}{q}\right)^2.
+```
+
+By the same expansion on $`T(x)_h^2`$ (with $`A = \gamma_h - \alpha_j`$, $`B = \gamma_h - \alpha_k`$, and no $`j = h`$ exclusion),
+
+```math
+T(x)_h^2 \;=\; 2\,T(x \cdot \widetilde{T}(x))_h \;+\; \frac{1}{q^2}\sum_{j=0}^{q-1} x_j^2 \csc^2(\gamma_h - \alpha_j) \;-\; \bar{x}^2.
+```
+
+Taking $`\ell^2`$ norms over $`h`$ and applying $`\|\widetilde{T}\|_{2\to 2} \le 1`$, Cauchy–Schwarz ($`\|x \cdot y\|_2 \le \|x\|_4 \|y\|_4`$), Young's convolution inequality with the $`\ell^1`$ kernel norms $`< \frac{1}{3}`$ and $`= 1`$, and Hölder's inequality ($`|\bar{x} - \frac{x_h}{q}| \le q^{-1/4}\|x\|_4`$, $`|\bar{x}| \le q^{-1/4}\|x\|_4`$) gives
+
+```math
+\|\widetilde{T}(x)\|_4^2 \;\le\; 2\|x\|_4 \|\widetilde{T}(x)\|_4 + \left(\frac{2}{3} + \frac{1}{3} + 1\right)\|x\|_4^2 \;\implies\; \|\widetilde{T}(x)\|_4 \;\le\; (1 + \sqrt{3})\|x\|_4,
+```
+
+and consequently
+
+```math
+\|T(x)\|_4^2 \;\le\; 2\|x\|_4 \|\widetilde{T}(x)\|_4 + (1 + 1)\|x\|_4^2 \;\le\; (1 + \sqrt{3})^2 \|x\|_4^2 \;\implies\; \|T(x)\|_4 \;\le\; (1 + \sqrt{3})\|x\|_4.
+```
+
+Splitting complex $`a = x + i y \in \mathbb{C}^q`$ gives $`\|T(a)\|_4 \le (1 + \sqrt{3})(\|x\|_4 + \|y\|_4) \le 2^{3/4}(1 + \sqrt{3})\|a\|_4`$, whence $`\|b\|_4 \le \|\bar{a}\|_4 + \|T(a)\|_4 \le \big(1 + 2^{3/4}(1 + \sqrt{3})\big)\|a\|_4 < 5.60\,\|a\|_4`$. Thus $`\frac{1}{2q}(\|a\|_4^4 + \|b\|_4^4) \le \frac{1 + 5.60^4}{2q}\|a\|_4^4 < \frac{493}{q}\|a\|_4^4`$.
+
+For Paley $`\phi`$ on an odd prime $`q_0 \ge 3`$, the quadratic Gauss sum gives $`|P(\omega^h)| = |1 + \sum_{u=1}^{q_0-1}\chi_{q_0}(u)\omega^{hu}| \le 1 + \sqrt{q_0} \le 2\sqrt{q_0}`$ for every $`h`$, so $`\|\phi *_{\mathbb{Z}} \phi\|_2^2 = \|P\|_4^4 \le 493 \cdot 16 q_0^2 = 7888 q_0^2`$, giving $`\|\phi *_{\mathbb{Z}} \phi\|_2 \le 89 q_0`$ and $`\|\phi *_{\mathbb{Z}} \phi\|_1 \le \sqrt{2 q_0 - 1}\,\|\phi *_{\mathbb{Z}} \phi\|_2 \le 126 q_0^{3/2}`$. $`\blacksquare`$
+
+**Theorem 1-prime-sharp.** Let $`p \ge 100`$ be an odd prime, set $`N := |\mathbb{F}_p^2| = p^2`$, and let $`k`$ be any integer satisfying $`1 \le k \le \frac{1}{4} p^{1/6}`$ and $`k 2^{k - 1} \le \sqrt{p}`$. Then there exists a subset $`A \subseteq \mathbb{F}_p^2`$ such that for **every** $`g \in \mathbb{F}_p^2`$,
+
+```math
+\left| (1_A * 1_A)(g) - k^2 \right| \;\le\; 527 k^{4/3} + 2 k + 14.
+```
+
+In particular, for **every** $`c > 0`$ and **every** sufficiently large odd prime $`p`$, taking $`k = \lfloor \sqrt{c \log N} \rfloor`$ yields $`A \subseteq \mathbb{F}_p^2`$ with
+
+```math
+\max_{g \in \mathbb{F}_p^2} \left| (1_A * 1_A)(g) - c \log N \right| \;\le\; O\!\left(c^{2/3} (\log N)^{2/3}\right).
+```
+
+### Proof
+
+For $`1 \le k \le 7`$, Theorem 1 already gives $`3 k^{3/2} + 2k + 14 \le 527 k^{4/3} + 2k + 14`$. Assume $`k \ge 8`$. By Bertrand's postulate, choose an odd prime $`q_0 \in [\frac{1}{2} k^{2/3}, k^{2/3}]`$ (noting $`k^{2/3} \ge 4`$, so $`q_0 \ge 3`$), and write $`k = L q_0 + s`$ with $`L := \lfloor k / q_0 \rfloor \in [k^{1/3}, 2 k^{1/3}]`$ and $`0 \le s < q_0`$.
+
+**1. Repeated-Paley sign vector with $`O(k^{4/3})`$ aperiodic $`\ell^1`$ self-convolution:** On $`D_0 := \{0, 1, \dots, k - 1\} \subset \mathbb{F}_p`$, define $`f(u) := \phi(u \bmod q_0) \in \{-1, +1\}`$ where $`\phi`$ is the Paley vector on $`\mathbb{Z}/q_0\mathbb{Z}`$. Split $`f = f_0 + f_1`$ where $`f_0 := f \cdot \mathbf{1}_{[0, L q_0 - 1]}`$ and $`f_1 := f \cdot \mathbf{1}_{[L q_0, L q_0 + s - 1]}`$.
+
+— *Main periodic block $`f_0 *_{\mathbb{Z}} f_0`$:* For $`z = m q_0 + r`$ ($`0 \le m \le 2L - 1`$, $`0 \le r < q_0`$), splitting $`u_0 + v_0 = r`$ (no carry) versus $`u_0 + v_0 = r + q_0`$ (carry) yields
+
+```math
+(f_0 *_{\mathbb{Z}} f_0)(m q_0 + r) \;=\; W_L(m)\,(\phi *_{\mathbb{Z}/q_0\mathbb{Z}} \phi)(r) \;+\; \big(W_L(m - 1) - W_L(m)\big)\,(\phi *_{\mathbb{Z}} \phi)(r + q_0),
+```
+
+where $`W_L(m) := \max(0, L - |m - (L - 1)|)`$ satisfies $`\sum_{m=0}^{2L-1} W_L(m) = L^2`$ and $`\sum_{m=0}^{2L-1} |W_L(m - 1) - W_L(m)| = 2L`$. By Theorem 1-sharp Step 2 ($`\|\phi *_{\mathbb{Z}/q_0\mathbb{Z}} \phi\|_1 \le 3 q_0 - 2`$) and Lemma 1.1 ($`\|\phi *_{\mathbb{Z}} \phi\|_1 \le 126 q_0^{3/2}`$),
+
+```math
+\|f_0 *_{\mathbb{Z}} f_0\|_1 \;\le\; 3 L^2 q_0 + 252 L q_0^{3/2}.
+```
+
+— *Cross-term $`2(f_0 *_{\mathbb{Z}} f_1)`$ and tail $`f_1 *_{\mathbb{Z}} f_1`$:* Put $`\tilde{f}_1(u) := f_1(L q_0 + u)`$ on $`[0, s - 1]`$ (extended by $`0`$ to $`\mathbb{Z}/q_0\mathbb{Z}`$). For $`z = (L + m) q_0 + r`$ with $`1 \le m \le L - 1`$, both carry states occur once, so $`(f_0 *_{\mathbb{Z}} f_1)((L + m) q_0 + r) = (\phi *_{\mathbb{Z}/q_0\mathbb{Z}} \tilde{f}_1)(r)`$. By Cauchy–Schwarz and Parseval on $`\mathbb{Z}/q_0\mathbb{Z}`$, $`\|\phi *_{\mathbb{Z}/q_0\mathbb{Z}} \tilde{f}_1\|_1 \le \sqrt{q_0}(1 + \sqrt{q_0})\sqrt{s} \le 2 q_0^{3/2}`$. The boundary blocks $`m \in \{0, L\}`$ together contribute $`\|\phi *_{\mathbb{Z}} \tilde{f}_1\|_1 \le q_0 s \le q_0^2`$, and $`\|f_1 *_{\mathbb{Z}} f_1\|_1 \le s^2 < q_0^2`$. Summing all three pieces with $`q_0 \le k^{2/3}`$ and $`L \le 2 k^{1/3}`$ gives
+
+```math
+\|f *_{\mathbb{Z}} f\|_1 \;\le\; 3 L^2 q_0 + 256 L q_0^{3/2} + 3 q_0^2 \;\le\; 527 k^{4/3}.
+```
+
+**2. Weil shift realization and parabola union:** Since $`k \ge 8`$ and $`k 2^{k - 1} \le \sqrt{p}`$, the Weil character-sum count from Theorem 1-sharp Step 1 gives at least $`N(f) \ge \frac{2^k - 2}{2^k}\sqrt{p} \ge \frac{3}{4} k 2^{k-1} > 2k - 1`$ elements $`a \in \mathbb{F}_p \setminus (-D_0)`$ with $`\chi_p(a + u) = f(u)`$ for all $`u \in D_0`$. Excluding the at most $`|D_0 + D_0| = 2k - 1`$ elements $`a`$ with $`0 \in 2a + D_0 + D_0`$, there exists a valid $`a \in \mathbb{F}_p`$ with $`\|w_a\|_1 = \|f *_{\mathbb{Z}} f\|_1 \le 527 k^{4/3}`$. Applying Steps 3 and 4 of Theorem 1 verbatim yields $`A = A_0 \cup B \subseteq \mathbb{F}_p^2`$ with $`|r_A(g) - k^2| \le \|w_a\|_1 + 2k + 14 \le 527 k^{4/3} + 2k + 14`$ for every $`g \in \mathbb{F}_p^2`$. For $`k = \lfloor \sqrt{c \log N} \rfloor = \lfloor \sqrt{2 c \log p} \rfloor`$, both $`k \le \frac{1}{4} p^{1/6}`$ and $`k 2^{k - 1} \le \sqrt{p}`$ hold for all sufficiently large primes $`p`$. (Verified in `verify_theorem1_2b_sharp.py`.) $`\blacksquare`$
+
+---
+
 ## Theorem 2A (Complete Affirmative Resolution for ALL Finite Cyclic Groups $`\mathbb{Z}/N\mathbb{Z}`$)
 
 **Theorem 2A.** There exist absolute constants $`C, c_0 > 0`$ such that for every sufficiently large integer $`N`$ (prime or composite) and every target $`M`$ satisfying $`1 \le M \le c_0 N^{1/6}`$, there exists a subset $`A \subseteq \mathbb{Z}/N\mathbb{Z}`$ with
@@ -218,8 +322,8 @@ Recall $`N = M_0 + d`$ with $`0 \le d \ll M_0 / L`$:
 
 In both cases, $`r_{A, \mathbb{Z}/N\mathbb{Z}}(n) = L^2 k^2 (1 + O(L^{-1} + k^{-1/2})) = M + O(M^{5/6})`$ for every $`n \in \mathbb{Z}/N\mathbb{Z}`$. $`\blacksquare`$
 
-### Remark (Sharper Exponent $`O(M^{4/5})`$ for Moduli $`N = L p^2`$)
-When $`N = L p^2`$ exactly (with $`L = \lfloor M^{1/5} \rfloor`$, $`k = \lfloor M^{2/5} \rfloor`$, $`L k^2 \approx M`$), taking only three digits $`A = \{(x + j_1 p) + y(L p) : (x, y) \in A_0,\; 0 \le j_1 < L\} \subseteq \mathbb{Z}/(L p^2)\mathbb{Z}`$ automatically absorbs any carry out of the $`y`$-digit modulo $`L p^2`$, improving the uniform error from $`O(M^{5/6})`$ to $`O(M^{4/5}) = O((\log N)^{4/5})`$. Using this three-digit $`B_1 \subseteq \mathbb{Z}/(L_1 p^2)\mathbb{Z}`$ inside Theorem 2C below likewise sharpens Theorem 2C's error from $`O(\omega(X)^{-1/12}\log n)`$ to $`O(\omega(X)^{-1/10}\log n)`$ (setting $`L_1 = \lfloor \tilde{\omega}^{1/10} \rfloor`$, $`k = \lfloor \tilde{\omega}^{1/5} \rfloor`$, $`\mu_1 = L_1 k^2 \asymp \tilde{\omega}^{1/2}`$).
+### Remark (Sharper Exponents for Exact Composite Moduli)
+When $`N = L p^2`$ exactly (with $`L = \lfloor M^{1/5} \rfloor`$, $`k = \lfloor M^{2/5} \rfloor`$, $`L k^2 \approx M`$), taking only three digits $`A = \{(x + j_1 p) + y(L p) : (x, y) \in A_0,\; 0 \le j_1 < L\} \subseteq \mathbb{Z}/(L p^2)\mathbb{Z}`$ automatically absorbs any carry out of the $`y`$-digit modulo $`L p^2`$, improving the uniform error from $`O(M^{5/6})`$ to $`O(M^{4/5})`$ (or $`O(M^{3/4})`$ using Theorem 1-prime-sharp). Theorem 2B-sharp below sharpens this further to $`O(M^{2/3}(\log M)^{1/3})`$ on moduli $`N = L_1 L_3 p^2`$ with zero origin patch, upgrading Theorem 2C's error to $`O(\omega(X)^{-1/5}(\log\omega(X))^{1/5}\log n)`$.
 
 ---
 
@@ -281,6 +385,54 @@ Folding into $`\mathbb{Z}/N\mathbb{Z}`$ exactly as in Step 4 of Theorem 2A (with
 
 ---
 
+## Theorem 2B-sharp (4-Digit Zero-Origin-Patch $`O((\log N)^{2/3}(\log\log N)^{1/3})`$ Resolution for Cyclic Moduli $`N = L_1 L_3 p^2`$)
+
+Placing the quadratic parabola digit $`y = c(j_3) x^2 \bmod p`$ in the **top** mixed-radix slot eliminates the second carry-absorbing digit $`L_2`$ entirely whenever $`N = L_1 L_3 p^2`$, sharpening the composite cyclic bound from $`O(M^{4/5})`$ (Remark after Theorem 2A) and $`O(M^{3/4}(\log M)^{1/4})`$ (Theorem 2A-sharp) to $`O(M^{2/3}(\log M)^{1/3})`$ with zero origin patch and exact main term $`L_1 L_3`$.
+
+**Theorem 2B-sharp.** Let $`p`$ be a sufficiently large odd prime and let $`L_1, L_3 \ge 1`$ be integers satisfying $`L_3 \le \frac{1}{3} \log_2 p`$. Set $`N := L_1 L_3 p^2`$ and $`M := L_1 L_3`$. Then there exists an explicit subset $`A \subseteq \mathbb{Z}/N\mathbb{Z}`$ (requiring no random origin patch) such that for **every** $`n \in \mathbb{Z}/N\mathbb{Z}`$,
+
+```math
+\left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - L_1 L_3 \right| \;\le\; 2 L_3 + (2 L_1 + 4)\big(4\sqrt{L_3 \log(4 L_3)} + 1\big).
+```
+
+In particular, for every target $`2 \le M \le c_1 (\log N)^{3/2} / (\log\log N)^{1/2}`$ (including $`M = c\log N`$), choosing $`L_1 := \max(1, \lfloor M^{1/3}(\log M)^{-1/3} \rfloor)`$ and $`L_3 := \max(1, \lfloor M / L_1 \rfloor)`$ gives $`A \subseteq \mathbb{Z}/(L_1 L_3 p^2)\mathbb{Z}`$ with
+
+```math
+\max_{n \in \mathbb{Z}/N\mathbb{Z}} \left| (1_A *_{\mathbb{Z}/N\mathbb{Z}} 1_A)(n) - M \right| \;\le\; O\!\left(M^{2/3} (\log M)^{1/3}\right).
+```
+
+### Proof
+
+Using Steps 1 and 2 of Theorem 2A-sharp (valid since $`L_3 \le \frac{1}{3}\log_2 p`$), fix a sign vector $`\sigma \in \{\pm 1\}^{L_3}`$ with $`S := \max_{0 \le t \le 2L_3 - 2} |S_t(\sigma)| \le 4\sqrt{L_3 \log(4 L_3)} + 1`$ and a valid shift $`a \in \mathbb{F}_p`$ with $`\chi_p(a + j_3) = \sigma_{j_3}`$ for all $`0 \le j_3 < L_3`$; set $`c(j_3) := (a + j_3)^{-1} \bmod p \in \mathbb{F}_p^\times`$. Define the four-digit subset of $`[0, N - 1] \cong \mathbb{Z}/N\mathbb{Z}`$:
+
+```math
+A \;:=\; \left\{ x + j_1 p + j_3 (L_1 p) + \big(c(j_3) x^2 \bmod p\big)(L_1 L_3 p) \;:\; x \in [0, p - 1],\; j_1 \in [0, L_1 - 1],\; j_3 \in [0, L_3 - 1] \right\}.
+```
+
+Write any target $`n \in [0, N - 1]`$ uniquely in mixed radix as $`n = u + m_1 p + m_3 (L_1 p) + v (L_1 L_3 p)`$ with $`u, v \in [0, p - 1]`$, $`m_1 \in [0, L_1 - 1]`$, and $`m_3 \in [0, L_3 - 1]`$. A pair $`(a_1, a_2) \in A^2`$ satisfies $`a_1 + a_2 \equiv n \pmod{L_1 L_3 p^2}`$ if and only if there exist carries $`c_x, c_1, c_3 \in \{0, 1\}`$ such that
+
+```math
+x_1 + x_2 = u + c_x p, \qquad j_1 + j_1' + c_x = m_1 + c_1 L_1, \qquad j_3 + j_3' + c_1 = m_3 + c_3 L_3, \qquad y_1 + y_2 + c_3 \equiv v \pmod p,
+```
+
+where the top carry out of $`y_1 + y_2 + c_3`$ vanishes identically modulo $`N = L_1 L_3 p^2`$.
+
+Condition on $`(c_1, c_3) \in \{0, 1\}^2`$ and put $`t := m_3 + c_3 L_3 - c_1`$ and $`v' := (v - c_3) \bmod p`$. For each pair $`(j_3, j_3') \in [0, L_3 - 1]^2`$ with $`j_3 + j_3' = t`$ and each solution $`(x_1, x_2) \in \mathbb{F}_p^2`$ to $`x_1 + x_2 \equiv u \pmod p`$ and $`c(j_3) x_1^2 + c(j_3') x_2^2 \equiv v' \pmod p`$, the carry $`c_x \in \{0, 1\}`$ is uniquely determined, and the number of valid $`(j_1, j_1')`$ pairs is $`W_{L_1}(m_1 + c_1 L_1 - c_x) = w_1(m_1, c_1) + \theta_1`$ with $`|\theta_1| \le 1`$, $`w_1(m_1, 0) = m_1 + 1`$, and $`w_1(m_1, 1) = L_1 - 1 - m_1`$. By Theorem 2A-sharp Step 4, the total count of $`(j_3, j_3', x_1, x_2)`$ solutions for fixed $`(c_1, c_3)`$ is $`W_{L_3}(t) + \varepsilon(u, v', t)`$ with $`|\varepsilon(u, v', t)| \le S`$ (noting $`W_{L_3}(t) = 0`$ and $`0`$ solutions whenever $`t \notin [0, 2L_3 - 2]`$). Thus each $`(c_1, c_3)`$ contributes
+
+```math
+w_1(m_1, c_1) W_{L_3}(m_3 + c_3 L_3 - c_1) + E_{c_1, c_3}, \qquad |E_{c_1, c_3}| \le w_1(m_1, c_1) S + W_{L_3}(m_3 + c_3 L_3 - c_1) + S.
+```
+
+For every $`m_3 \in [0, L_3 - 1]`$ and each $`c_1 \in \{0, 1\}`$, the triangle-wave identity gives $`W_{L_3}(m_3 - c_1) + W_{L_3}(m_3 + L_3 - c_1) = L_3`$ identically. Summing over $`c_3 \in \{0, 1\}`$ and then over $`c_1 \in \{0, 1\}`$ (using $`w_1(m_1, 0) + w_1(m_1, 1) = L_1`$) yields
+
+```math
+\left| r_{A, \mathbb{Z}/N\mathbb{Z}}(n) - L_1 L_3 \right| \;\le\; \sum_{c_1, c_3 \in \{0, 1\}} |E_{c_1, c_3}| \;\le\; 2 L_1 S + 2 L_3 + 4 S.
+```
+
+(Verified across $`N`$ up to $`4{,}356{,}110`$ in `verify_theorem1_2b_sharp.py`.) $`\blacksquare`$
+
+---
+
 ## Theorem 2 (Exact Cyclic-to-Integer Reduction)
 
 **Theorem 2.** Let $`M \ge 1`$, $`K \ge 2`$, and $`B \subseteq \{0, 1, \dots, M - 1\}`$. Define
@@ -309,28 +461,28 @@ Write $`A = L \cup R`$ with $`L = B \subseteq [0, M-1]`$ and $`R = \bigcup_{j=K}
 **1.** For **every** integer $`n \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]`$,
 
 ```math
-\left| (1_A *_{\mathbb{Z}} 1_A)(n) - c \log n \right| \le O\!\left(\omega(X)^{-1/10} \log n\right) = o(\log n).
+\left| (1_A *_{\mathbb{Z}} 1_A)(n) - c \log n \right| \le O\!\left(\omega(X)^{-1/5} (\log \omega(X))^{1/5} \log n\right) = o(\log n).
 ```
 
 **2.** Across the entire interval $`x \in \left[X \exp\!\left(-\frac{\log X}{\omega(X)}\right),\; X\right]`$, $`A`$ matches the exact Tauberian counting function $`|A \cap [0, x]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c x \log x}`$.
 
 ### Proof
-Replace $`\omega(X)`$ by $`\tilde{\omega} := 2 \omega(X)`$. Set
+Set $`\tilde{\omega} := \frac{1}{2} \omega(X)`$ (so $`L_2 := \lfloor \exp(\frac{\log X}{\tilde{\omega}}) \rfloor = \lfloor \exp(\frac{2\log X}{\omega(X)}) \rfloor`$). Choose
 
 ```math
-L_1 := \lfloor \tilde{\omega}^{1/10} \rfloor, \qquad k := \lfloor \tilde{\omega}^{1/5} \rfloor, \qquad \mu_1 := L_1 k^2 \asymp \tilde{\omega}^{1/2},
+L_1 := \max\!\big(1, \lfloor \tilde{\omega}^{1/5} (\log \tilde{\omega})^{-1/5} \rfloor\big), \qquad L_3 := \max\!\big(1, \lfloor \tilde{\omega}^{2/5} (\log \tilde{\omega})^{3/5} \rfloor\big), \qquad \mu_1 := L_1 L_3 \asymp \tilde{\omega}^{3/5} (\log \tilde{\omega})^{2/5},
 ```
 
 ```math
-T := \frac{c \log X}{\mu_1} \asymp \frac{c \log X}{\tilde{\omega}^{1/2}}, \qquad L_2 := \left\lfloor \exp\!\left(\frac{\log X}{\tilde{\omega}}\right) \right\rfloor.
+T := \frac{c \log X}{\mu_1} \asymp \frac{c \log X}{\tilde{\omega}^{3/5} (\log \tilde{\omega})^{2/5}}, \qquad L_2 := \left\lfloor \exp\!\left(\frac{\log X}{\tilde{\omega}}\right) \right\rfloor.
 ```
 
-Let $`p`$ be the largest prime with $`M_1 := L_1 p^2 \le X / L_2`$. Since $`L_1 = O((\log X)^{1/10})`$ and $`L_2 = X^{o(1)}`$, we have $`p \sim \sqrt{X / (L_1 L_2)} = X^{1/2 - o(1)}`$ and $`k \le \frac{1}{4} p^{1/6}`$. Moreover, by Ingham's prime gap theorem, $`X / L_2 - M_1 = O(X p^{-3/8} / L_2)`$, so $`L_2 M_1 \le X < (L_2 + 1) M_1`$ for sufficiently large $`X`$.
+Let $`p`$ be the largest prime with $`M_1 := L_1 L_3 p^2 \le X / L_2`$. Since $`\omega(X) \le \frac{\log X}{6\log\log X}`$, we have $`\mu_1 = O((\log X)^{3/5}(\log\log X)^{2/5})`$, $`L_2 = X^{2/\omega(X)} = X^{o(1)}`$ (as $`\omega(X) \to \infty`$), $`p \sim \sqrt{X / (\mu_1 L_2)} = X^{1/2 - o(1)}`$, and $`L_3 = O((\log X)^{2/5}(\log\log X)^{3/5}) \le \frac{1}{3} \log_2 p`$. Moreover, by Ingham's prime gap theorem, $`X / L_2 - M_1 = O(X p^{-3/8} / L_2)`$, so $`L_2 M_1 \le X < (L_2 + 1) M_1`$ for sufficiently large $`X`$.
 
-**1. Bottom block $`B_1 \subseteq [0, M_1 - 1]`$:** Using the three-digit lift from the Remark after Theorem 2A on modulus $`M_1 = L_1 p^2`$, there exists $`B_1 \subseteq [0, M_1 - 1]`$ satisfying
+**1. Bottom block $`B_1 \subseteq [0, M_1 - 1]`$:** Applying Theorem 2B-sharp on the exact modulus $`M_1 = L_1 L_3 p^2`$ yields an explicit set $`B_1 \subseteq [0, M_1 - 1]`$ (with zero origin patch) satisfying
 
 ```math
-r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = \mu_1 \Big(1 + O\!\left(L_1^{-1} + k^{-1/2}\right)\Big) = \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) \qquad \forall\, u \in \mathbb{Z}/M_1\mathbb{Z}.
+r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = \mu_1 \Big(1 + O\!\left(\mu_1^{-1/3} (\log \mu_1)^{1/3}\right)\Big) = \mu_1 \Big(1 + O\!\left(\tilde{\omega}^{-1/5} (\log \tilde{\omega})^{1/5}\right)\Big) \qquad \forall\, u \in \mathbb{Z}/M_1\mathbb{Z}.
 ```
 
 **2. Top random block $`J_2 \subseteq [1, L_2 - 1]`$:** Include each $`j \in \{1, \dots, L_2 - 1\}`$ independently in $`J_2`$ with probability $`q_j := \min(1, \sqrt{T / (\pi j)})`$. Set $`j_0 := \lceil T / \pi \rceil`$ and $`M_{\min} := \lceil T^2 \rceil`$. For every $`m \in [M_{\min} - 1, L_2]`$, all pairs $`j + (m - j) = m`$ with $`1 \le j \le m - 1`$ lie in $`[1, L_2 - 1]^2`$, so
@@ -339,13 +491,13 @@ r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = \mu_1 \Big(1 + O\!\left(L_1^{-1} + k^{-1/
 \mathbb{E}[r_{J_2, \mathbb{Z}}(m)] = \sum_{j=1}^{m-1} q_j q_{m-j} = \frac{T}{\pi} \sum_{j=1}^{m-1} \frac{1}{\sqrt{j(m-j)}} - O\!\left(\sum_{j=1}^{j_0} \frac{T}{\sqrt{j(m - j_0)}}\right) = T + O\!\left(\frac{T^{3/2}}{\sqrt{m}}\right) = T + O(T^{1/2}).
 ```
 
-Since $`r_{J_2}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}`$ is twice a sum of independent Bernoullis (plus $`\le 1`$) with mean $`\frac{T}{2} + O(T^{1/2})`$, setting $`\eta := 6 \sqrt{(\log L_2)/T} = O(\tilde{\omega}^{-1/4})`$, Chernoff's inequality gives
+Since $`r_{J_2}(m) = 2 \sum_{1 \le j < m/2} X_j X_{m-j} + X_{m/2}`$ is twice a sum of independent Bernoullis (plus $`\le 1`$) with mean $`\frac{T}{2} + O(T^{1/2})`$, setting $`\eta := 6 \sqrt{(\log L_2)/T} = O\!\left(\tilde{\omega}^{-1/5}(\log \tilde{\omega})^{1/5}\right)`$, Chernoff's inequality gives
 
 ```math
 \mathbb{P}\big(|r_{J_2}(m) - T| > 2 \eta T\big) \le 2 \exp\!\left(-\frac{\eta^2 T}{6}\right) = 2 L_2^{-6}.
 ```
 
-By a union bound over all $`m \in [M_{\min} - 1, L_2]`$, there exists $`J_2 \subseteq [1, L_2 - 1]`$ with $`r_{J_2, \mathbb{Z}}(m) = T (1 + O(\tilde{\omega}^{-1/4}))`$ for all $`m \in [M_{\min} - 1, L_2]`$, and simultaneously $`|J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{T m}`$ for all $`m \in [M_{\min}, L_2 - 1]`$.
+By a union bound over all $`m \in [M_{\min} - 1, L_2]`$, there exists $`J_2 \subseteq [1, L_2 - 1]`$ with $`r_{J_2, \mathbb{Z}}(m) = T \big(1 + O(\tilde{\omega}^{-1/5}(\log\tilde{\omega})^{1/5})\big)`$ for all $`m \in [M_{\min} - 1, L_2]`$, and simultaneously $`|J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{T m}`$ for all $`m \in [M_{\min}, L_2 - 1]`$.
 
 **3. Exact sandwich composition:** Define $`A := B_1 + M_1 \cdot J_2 \subseteq [M_1,\; M_1 L_2 - 1] \subseteq [0, X]`$. Write any $`n \in [M_{\min} M_1,\; X]`$ as $`n = m M_1 + u`$ with $`m \in [M_{\min}, L_2]`$ and $`u \in [0, M_1 - 1]`$. Splitting $`r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u) = r_0(u) + r_1(u)`$ into carry-0 ($`b_1 + b_2 = u`$) and carry-1 ($`b_1 + b_2 = u + M_1`$) pairs, we have the **exact identity**
 
@@ -356,10 +508,10 @@ r_{A, \mathbb{Z}}(m M_1 + u) = r_{J_2, \mathbb{Z}}(m) \, r_0(u) + r_{J_2, \mathb
 Since $`r_0(u), r_1(u) \ge 0`$ and $`r_0(u) + r_1(u) = r_{B_1, \mathbb{Z}/M_1\mathbb{Z}}(u)`$,
 
 ```math
-r_{A, \mathbb{Z}}(n) = T \mu_1 \Big(1 + O(\tilde{\omega}^{-1/10})\Big) = c \log X \Big(1 + O(\tilde{\omega}^{-1/10})\Big).
+r_{A, \mathbb{Z}}(n) = T \mu_1 \Big(1 + O\!\left(\tilde{\omega}^{-1/5} (\log \tilde{\omega})^{1/5}\right)\Big) = c \log X \Big(1 + O\!\left(\tilde{\omega}^{-1/5} (\log \tilde{\omega})^{1/5}\right)\Big).
 ```
 
-Finally, since $`\tilde{\omega} \le \frac{\log X}{3\log\log X}`$, we have $`M_{\min} M_1 = O(T^2 X / L_2) \le X \exp(-\frac{\log X}{\omega(X)})`$, and on $`[M_{\min} M_1, X]`$, $`\log n = \log X \cdot (1 - O(\tilde{\omega}^{-1}))`$. Hence $`|r_{A, \mathbb{Z}}(n) - c \log n| = O(\omega(X)^{-1/10} \log n)`$ uniformly across $`\left[X \exp(-\frac{\log X}{\omega(X)}),\; X\right]`$, and $`|A \cap [0, m M_1]| = |B_1| \cdot |J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c (m M_1) \log(m M_1)}`$. $`\blacksquare`$
+Finally, since $`\omega(X) \le \frac{\log X}{6\log\log X}`$, we have $`(\log X)^2 \ll \exp(\frac{\log X}{\omega(X)})`$ and hence $`M_{\min} M_1 = O(T^2 X / L_2) \ll (\log X)^2 X \exp(-\frac{2\log X}{\omega(X)}) \le X \exp(-\frac{\log X}{\omega(X)})`$, while on $`[M_{\min} M_1, X]`$, $`\log n = \log X \cdot (1 - O(\omega(X)^{-1}))`$. Hence $`|r_{A, \mathbb{Z}}(n) - c \log n| = O(\omega(X)^{-1/5}(\log\omega(X))^{1/5} \log n)`$ uniformly across $`\left[X \exp(-\frac{\log X}{\omega(X)}),\; X\right]`$, and $`|A \cap [0, m M_1]| = |B_1| \cdot |J_2 \cap [1, m]| = (1 + o(1)) \frac{2}{\sqrt{\pi}} \sqrt{c (m M_1) \log(m M_1)}`$. $`\blacksquare`$
 
 ---
 
@@ -382,7 +534,7 @@ Finally, since $`\tilde{\omega} \le \frac{\log X}{3\log\log X}`$, we have $`M_{\
 ```
 
 ### Proof
-Choose $`X_1`$ sufficiently large and set $`X_{r+1} := \exp(X_r^2)`$ inductively (so $`X_{r-1} = \sqrt{\log X_r}`$ for $`r \ge 2`$). Let $`\omega(X) := \log\log X`$, $`\tilde{\omega}(X) := 2\log\log X`$, and for each $`r \ge 1`$ construct $`A_{X_r} = B_{1, r} + M_{1, r} \cdot J_{2, r} \subseteq [M_{1, r},\; X_r]`$ as in Theorem 2C (with $`J_{2, r} \subseteq [1, L_{2, r} - 1]`$ and $`M_{1, r} = L_{1, r} p_r^2 \le X_r / L_{2, r}`$).
+Choose $`X_1`$ sufficiently large and set $`X_{r+1} := \exp(X_r^2)`$ inductively (so $`X_{r-1} = \sqrt{\log X_r}`$ for $`r \ge 2`$). Let $`\omega(X) := \log\log X`$, $`\tilde{\omega}(X) := \frac{1}{2}\log\log X`$, and for each $`r \ge 1`$ construct $`A_{X_r} = B_{1, r} + M_{1, r} \cdot J_{2, r} \subseteq [M_{1, r},\; X_r]`$ as in Theorem 2C (with $`J_{2, r} \subseteq [1, L_{2, r} - 1]`$ and $`M_{1, r} = L_{1, r} L_{3, r} p_r^2 \le X_r / L_{2, r}`$).
 
 We verify that $`J_{2, r}`$ can additionally satisfy $`r_{J_{2, r}, \mathbb{Z}}(m) \le T_r(1 + 2\eta_r)`$ for **every** $`m \in [1, 2 L_{2, r}]`$:
 
@@ -409,7 +561,7 @@ Set $`A := \bigcup_{r=1}^\infty A_{X_r} \subseteq \mathbb{N}`$. For large $`r`$,
 — For $`n \in [M_{1, r},\; 2 X_r]`$: $`A_{>r}`$ contributes $`0`$; $`A_{<r} + A_{<r} \subseteq [0, 2 X_{r-1}]`$ contributes $`0`$ (as $`2 X_{r-1} < M_{1, r}`$); cross-terms $`2(1_{A_{<r}} * 1_{A_{X_r}})(n)`$ contribute at most $`2|A_{<r}| \le 2 X_{r-1} = 2\sqrt{\log X_r} = O(\sqrt{\log n}) = o(\log n)`$. For the main term $`r_{A_{X_r}}(n)`$: if $`n < 2 M_{1, r}`$, then $`r_{A_{X_r}}(n) = 0`$; if $`n \in [2 M_{1, r}, 2 X_r]`$, write $`n = m M_{1, r} + u`$ ($`u \in [0, M_{1, r}-1]`$, noting $`r_{J_{2,r}}(m) = 0`$ for $`m > 2 L_{2,r} - 2`$). By the exact sandwich identity and $`r_{J_{2,r}}(m) \le T_r(1 + 2\eta_r)`$,
 
 ```math
-r_{A_{X_r}}(n) \le \max\big(r_{J_{2,r}}(m), r_{J_{2,r}}(m - 1)\big) \cdot r_{B_{1,r}, \mathbb{Z}/M_{1,r}\mathbb{Z}}(u) \le \big(c + O(\omega(X_r)^{-1/10})\big) \log X_r.
+r_{A_{X_r}}(n) \le \max\big(r_{J_{2,r}}(m), r_{J_{2,r}}(m - 1)\big) \cdot r_{B_{1,r}, \mathbb{Z}/M_{1,r}\mathbb{Z}}(u) \le \big(c + O(\omega(X_r)^{-1/5}(\log\omega(X_r))^{1/5})\big) \log X_r.
 ```
 
 Since $`\log X_r = (1 + O(\tilde{\omega}(X_r)^{-1})) \log n`$ across $`[M_{1, r}, 2 X_r]`$, we obtain $`r_A(n) \le (c + o(1)) \log n`$ uniformly on all of $`[M_{1, r}, 2 X_r]`$ (hence globally in $`\mathbb{N}`$), while on $`I_r = \left[X_r \exp(-\frac{\log X_r}{\omega(X_r)}),\; X_r\right]`$ Theorem 2C gives $`r_A(n) = (c + o(1)) \log n`$. In particular, $`\limsup_{n\to\infty} r_A(n)/\log n = c`$ and $`\lim_{n\to\infty, n\in S} r_A(n)/\log n = c`$. $`\blacksquare`$

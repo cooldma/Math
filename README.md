@@ -22,9 +22,10 @@ Mathematical proofs and counter examples all done almost entirely by LLMs.
   (arXiv:2611.32519) that F_m ∉ 𝒜 = {n : n | F₁+⋯+Fₙ} for odd m ≥ 5. The counterexamples are m = 743 · 1579991745839949349 and
   m = 197 · 222087470150943658753, found by a structured m = k·P search that factors F_k ± t. An exhaustive sieve shows there is no
   counterexample below 10¹³.
-* [`Erdos66-log-reps/`](Erdos66-log-reps/): 25 audited theorems and 15 verification scripts on Erdős Problem #66
+* [`Erdos66-log-reps/`](Erdos66-log-reps/): 27 audited theorems and 17 verification scripts on Erdős Problem #66
   (whether $`(1_A * 1_A)(n)/\log n \to c \neq 0`$ for some $`A \subseteq \mathbb{N}`$, which remains open), including optimal
-  $`(3+o(1))\sqrt{c\log N}`$ resolutions in $`\mathbb{F}_{q_0^r}^2`$, $`O((\log P)^{3/4}(\log\log P)^{1/4})`$ in all prime $`\mathbb{Z}/P\mathbb{Z}`$,
+  $`(3+o(1))\sqrt{c\log N}`$ resolutions in $`\mathbb{F}_{q_0^r}^2`$, $`O((\log N)^{2/3})`$ in all prime $`\mathbb{F}_p^2`$,
+  $`O((\log N)^{2/3}(\log\log N)^{1/3})`$ in cyclic $`\mathbb{Z}/(L_1 L_3 p^2)\mathbb{Z}`$, $`O((\log P)^{3/4}(\log\log P)^{1/4})`$ in all prime $`\mathbb{Z}/P\mathbb{Z}`$,
   global sharp $`\limsup = c`$ and dual global sharp $`\liminf = c`$ + quantitative density-$`1`$ constructions in $`\mathbb{N}`$,
   unconditional $`\Gamma \ge 1.0208 > 1`$ beating Erdős–Sárközy/Horváth, Beurling–Selberg short-interval/gap/Weyl-sum/AP bounds,
   a sharp $`(\log n)^{2/3}`$ nonnegative perturbation barrier vs. a strictly real $`O(\sqrt{c\log n})`$ dyadic chirp, and full-measure
