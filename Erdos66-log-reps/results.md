@@ -1,12 +1,12 @@
 # Erdős Problem #66 — Rigorous Results & Audited Proofs
 
-This document collects the thirty rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
+This document collects the thirty-one rigorously proved theorems (plus Corollary 11A and three structural obstruction propositions) obtained during our investigation of Erdős Problem #66:
 
 ```math
 \exists\, A \subseteq \mathbb{N},\; c \neq 0 \quad \text{such that} \quad \lim_{n \to \infty} \frac{(1_A * 1_A)(n)}{\log n} = c.
 ```
 
-All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, 19, and 20 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`, `verify_theorem20_dpp.py`).
+All proofs below have been audited line-by-line, and Theorems 1, 1-sharp, 1-prime-sharp, 2, 2A, 2A-sharp, 2B-sharp, 2C, 6, 6-sharp, 9, 12, 12B, 12C, 13, 14, 15, 16, 17, 18, 19, 20, and 21 have been independently verified computationally (`verify_theorem1_full.py`, `verify_paley_sharp.py`, `verify_theorem1_2b_sharp.py`, `verify_cyclic_l2p2.py`, `verify_all_cyclic_and_2c.py`, `verify_linear_curvature.py`, `test_torus_and_cubic.py`, `verify_theorem6_density1.py`, `verify_theorem6_sharp.py`, `verify_lemma6_1_sharp.py`, `verify_theorem9_sharp.py`, `verify_theorem12_chirp.py`, `verify_theorem12c_sharp_real.py`, `verify_theorem13_quadratic_bohr.py`, `verify_theorem14_short_interval.py`, `verify_theorem15_16.py`, `verify_theorem16_phase_diagram.py`, `verify_theorem17_union_bohr.py`, `verify_theorem18_uncertainty.py`, `verify_theorem19_stratified.py`, `verify_theorem20_dpp.py`, `verify_theorem21_perturbed_renewal.py`).
 
 ---
 
@@ -2366,3 +2366,104 @@ Therefore, by Paley–Zygmund,
 On the event $`\{Z_N > 0\}`$, some $`n \in \mathcal{G} \subseteq [N/2, N]`$ satisfies $`r_A(n) \ge 2 \widetilde{U}_A(n) \ge 2 a_n \ge \alpha(1 - 2\varepsilon) c \log n`$. Hence for every $`M \ge 1`$, $`\mathbb{P}(\exists\, n \ge M : r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c) \ge \limsup_{N \to \infty} \mathbb{P}(Z_N > 0) = 1`$. Intersecting over $`M \ge 1`$ yields $`\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c > c`$ almost surely, contradicting $`\mathbb{P}(\mathcal{E}) = \eta_0 > 0`$ and proving Part (1).
 
 **Part (2):** Under the stated marginal hypotheses, Steps 2, 4, and 5 apply directly without assuming $`\mathcal{E}`$ (taking $`\delta_0 = \varepsilon^2 / 100`$, since the hypotheses already give $`\widetilde{\mu}_n = (\frac{1}{2} + O(\sqrt{\delta_0}) + o(1)) c \log N`$ on $`(1 - o(1))\frac{N}{2}`$ integers $`n \in [N/2, N]`$), yielding $`\mathbb{P}(\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha(1 - 2\varepsilon) c) = 1`$ for every rational $`\alpha \in (1, \alpha_+^*(c))`$ and rational $`\varepsilon > 0`$. Intersecting these countably many probability-$`1`$ events gives $`\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha_+^*(c) \cdot c > c`$ almost surely. (Lemma 20.1, Lemma 20.2, and exact HKPV sampling of a hyperuniform warped sine-kernel projection DPP with $`\mathrm{Var}(|A \cap I|)/\mathbb{E}[|A \cap I|] = 0.0036`$ yet $`\max r_A(n)/(c\log n) = 2.281`$ are verified in `verify_theorem20_dpp.py`.) $`\blacksquare`$
+
+
+---
+
+## Theorem 21 (Impossibility of Arbitrary Overlapping Perturbed Lattices and Renewal Processes with Independent Inter-Arrival Gaps)
+
+Theorems 4, 8, 19, and 20 ruled out independent Bernoulli sets, deterministic-core + random-layer hybrids, block-stratified / hypergeometric models, and all Hermitian Determinantal Point Processes. Two further natural classes of hyperuniform / non-clumping random subsets of $`\mathbb{N}`$ remain outside all of those frameworks: **(1) overlapping perturbed lattices** $`A = \{x_k + \xi_k : k \ge 1\}`$ where independent random integer jitters $`\xi_k`$ may overlap across arbitrarily many grid cells (neither block-independent nor determinantal), and **(2) renewal processes** $`a_k = \sum_{j=1}^k G_j`$ with independent positive integer inter-arrival gaps $`G_j \ge 1`$ (exhibiting infinite-range global dependence, since shifting $`G_1`$ shifts every $`a_k`$ for all $`k \ge 1`$, even down to a minimal $`1`$-bit coin flip $`G_j \in \{g_j, g_j + 1\}`$). Theorem 21 rules out **both** classes simultaneously via a unified negative-association set-indicator decoupling and even/odd renewal-bridge conditioning argument.
+
+**Theorem 21.** For every real constant $`c > 0`$, $`\mathbb{P}\!\big(\lim_{n \to \infty} (1_A * 1_A)(n) / \log n = c\big) = 0`$ holds for **both** of the following random-set classes:
+
+**1. (Overlapping Perturbed Deterministic Sequences):** Let $`X = (x_k)_{k=1}^\infty \subset \mathbb{N}`$ be **any** deterministic sequence, let $`(\xi_k)_{k=1}^\infty`$ be independent integer-valued random variables with distributions $`\mu_k(z) := \mathbb{P}(\xi_k = z)`$, and set $`A := \{x_k + \xi_k : k \ge 1\} \cap \mathbb{N}`$. Assume:
+— *(Scale locality):* $`|\xi_k| \le \frac{1}{20} x_k`$ almost surely for all sufficiently large $`k`$;
+— *(Low collision density):* there exists $`\gamma_0 > 0`$ such that $`\max_{y \in [M, 2M)} \sum_k \mu_k(y - x_k) \le M^{-\gamma_0}`$ for all sufficiently large $`M`$;
+— *(Non-degeneracy):* **either** (a) *smooth jitters* $`\max_{z \in \mathbb{Z}} \mu_k(z) = o(1/\log k)`$ as $`k \to \infty`$ (with **no** separation assumption on $`X`$), **or** (b) *bounded jitters on a locally sparse base*: $`|\xi_k| \le L`$ a.s., $`\max_{z \in \mathbb{Z}} \mu_k(z) \le 1 - \delta`$ for constants $`L \ge 1`$, $`\delta \in (0, 1)`$, and $`|\{(i, j) : x_i < x_j \le M,\; x_j - x_i \le 4L\}| = o(\sqrt{M\log M})`$.
+
+**2. (Renewal Processes with Independent Inter-Arrival Gaps):** Let $`a_0 := 0`$ and $`a_k := \sum_{j=1}^k G_j`$ ($`k \ge 1`$), setting $`A := \{a_k : k \ge 1\}`$, where $`(G_j)_{j=1}^\infty`$ are independent positive integer-valued random variables ($`G_j \ge 1`$) satisfying:
+— *(Growing gaps):* for every fixed $`h \ge 1`$, $`\mathbb{P}(G_j \le h) \to 0`$ as $`j \to \infty`$;
+— *(Non-degenerate bridge pairs):* there exist constants $`\delta_1 \in (0, \frac{1}{2}]`$, $`H \ge 1`$, and $`\rho_0 > 0`$ such that for all sufficiently large $`m`$, with probability at least $`\rho_0`$ over the pair sum $`S_m := G_{2m-1} + G_{2m}`$, the conditional distribution $`\nu_m(g) := \mathbb{P}(G_{2m-1} = g \mid S_m)`$ places mass at least $`\delta_1`$ on each of two distinct integers $`g_1 \neq g_2`$ with $`|g_1 - g_2| \le H`$ (which holds in particular for uniform, geometric, discrete-Gaussian, shifted-binomial, and minimal $`1`$-bit gaps $`G_j \in \{g_j, g_j + 1\}`$).
+
+### Proof
+
+We first establish a unified conditional-independence impossibility lemma covering both parts.
+
+**Lemma 21.1 (Negative Association of Overlapping Set Indicators).** *Let $`Y_1, \dots, Y_r`$ be independent $`\mathbb{Z}`$-valued random variables, and define the set indicators $`E_y := \mathbf{1}_{\exists m \in \{1, \dots, r\} : Y_m = y} \in \{0, 1\}`$ ($`y \in \mathbb{Z}`$). Then the family $`(E_y)_{y \in \mathbb{Z}}`$ is Negatively Associated (NA).*
+
+*Proof of Lemma 21.1.* For a single variable $`Y_m`$, the one-hot vector $`I^{(m)} := (\mathbf{1}_{Y_m = y})_{y \in \mathbb{Z}}`$ is NA: for any disjoint finite $`U, W \subset \mathbb{Z}`$ and non-decreasing $`f, g`$, shifting so $`f(\mathbf{0}) = g(\mathbf{0}) = 0`$ gives $`f(I^{(m)}_U) \ge 0`$, $`g(I^{(m)}_W) \ge 0`$, and $`f(I^{(m)}_U)\, g(I^{(m)}_W) \equiv 0`$ identically (since at most one coordinate of $`I^{(m)}`$ equals $`1`$), hence $`\mathrm{Cov}(f(I^{(m)}_U), g(I^{(m)}_W)) = -\mathbb{E}[f]\,\mathbb{E}[g] \le 0`$. Since $`I^{(1)}, \dots, I^{(r)}`$ are independent, their joint family $`(I^{(m)}_y)_{m, y}`$ is NA, and because $`E_y = \max_{1 \le m \le r} I^{(m)}_y`$ is a non-decreasing function on pairwise disjoint columns $`\{I^{(m)}_y : 1 \le m \le r\}`$, $`(E_y)_{y \in \mathbb{Z}}`$ is NA.
+
+---
+
+Assume for contradiction that $`\mathbb{P}(\mathcal{E}) = \eta_0 > 0`$, where $`\mathcal{E} := \{\lim_{n \to \infty} r_A(n)/\log n = c\}`$. Fix a small $`\varepsilon > 0`$ (chosen below depending only on $`c`$ and the model parameters $`\delta, \delta_1, \rho_0, \gamma_0`$). By Theorem 6, $`\mathcal{E} \subseteq \bigcup_{m=1}^\infty \mathcal{E}_m`$ where
+
+```math
+\mathcal{E}_m := \left\{\forall\, n \ge m,\; |r_A(n) - c\log n| \le \frac{\varepsilon}{4} c\log n \;\;\text{and}\;\; \forall\, X \ge m,\; \left||A \cap [1, X]| - \frac{2}{\sqrt{\pi}}\sqrt{c X\log X}\right| \le \varepsilon\sqrt{c X\log X}\right\},
+```
+
+so there exists a deterministic $`m_0`$ with $`\mathbb{P}(\mathcal{E}_{m_0}) \ge \eta_0 / 2 > 0`$. Let $`M`$ be sufficiently large ($`M \ge 4 m_0`$) and consider the target band $`I_M := [\lceil \frac{5}{4} M \rceil, \lfloor \frac{7}{4} M \rfloor]`$ ($`|I_M| = \frac{M}{2} + O(1)`$).
+
+**Step 1 (Conditioning decomposition into fixed $`D(n)`$ plus independent upper sum $`C_{\mathrm{set}}(n)`$):**
+
+— *In Part (1):* Split $`I_{\mathrm{lo}} := \{k : x_k < M\}`$, $`I_{\mathrm{hi}} := \{k : x_k \ge M\}`$, and condition on $`\mathcal{G} := \sigma(\xi_k : k \in I_{\mathrm{lo}})`$. Put $`A_{\mathrm{lo}} := \{x_k + \xi_k : k \in I_{\mathrm{lo}}\} \cap \mathbb{N}`$ ($`\mathcal{G}`$-measurable; every element is $`< 1.05 M`$) and $`Y_k := x_k + \xi_k`$ ($`k \in I_{\mathrm{hi}}`$, mutually independent given $`\mathcal{G}`$, every value $`\ge 0.95 M`$). Since $`0.95 M + 0.95 M = 1.90 M > \frac{7}{4} M`$, no two elements from $`I_{\mathrm{hi}}`$ sum to any $`n \in I_M`$. Setting $`A_{\mathrm{hi}} := \{Y_k : k \in I_{\mathrm{hi}}\}`$, every $`n \in I_M`$ satisfies
+
+```math
+r_A(n) \;=\; D(n) + 2 C_{\mathrm{set}}(n), \qquad D(n) := r_{A_{\mathrm{lo}}}(n),\quad C_{\mathrm{set}}(n) := \sum_{y \in V_n} E_y,
+```
+
+where $`V_n := \{y \in [\lfloor 0.95 M \rfloor, 2M) : n - y \in A_{\mathrm{lo}}\}`$ is $`\mathcal{G}`$-measurable and $`E_y := \mathbf{1}_{\exists k \in I_{\mathrm{hi}} : Y_k = y}`$. Also define the multiset sum $`C_{\mathrm{mult}}(n) := \sum_{k \in I_{\mathrm{hi}}} \mathbf{1}_{Y_k \in V_n}`$ (a sum of independent $`\mathrm{Bernoulli}(q_{k, n})`$ variables given $`\mathcal{G}`$, with $`q_{k, n} := \mathbb{P}(Y_k \in V_n \mid \mathcal{G}) = \sum_z \mu_k(z) 1_{A_{\mathrm{lo}}}(n - x_k - z)`$).
+
+— *In Part (2):* Fix the deterministic index $`K_0 := \lfloor \frac{2}{\sqrt{\pi}}\sqrt{c M\log M} \rfloor`$. On $`\mathcal{E}_{m_0}`$, $`a_{K_0} \in [(1 - 4\varepsilon) M, (1 + 4\varepsilon) M]`$. Condition on the **even/odd bridge** $`\sigma`$-algebra
+
+```math
+\mathcal{G} := \sigma\!\left(G_1, \dots, G_{K_0},\; \{S_m := G_{K_0 + 2m - 1} + G_{K_0 + 2m}\}_{m \ge 1}\right).
+```
+
+This fixes $`A_{\mathrm{lo}} := \{a_1, \dots, a_{K_0}\}`$ and **all** even future elements $`a_{K_0 + 2m}`$ ($`m \ge 1`$). Conditionally on $`\mathcal{G}`$, the odd future elements $`Y_m := a_{K_0 + 2m - 1} = a_{K_0 + 2m - 2} + G_{K_0 + 2m - 1}`$ ($`m \ge 1`$) are **mutually independent** and strictly ordered ($`a_{K_0 + 2m - 2} < Y_m < a_{K_0 + 2m}`$), so collisions vanish identically ($`C_{\mathrm{set}}(n) \equiv C_{\mathrm{mult}}(n)`$). Whenever $`a_{K_0} \ge 0.9 M`$, no two elements $`> a_{K_0}`$ sum to $`n \in I_M`$, so every $`n \in I_M`$ satisfies $`r_A(n) = D(n) + 2 C_{\mathrm{set}}(n)`$ with $`D(n) := r_{A_{\mathrm{lo}}}(n) + 2\sum_{m \ge 1} \mathbf{1}_{n - a_{K_0 + 2m} \in A_{\mathrm{lo}}}`$ ($`\mathcal{G}`$-measurable) and $`C_{\mathrm{set}}(n) = \sum_{m \ge 1} \mathbf{1}_{Y_m \in V_n}`$.
+
+**Step 2 (Lower bound on total conditional variance $`\sum_{n \in I_M} v_n`$):** Put $`m_n := \mathbb{E}[C_{\mathrm{mult}}(n) \mid \mathcal{G}] = \sum_m q_{m, n}`$ and $`v_n := \mathrm{Var}(C_{\mathrm{mult}}(n) \mid \mathcal{G}) = \sum_m q_{m, n}(1 - q_{m, n})`$.
+
+— *In Part (1):* Let $`I_{\mathrm{mid}} := \{k \in I_{\mathrm{hi}} : x_k \in [1.23 M, 1.58 M]\}`$. On $`\mathcal{E}_{m_0}`$, every $`a \in A \cap [1.30 M, 1.50 M]`$ arises from some $`k \in I_{\mathrm{mid}}`$ (since $`|\xi_k| \le 0.05 x_k`$), so $`|I_{\mathrm{mid}}| \ge |A \cap [1.30 M, 1.50 M]| \ge c_4 \sqrt{c M\log M}`$ deterministically. For every $`k \in I_{\mathrm{mid}}`$, $`Y_k \in [1.16 M, 1.66 M]`$ a.s., so as $`n`$ traverses $`I_M = [1.25 M, 1.75 M]`$, $`n - Y_k`$ covers $`[0, 0.09 M]`$ completely, giving $`\sum_{n \in I_M} q_{k, n} \ge |A_{\mathrm{lo}} \cap [0, 0.09 M]| \ge c_5 \sqrt{c M\log M}`$. Moreover, expanding $`q_{k, n}(1 - q_{k, n}) = \sum_z \mu_k(z)(1 - \mu_k(z)) 1_{A_{\mathrm{lo}}}(n - x_k - z) - \sum_{z \neq z'} \mu_k(z)\mu_k(z') 1_{A_{\mathrm{lo}}}(n - x_k - z) 1_{A_{\mathrm{lo}}}(n - x_k - z')`$ and summing over $`n \in I_M`$:
+— under (a) ($`\eta_k := \max_z \mu_k(z) = o(1/\log k)`$): letting $`\nu_k^\Delta(h) := \mathbb{P}(|\xi_k - \xi_k'| = h) \le 2\eta_k`$ ($`h \ge 1`$), Cauchy–Schwarz and Parseval on $`\mathcal{E}_{m_0}`$ ($`\sum_{h \ge 1} d_{A_{\mathrm{lo}}}(h)^2 \le \frac{1}{2}\sum_{n \le 2.1 M} r_A(n)^2 \ll c^2 M(\log M)^2`$) give $`\sum_{h \ge 1} \nu_k^\Delta(h) d_{A_{\mathrm{lo}}}(h) \le \sqrt{2\eta_k} \cdot O(c\sqrt{M}\log M) = o(\sqrt{M\log M})`$, hence $`\sum_{n \in I_M} q_{k, n}(1 - q_{k, n}) \ge (1 - o(1))\sum_{n \in I_M} q_{k, n}`$;
+— under (b) ($`|\xi_k| \le L`$, $`\max_z \mu_k(z) \le 1 - \delta`$): every pair $`a, a' \in A_{\mathrm{lo}}`$ with $`1 \le |a - a'| \le 2L`$ arises from $`|x_i - x_j| \le 4L`$, so $`D_{2L}(A_{\mathrm{lo}}) = o(\sqrt{M\log M})`$ deterministically, giving $`\sum_{n \in I_M} q_{k, n}(1 - q_{k, n}) \ge \delta \sum_{n \in I_M} q_{k, n} - o(\sqrt{M\log M})`$.
+Summing over $`k \in I_{\mathrm{mid}}`$ yields $`\sum_{n \in I_M} v_n \ge c_6 c M \log M`$ on $`\mathcal{E}_{m_0}`$ (with $`c_6 > 0`$ independent of $`\varepsilon`$).
+
+— *In Part (2):* Call a bridge pair $`m \ge 1`$ *good* ($`\mathcal{G}`$-measurable) if $`a_{K_0 + 2m - 2} \in [\frac{5}{4} M, \frac{3}{2} M - 2H]`$ and $`\nu_m`$ places mass $`\ge \delta_1`$ on two integers $`y_1 \neq y_2`$ with $`|y_1 - y_2| \le H`$. Since the bridge-goodness indicators are independent across $`m`$ with probability $`\ge \rho_0`$, Chernoff's bound gives at least $`\frac{\rho_0}{3} \cdot \frac{1}{2}|A \cap [\frac{5}{4} M, \frac{3}{2} M]| \ge c_4 \rho_0 \sqrt{c M\log M}`$ good indices $`m`$ on $`\mathcal{E}_{m_0}`$ with probability $`1 - o(1)`$. For each good $`m`$, $`\sum_{n \in I_M} q_{m, n} \ge |A_{\mathrm{lo}} \cap [0, M/4]| \ge c_5 \sqrt{c M\log M}`$, and $`q_{m, n} > 1 - \delta_1`$ can occur only if both $`n - y_1 \in A_{\mathrm{lo}}`$ and $`n - y_2 \in A_{\mathrm{lo}}`$. Since $`a_j - a_i \ge G_{i+1}`$, the number of pairs in $`A_{\mathrm{lo}}`$ at distance $`\le H`$ is at most $`H \sum_{i=1}^{K_0} \mathbf{1}_{G_{i+1} \le H}`$, whose expectation is $`o(K_0)`$ by the growing-gaps hypothesis; Markov gives $`D_H(A_{\mathrm{lo}}) = o(\sqrt{M\log M})`$ with probability $`1 - o(1)`$. Hence $`\sum_{n \in I_M} q_{m, n}(1 - q_{m, n}) \ge \delta_1 \sum_{n \in I_M} q_{m, n} - D_H(A_{\mathrm{lo}})`$, and summing over good $`m`$ again yields $`\sum_{n \in I_M} v_n \ge c_6 c M \log M`$ (with $`c_6 > 0`$ depending only on $`\delta_1, \rho_0`$) on $`\mathcal{E}_{m_0}`$ outside an $`o(1)`$-probability event.
+
+**Step 3 (Automatic pinning of $`D(n) + 2 m_n`$ and dense pre-good set via Markov):** Put $`\mu_{\mathrm{tot}}(n) := D(n) + 2 m_n`$ and define the $`\mathcal{G}`$-measurable bad sets
+
+```math
+B_{\mathrm{low}} := \left\{n \in I_M : \mu_{\mathrm{tot}}(n) < \left(1 - \frac{\varepsilon}{2}\right) c\log n\right\}, \qquad B_{\mathrm{hi}} := \left\{n \in I_M : m_n > c\log M\right\}.
+```
+
+— *Bounding $`|B_{\mathrm{low}}|`$:* For any $`n \in B_{\mathrm{low}}`$, $`m_n \le \frac{1}{2} c\log n`$, and on $`\mathcal{E}_{m_0}`$ we have $`C_{\mathrm{mult}}(n) \ge C_{\mathrm{set}}(n) \ge m_n + \frac{\varepsilon}{8} c\log n`$. Since $`C_{\mathrm{mult}}(n)`$ is a sum of independent Bernoullis given $`\mathcal{G}`$, Chernoff's bound gives $`\mathbb{P}(\mathcal{E}_{m_0} \mid \mathcal{G}) \le M^{-c_1 \varepsilon^2 c}`$ whenever $`n \in B_{\mathrm{low}}`$. Summing over $`n \in I_M`$ gives $`\mathbb{E}[\mathbf{1}_{\mathcal{E}_{m_0}} |B_{\mathrm{low}}|] \le |I_M| M^{-c_1 \varepsilon^2 c}`$, so Markov yields $`\mathbb{P}(\mathcal{E}_{m_0} \text{ and } |B_{\mathrm{low}}| \ge \frac{c_6}{8} |I_M|) \to 0`$.
+
+— *Bounding $`\sum_{n \in B_{\mathrm{hi}}} m_n`$:* Put $`\mathrm{Coll}_n := \sum_{y \in V_n} \sum_{k_1 < k_2} \mathbf{1}_{Y_{k_1} = Y_{k_2} = y} \ge C_{\mathrm{mult}}(n) - C_{\mathrm{set}}(n)`$. In Part (2) $`\mathrm{Coll}_n \equiv 0`$; in Part (1) $`\mathbb{E}[\mathrm{Coll}_n \mid \mathcal{G}] \le \frac{1}{2}\sum_{y \in V_n} p_y^2`$ ($`p_y := \sum_{k \in I_{\mathrm{hi}}} \mu_k(y - x_k) \le M^{-\gamma_0}`$), so summing over $`n \in I_M`$ gives $`\sum_{n \in I_M} \mathbb{E}[\mathrm{Coll}_n \mid \mathcal{G}] \le |A_{\mathrm{lo}}| \sum_{y} p_y^2 = O(M^{1 - \gamma_0}\log M)`$ and hence the collision-bad set $`B_{\mathrm{coll}} := \{n \in I_M : \mathbb{E}[\mathrm{Coll}_n \mid \mathcal{G}] > M^{-\gamma_0/2}\}`$ has $`|B_{\mathrm{coll}}| = O(M^{1 - \gamma_0/2}\log M) = o(|I_M|)`$. For **every** $`n \in B_{\mathrm{hi}}`$, we have $`m_n > c\log M`$, while on $`\mathcal{E}_{m_0}`$ we have $`C_{\mathrm{set}}(n) \le \frac{1 + \varepsilon/4}{2} c\log n \le \frac{3}{4} m_n`$, forcing either $`C_{\mathrm{mult}}(n) \le \frac{7}{8} m_n`$ or $`\mathrm{Coll}_n \ge \frac{1}{8} m_n`$. By Chernoff's lower-tail bound and Markov's inequality, $`\mathbb{P}(\mathcal{E}_{m_0} \mid \mathcal{G}) \le e^{-c' m_n} + \frac{8}{m_n}\mathbb{E}[\mathrm{Coll}_n \mid \mathcal{G}]`$. Multiplying by $`m_n`$ cancels $`\frac{1}{m_n}`$ identically, and summing over all $`n \in I_M`$ yields
+
+```math
+\mathbb{E}\!\left[\mathbf{1}_{\mathcal{E}_{m_0}} \sum_{n \in B_{\mathrm{hi}}} m_n\right] \;\le\; \sum_{n \in I_M} \sup_{x \ge c\log M}\!\big(x e^{-c' x}\big) + 8 \sum_{n \in I_M} \mathbb{E}[\mathrm{Coll}_n \mid \mathcal{G}] \;=\; o(M\log M).
+```
+
+Consequently, on $`\mathcal{E}_{m_0}`$ outside an $`o(1)`$-probability event, $`\sum_{n \in I_M \setminus B_{\mathrm{hi}}} v_n \ge \frac{c_6}{2} c M \log M`$, while $`v_n \le m_n \le c\log M`$ for all $`n \notin B_{\mathrm{hi}}`$. By reverse Markov, the $`\mathcal{G}`$-measurable *pre-good* set
+
+```math
+P_{\mathrm{good}} := \left\{n \in I_M \setminus (B_{\mathrm{low}} \cup B_{\mathrm{hi}} \cup B_{\mathrm{coll}}) : v_n \ge \frac{c_6}{2} c\log M\right\}
+```
+
+satisfies $`|P_{\mathrm{good}}| \ge \frac{c_6}{4} |I_M|`$ on $`\mathcal{E}_{m_0}`$ outside an $`o(1)`$-probability event!
+
+**Step 4 (Private-variable NA decoupling, Esscher tilt, and contradiction):** Choose a uniform random $`K`$-element subset $`F \subseteq I_M`$ ($`K := \lfloor M^{1/4} \rfloor`$) independently of $`A`$, and adjoin $`F`$ to $`\mathcal{G}`$. Define the shared-site set $`\mathrm{Sh} := \{y : y \text{ belongs to } V_n \text{ for at least two } n \in F\}`$, the pairwise disjoint private sets $`V_n^{\mathrm{pr}} := V_n \setminus \mathrm{Sh}`$, the private set sum $`C_{\mathrm{set}}^{\mathrm{pr}}(n) := \sum_{y \in V_n^{\mathrm{pr}}} E_y \le C_{\mathrm{set}}(n)`$, and the private multiset sum $`C_{\mathrm{mult}}^{\mathrm{pr}}(n) := \sum_m \mathbf{1}_{Y_m \in V_n^{\mathrm{pr}}}`$ (a sum of independent Bernoullis given $`\mathcal{G}`$ with mean $`m_n^{\mathrm{pr}} = m_n - s_n`$ and variance $`v_n^{\mathrm{pr}} \ge v_n - s_n`$, since $`a(1-a) - b(1-b) = (a-b)(1-a-b) \le a-b`$ for $`0 \le b \le a \le 1`$). For each $`n \in F`$ and $`y \in V_n`$, $`\mathbb{P}_F(y \in \mathrm{Sh} \mid n \in F) \le K |A_{\mathrm{lo}}| / |I_M| = O(M^{-1/4}\sqrt{\log M})`$, so $`\mathbb{E}_F[s_n \mid n \in F, \mathcal{G}] \le O(M^{-1/4}\sqrt{\log M})\, m_n`$. Setting $`G := \{n \in F \cap P_{\mathrm{good}} : s_n \le \min(\frac{\varepsilon}{8}, \frac{c_6}{4}) c\log M\}`$ ($`\sigma(\mathcal{G}, F)`$-measurable), hypergeometric concentration and Markov give $`\mathbb{P}(\mathcal{E}_{m_0} \cap \{|G| \ge \frac{c_6}{8} K\}) \ge \frac{\eta_0}{2} - o(1)`$.
+
+Now fix $`\kappa_0 := \frac{c_6}{4}`$ and choose $`\varepsilon > 0`$ small enough that $`\frac{2 e \varepsilon}{\kappa_0} \le 1`$ and $`\theta := \frac{5 e^3 \varepsilon^2 c}{\kappa_0} \le \min(\frac{1}{8}, \frac{\gamma_0}{4})`$. For every $`n \in G`$, we have $`D(n) + 2 m_n^{\mathrm{pr}} \ge (1 - \frac{3\varepsilon}{4}) c\log n`$ and $`v_n^{\mathrm{pr}} \ge \kappa_0 c\log M`$. Applying the exact Esscher exponential tilt from Theorem 19 Step 4 to the independent Bernoulli sum $`C_{\mathrm{mult}}^{\mathrm{pr}}(n)`$ with $`\beta := \frac{2 e \varepsilon c\log n}{v_n^{\mathrm{pr}}} \in (0, 1]`$ yields
+
+```math
+\mathbb{P}\!\left(C_{\mathrm{mult}}^{\mathrm{pr}}(n) \ge m_n^{\mathrm{pr}} + \varepsilon c\log n \;\Big|\; \mathcal{G}, F\right) \;\ge\; \frac{1}{2}\exp\!\left(-2 - \frac{4 e^3 \varepsilon^2 c}{\kappa_0}\log n\right) \;\ge\; M^{-\theta}.
+```
+
+Subtracting the collision probability $`\mathbb{P}(\mathrm{Coll}_n \ge 1 \mid \mathcal{G}, F) \le M^{-\gamma_0/2} \le \frac{1}{2} M^{-\theta}`$ (which is $`0`$ in Part (2)) gives $`\mathbb{P}(C_{\mathrm{set}}^{\mathrm{pr}}(n) \ge m_n^{\mathrm{pr}} + \varepsilon c\log n \mid \mathcal{G}, F) \ge \frac{1}{2} M^{-\theta}`$. Whenever $`C_{\mathrm{set}}^{\mathrm{pr}}(n) \ge m_n^{\mathrm{pr}} + \varepsilon c\log n`$, we have $`r_A(n) \ge D(n) + 2 C_{\mathrm{set}}^{\mathrm{pr}}(n) \ge (1 + \frac{5\varepsilon}{4}) c\log n > (1 + \frac{\varepsilon}{4}) c\log n`$, violating $`\mathcal{E}_{m_0}`$. Because $`(E_y)_{y \in \mathbb{Z}}`$ is NA given $`(\mathcal{G}, F)`$ (Lemma 21.1) and the sets $`V_n^{\mathrm{pr}}`$ ($`n \in G`$) are pairwise disjoint, on the $`\sigma(\mathcal{G}, F)`$-measurable event $`\{|G| \ge \frac{c_6}{8} K\}`$ we obtain
+
+```math
+\mathbb{P}\big(\mathcal{E}_{m_0} \mid \mathcal{G}, F\big) \;\le\; \prod_{n \in G} \mathbb{P}\!\left(C_{\mathrm{set}}^{\mathrm{pr}}(n) < m_n^{\mathrm{pr}} + \varepsilon c\log n \;\Big|\; \mathcal{G}, F\right) \;\le\; \left(1 - \frac{1}{2} M^{-\theta}\right)^{\frac{c_6}{8} K} \;\le\; \exp\!\left(-\frac{c_6}{16} M^{1/8}\right) \;\to\; 0.
+```
+
+Integrating over $`\{|G| \ge \frac{c_6}{8} K\}`$ gives $`\frac{\eta_0}{2} - o(1) \le \mathbb{P}(\mathcal{E}_{m_0} \cap \{|G| \ge \frac{c_6}{8} K\}) \le \exp(-\frac{c_6}{16} M^{1/8}) \to 0`$, contradicting $`\eta_0 > 0`$. (Lemma 21.1, overlapping perturbed lattices with $`20\times`$ cell overlap, and $`1`$-bit renewal bridge conditioning are verified in `verify_theorem21_perturbed_renewal.py`.) $`\blacksquare`$
