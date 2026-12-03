@@ -2581,3 +2581,205 @@ Adding $`A_X^+ - A_X^- \ll (q^{1/2} X^{-1/2} + q^{1/4}\eta(X)^{1/2} X^{-1/4})\sq
 ```
 
 (Weighted Beurling–Selberg majorant/minorant $`L^{4/3}`$ norms, unweighted $`L^2`$ AP variance, coverage, and character orthogonality are verified in `verify_theorem22_modular_l2.py`.) $`\blacksquare`$
+
+
+---
+
+## Theorem 23 (Impossibility of $`\beta`$-Mixing, $`\phi`$-Mixing, Markov, 1D Gibbs / Hard-Core, and $`m`$-Dependent Random Sets with Arbitrary Deterministic Core)
+
+Combining an elementary $`K`$-block total-variation decoupling lemma and the tail $`0\text{--}1`$ law for $`\beta`$-mixing processes with heavy-site deletion, a two-regime (truncated-integer Esscher IVT tilt vs. dyadic-level binary tilt) Paley–Zygmund second-moment argument, we unconditionally rule out **every** polynomially or exponentially $`\beta`$-mixing (hence every $`\phi`$-mixing, $`\psi`$-mixing, $`m`$-dependent, finite-order Markov, and 1D finite-range Gibbs / Ising / hard-core) random set in $`\mathbb{N}`$ — allowing **arbitrary** local clustering/bursts, **arbitrary** local repulsion, and an **arbitrary** sparse deterministic core of size $`o(\sqrt{M \log M})`$.
+
+**Lemma 23.1 (Elementary $`K`$-Block Total-Variation Decoupling and Tail $`0\text{--}1`$ Law).** Let $`X = (X_a)_{a \ge 1}`$ be a $`\{0, 1\}`$-valued stochastic process with $`\beta`$-mixing (absolute regularity) coefficients
+
+```math
+\beta(r) \;:=\; \sup_{t \ge 1}\; d_{\mathrm{TV}}\!\Big(\mathcal{L}(X_{\le t},\, X_{\ge t + r}),\; \mathcal{L}(X_{\le t}) \otimes \mathcal{L}(X_{\ge t + r})\Big) \qquad (r \ge 1),
+```
+
+where $`d_{\mathrm{TV}}(\mu, \nu) := \sup_{E} |\mu(E) - \nu(E)|`$.
+
+1. For any finite intervals $`J_0, J_1, \dots, J_K \subset \mathbb{N}`$ with $`\min J_i - \max J_{i - 1} \ge r`$ ($`1 \le i \le K`$),
+
+```math
+d_{\mathrm{TV}}\!\left(\mathcal{L}\big(X|_{J_0}, X|_{J_1}, \dots, X|_{J_K}\big),\; \bigotimes_{i = 0}^{K} \mathcal{L}(X|_{J_i})\right) \;\le\; K\,\beta(r).
+```
+
+2. If $`\beta(r) \to 0`$ as $`r \to \infty`$, then every tail event $`T \in \bigcap_{t \ge 1} \sigma(X_{\ge t})`$ satisfies $`\mathbb{P}(T) \in \{0, 1\}`$. In particular, for every $`c > 0`$ and $`\alpha > 0`$, both $`\{\lim_{n \to \infty} r_A(n)/\log n = c\}`$ and $`\{\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha c\}`$ have probability $`0`$ or $`1`$.
+
+*Proof.* (1) Induction on $`K`$: for $`K = 1`$, the bound is immediate from the definition of $`\beta(r)`$ since $`X|_{J_0}`$ is $`\mathcal{F}_{\le \max J_0}`$-measurable and $`X|_{J_1}`$ is $`\mathcal{F}_{\ge \min J_1}`$-measurable. For $`K \ge 2`$, triangle inequality for $`d_{\mathrm{TV}}`$ and invariance of $`d_{\mathrm{TV}}`$ under tensoring with $`\mathcal{L}(X|_{J_K})`$ give
+
+```math
+d_{\mathrm{TV}}\!\left(\mathcal{L}(X|_{J_0}, \dots, X|_{J_K}),\; \bigotimes_{i=0}^{K}\mathcal{L}(X|_{J_i})\right) \;\le\; d_{\mathrm{TV}}\!\left(\mathcal{L}(X|_{J_0}, \dots, X|_{J_K}),\; \mathcal{L}(X|_{J_0}, \dots, X|_{J_{K-1}}) \otimes \mathcal{L}(X|_{J_K})\right) + d_{\mathrm{TV}}\!\left(\mathcal{L}(X|_{J_0}, \dots, X|_{J_{K-1}}),\; \bigotimes_{i=0}^{K-1}\mathcal{L}(X|_{J_i})\right) \;\le\; \beta(r) + (K - 1)\beta(r) \;=\; K\beta(r).
+```
+
+(2) For any $`T \in \bigcap_{t \ge 1}\sigma(X_{\ge t})`$ and any $`E \in \sigma(X_{\le t})`$, $`|\mathbb{P}(E \cap T) - \mathbb{P}(E)\mathbb{P}(T)| \le \beta(r) \to 0`$ as $`r \to \infty`$, so $`T`$ is independent of $`\bigcup_{t \ge 1}\sigma(X_{\le t})`$ and hence of itself, forcing $`\mathbb{P}(T) \in \{0, 1\}`$. Changing $`X_1, \dots, X_t`$ alters $`r_A(n)`$ by at most $`2t = o(\log n)`$ for $`n > 2t`$, so both representation-limit events are tail events. $`\square`$
+
+**Theorem 23.** Let $`A = \{a \ge 1 : X_a = 1\} \subseteq \mathbb{N}`$ be a random set with marginals $`p_b := \mathbb{P}(b \in A)`$ and $`\beta`$-mixing coefficients $`\beta(r)`$.
+
+**1. (General Impossibility — Arbitrary Local Clustering/Repulsion + Arbitrary Sparse Deterministic Core):** Suppose there exist constants $`0 < \gamma < \gamma_0 \le \frac{1}{2}`$ such that:
+- **(i) Polynomial $`\beta`$-mixing:** $`\lim_{r \to \infty} r^{(1 - \gamma)/\gamma}\,\beta(r) = 0`$; and
+- **(ii) Weak marginal decay outside a sparse core:** the heavy-site set $`H_M := \{b \in [1, 2M] : p_b > M^{-\gamma_0}\}`$ satisfies $`|H_M| = o(\sqrt{M \log M})`$ as $`M \to \infty`$.
+
+Then for every $`c > 0`$,
+
+```math
+\mathbb{P}\!\left(\lim_{n \to \infty} \frac{r_A(n)}{\log n} = c\right) \;=\; 0.
+```
+
+In particular, this rules out: (a) **all** polynomially $`\beta`$-mixing processes with $`\beta(r) = O(r^{-1 - \kappa})`$ ($`\kappa > 0`$) and $`p_b \ll b^{-1/2 + \varepsilon}`$ (outside $`o(\sqrt{M \log M})`$ core sites); and (b) **all** $`m`$-dependent processes (even with growing range $`m(n) = o(n^{\gamma_0 - \varepsilon})`$), finite-order Markov chains with polynomial or geometric mixing, 1D finite-range Gibbs / Ising / hard-core lattice gases, and geometrically $`\beta`$- or $`\phi`$-mixing processes under **any** power-law marginal decay $`p_b \le b^{-\gamma_0}`$ outside an arbitrary deterministic core of size $`o(\sqrt{M \log M})`$.
+
+**2. (Explicit Quantitative Overshoot for Smooth Weakly-Clustered $`\beta`$-Mixing Processes):** Suppose in addition that $`p_b = (1 + o(1))\sqrt{\frac{c \log b}{\pi b}}`$, $`\beta(r) = o(r^{-(1 - \gamma)/\gamma})`$ for some $`\gamma \in (0, \frac{1}{2})`$, and short-range intra-block pair clustering is negligible:
+
+```math
+\sum_{b = 1}^{2M} \sum_{1 \le h \le M^\gamma} \mathbb{P}(X_b = 1,\; X_{b + h} = 1) \;=\; o(\sqrt{M \log M}) \qquad (M \to \infty).
+```
+
+Then
+
+```math
+\limsup_{n \to \infty} \frac{r_A(n)}{\log n} \;\ge\; \alpha_{\mathrm{mix}}(c, \gamma)\cdot c \;>\; c \qquad \text{almost surely,}
+```
+
+where $`\alpha_{\mathrm{mix}}(c, \gamma) > 1`$ is the unique root of $`\alpha \log \alpha - \alpha + 1 = \frac{1 - 2\gamma}{c}`$. For exponentially $`\beta`$-mixing, $`m`$-dependent, finite-order Markov, or 1D finite-range repulsive/hard-core Gibbs processes (where $`\gamma > 0`$ may be taken arbitrarily small), $`\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha_1^*(c)\cdot c > c`$ a.s., where $`\alpha_1^*(c) > 1`$ solves $`\alpha \log \alpha - \alpha + 1 = \frac{1}{c}`$.
+
+### Proof
+
+**Part 1.** Suppose for contradiction that $`\mathbb{P}(E_*) > 0`$, where $`E_* := \{\lim_{n \to \infty} r_A(n)/\log n = c\}`$. By Lemma 23.1(2), $`\mathbb{P}(E_*) = 1`$. Fix the absolute positive constants
+
+```math
+\alpha_0 \;:=\; \min\!\left(\frac{1}{10},\; \frac{\sqrt{\gamma_0 - \gamma}}{10\,\max(c, 1)}\right), \qquad \varepsilon_0 \;:=\; \frac{\alpha_0}{40},
+```
+
+and choose small constants $`\delta, \varepsilon \in (0, 10^{-3}\alpha_0)`$ so that $`\zeta := \frac{20}{\pi}\delta + 4\varepsilon`$ satisfies $`\zeta^{1/4} < \frac{\alpha_0}{40}`$ and $`\sqrt{\zeta} + \delta < \frac{1}{4}`$. By Theorem 1 and $`\mathbb{P}(E_*) = 1`$, there exists $`M_0`$ such that for all $`M \ge M_0`$, the event $`E_{\mathrm{good}}(M)`$ that
+
+```math
+(1 - \varepsilon) c \log n \;\le\; r_A(n) \;\le\; (1 + \varepsilon) c \log n \quad \forall n \in [M_0, 2M], \qquad |A \cap [1, X]| \;=\; (1 \pm \varepsilon)\frac{2}{\sqrt{\pi}}\sqrt{c X \log X} \quad \forall X \in [\tfrac{M}{4}, 2M]
+```
+
+has probability $`\mathbb{P}(E_{\mathrm{good}}(M)) \ge 1 - \delta`$. On $`E_{\mathrm{good}}(M)`$, every interval $`I \subseteq [1, M/2]`$ of length $`L \ge M_0^2`$ obeys $`|A \cap I|^2 \le \sum_{n \in I + I} r_A(n) \le 2 L (1 + 2\varepsilon) c \log M`$, so $`|A \cap I| \le 2\sqrt{c L \log M}`$.
+
+**Step 1 (Lower/upper split, heavy-site deletion, and block decoupling):** Set $`A_{\mathrm{lo}} := A \cap [1, (\frac{1}{2} - \delta)M]`$, $`I_M := [M, (1 + \delta)M] \cap \mathbb{Z}`$, and $`I_{\mathrm{hi}} := [(\frac{1}{2} + \delta)M, (1 + \delta)M] \cap \mathbb{Z}`$, separated from $`[1, (\frac{1}{2}-\delta)M]`$ by a buffer of length $`2\delta M`$. For every $`n \in I_M`$, if $`a + b = n`$ with $`a, b > (\frac{1}{2} - \delta)M`$, then both $`a, b \in ((\frac{1}{2} - \delta)M, (\frac{1}{2} + 2\delta)M)`$; on $`E_{\mathrm{good}}(M)`$, the number of such pairs summed over all $`n \in I_M`$ is at most
+
+```math
+\big|A \cap ((\tfrac{1}{2} - \delta)M, (\tfrac{1}{2} + 2\delta)M)\big|^2 \;\le\; \frac{19}{\pi}\,\delta^2 c M \log M,
+```
+
+for all sufficiently large $`M`$. Moreover, on $`E_{\mathrm{good}}(M)`$, deleting the heavy set $`H_M`$ removes at most
+
+```math
+\frac{1}{|I_M|} \sum_{n \in I_M} 2 \sum_{a \in A_{\mathrm{lo}}} \mathbf{1}_{n - a \in H_M} \;\le\; \frac{2 |A_{\mathrm{lo}}|\,|H_M|}{\delta M} \;\le\; \frac{4\sqrt{c}}{\delta}\,|H_M|\sqrt{\frac{\log M}{M}} \;=\; o(\log M)
+```
+
+from the average. Hence on $`E_{\mathrm{good}}(M)`$,
+
+```math
+\frac{1}{|I_M|} \sum_{n \in I_M} 2 \sum_{\substack{a \in A_{\mathrm{lo}} \\ n - a \notin H_M}} X_{n - a} \;\ge\; \left(1 - \varepsilon - \frac{19}{\pi}\delta - o(1)\right) c \log M.
+```
+
+Set $`L := \lfloor M^{\gamma} \rfloor`$ and $`R := \lfloor \varepsilon L \rfloor`$. For each offset $`u \in \{0, 1, \dots, L + R - 1\}`$, let $`J^{(u)} = \bigcup_{j = 1}^{K} J_j^{(u)} \subseteq I_{\mathrm{hi}}`$ be the union of disjoint blocks $`J_j^{(u)}`$ of length $`L`$ separated by gaps of length $`R`$ starting at $`\lceil (\frac{1}{2}+\delta)M \rceil + u`$ (here $`K \le M/L + 1`$). Every $`b \in I_{\mathrm{hi}}`$ away from the $`O(L)`$ endpoints lies in $`J^{(u)}`$ for at least $`L`$ offsets $`u`$, so averaging over $`u`$ produces a deterministic offset $`u_0`$ with blocks $`J_1, \dots, J_K`$ ($`J := \bigcup_{j=1}^K J_j`$) such that, setting
+
+```math
+W_{n, j}(X) \;:=\; \sum_{\substack{a \in A_{\mathrm{lo}} \\ n - a \in J_j \setminus H_M}} X_{n - a}, \qquad W_{n, j}^*(X) \;:=\; W_{n, j}(X)\,\mathbf{1}\!\left\{W_{n, j}(X) \le 2 c \log M\right\}, \qquad Z_n(X) \;:=\; \min\!\left(2\sum_{j=1}^{K} W_{n, j}^*(X),\; (1 + \varepsilon) c \log M\right),
+```
+
+we have $`\mathbb{E}[\frac{1}{|I_M|}\sum_{n \in I_M} Z_n(X)] \ge (1 - \frac{20}{\pi}\delta - 3\varepsilon) c \log M`$ (since on $`E_{\mathrm{good}}(M)`$, $`2\sum_j W_{n, j}(X) \le r_A(n) \le (1 + \varepsilon) c \log M`$ forces $`W_{n, j}^* = W_{n, j}`$ identically).
+
+Let $`(X_{\mathrm{lo}}, Y|_{J_1}, \dots, Y|_{J_K})`$ have product distribution $`\mathcal{L}(X|_{[1, (\frac{1}{2}-\delta)M]}) \otimes \bigotimes_{j=1}^{K} \mathcal{L}(X|_{J_j})`$. By Lemma 23.1(1) and hypothesis (i), its total variation distance from $`(X_{\mathrm{lo}}, X|_{J_1}, \dots, X|_{J_K})`$ is at most
+
+```math
+K\,\beta(R) \;\le\; \left(\frac{M}{L} + 1\right)\beta(\lfloor \varepsilon L \rfloor) \;\ll_{\varepsilon}\; M^{1 - \gamma}\,\beta(\lfloor \varepsilon M^{\gamma} \rfloor) \;\to\; 0.
+```
+
+Since $`0 \le Z_n \le (1 + \varepsilon) c \log M`$, transferring expectation from $`X`$ to $`Y`$ loses only $`O(K\beta(R) c \log M) = o(\log M)`$, so $`\mathbb{E}[\xi(A_{\mathrm{lo}})] \ge 1 - \zeta`$ where $`\xi(A_{\mathrm{lo}}) := \frac{1}{|I_M|} \sum_{n \in I_M} \frac{\mathbb{E}[Z_n(Y) \mid A_{\mathrm{lo}}]}{(1 + \varepsilon) c \log M} \in [0, 1]`$. By reverse Markov, $`\mathbb{P}(\xi(A_{\mathrm{lo}}) \ge 1 - \sqrt{\zeta}) \ge 1 - \sqrt{\zeta}`$. Thus with probability at least $`1 - \sqrt{\zeta} - \delta \ge \frac{3}{4}`$, the realization $`A_{\mathrm{lo}}`$ is *good*: it satisfies $`|A_{\mathrm{lo}}| \le 2\sqrt{c M \log M}`$, $`\max_{|I| = L} |A_{\mathrm{lo}} \cap I| \le 2\sqrt{c L \log M}`$, and $`\xi(A_{\mathrm{lo}}) \ge 1 - \sqrt{\zeta}`$.
+
+Fix any good realization $`A_{\mathrm{lo}}`$; all probabilities and expectations below are conditioned on $`A_{\mathrm{lo}}`$, under which $`Y|_{J_1}, \dots, Y|_{J_K}`$ are mutually independent. A second reverse Markov on $`n \in I_M`$ yields a subset $`\mathcal{N} \subseteq I_M`$ of size $`|\mathcal{N}| \ge (1 - \zeta^{1/4})|I_M| \ge \frac{1}{2}|I_M|`$ such that every $`n \in \mathcal{N}`$ obeys
+
+```math
+\sum_{j = 1}^{K} \mathbb{E}\big[W_{n, j}^*(Y)\big] \;\ge\; \frac{1}{2}\mathbb{E}\big[Z_n(Y)\big] \;\ge\; (1 - \zeta^{1/4})(1 + \varepsilon)\frac{c}{2}\log M \;\ge\; \left(1 - \frac{\alpha_0}{40}\right)\frac{c}{2}\log M.
+```
+
+Set $`B_0 := \lceil 100 c \log\log M \rceil`$ and split $`W_{n, j}^*(Y) = V_{n, j} + W_{n, j}^{> B_0}`$, where $`V_{n, j} := W_{n, j}^*(Y)\,\mathbf{1}\{W_{n, j}^*(Y) \le B_0\}`$ and $`W_{n, j}^{> B_0} := W_{n, j}^*(Y)\,\mathbf{1}\{B_0 < W_{n, j}^*(Y) \le 2 c \log M\}`$. Put $`\mathcal{N}_1 := \{n \in \mathcal{N} : \sum_j \mathbb{E}[V_{n, j}] \ge (1 - \frac{3\alpha_0}{40})\frac{c}{2}\log M\}`$. Either $`|\mathcal{N}_1| \ge \frac{1}{2}|\mathcal{N}|`$ (Case 1) or $`|\mathcal{N} \setminus \mathcal{N}_1| \ge \frac{1}{2}|\mathcal{N}|`$ (Case 2). In both cases, write $`S_{n, j} := (n - A_{\mathrm{lo}}) \cap (J_j \setminus H_M)`$; every $`b \in S_{n, j}`$ has $`p_b \le M^{-\gamma_0}`$ and $`|S_{n, j}| \le 2\sqrt{c L \log M}`$, so uniformly in $`n, j`$,
+
+```math
+\mathbb{P}\big(W_{n, j}(Y) \ge 1\big) \;\le\; \sum_{b \in S_{n, j}} p_b \;\le\; 2\sqrt{c L \log M}\, M^{-\gamma_0} \;\ll\; M^{\gamma/2 - \gamma_0}(\log M)^{1/2} \;=\; o\!\left(M^{-(\gamma_0 - \gamma)}\right).
+```
+
+Moreover, for any subset $`\mathcal{M} \subseteq I_M`$, the average collision weight $`\Delta_{\mathrm{raw}}(n_1, n_2) := \sum_{j : S_{n_1, j} \neq \emptyset,\, S_{n_2, j} \neq \emptyset} \sum_{b \in S_{n_1, j}} p_b`$ satisfies (summing over $`n_2 \in \mathcal{M}`$ first for fixed $`(a_1, a_2, n_1)`$, giving at most $`|J_j| = L`$ choices of $`n_2`$)
+
+```math
+\frac{1}{|\mathcal{M}|^2}\sum_{n_1, n_2 \in \mathcal{M}} \Delta_{\mathrm{raw}}(n_1, n_2) \;\le\; \frac{L\,|A_{\mathrm{lo}}|^2 \sum_{b \in I_{\mathrm{hi}} \setminus H_M} p_b}{|\mathcal{M}|^2} \;\le\; \frac{L\,(4 c M \log M)\,(M^{1 - \gamma_0})}{|\mathcal{M}|^2} \;\ll\; \frac{M^2}{|\mathcal{M}|^2}\,M^{-(\gamma_0 - \gamma)}\log M.
+```
+
+**Step 2 (Case 1 — Small-jump Esscher IVT tilt):** Suppose $`|\mathcal{N}_1| \ge \frac{1}{2}|\mathcal{N}| \ge \frac{\delta}{4} M`$. For each $`n \in \mathcal{N}_1`$, let $`V(n) := \sum_{j=1}^K V_{n, j}`$, $`\Lambda_n(\lambda) := \log\mathbb{E}[e^{\lambda V(n)}]`$, and $`\mu_n(\lambda) := \Lambda_n'(\lambda) = \sum_{j=1}^K \frac{\mathbb{E}[V_{n, j} e^{\lambda V_{n, j}}]}{\mathbb{E}[e^{\lambda V_{n, j}}]}`$. Since $`\mathbb{E}[V_{n, j}] \le B_0\,\mathbb{P}(W_{n, j} \ge 1) \ll M^{-(\gamma_0 - \gamma)} \log\log M`$ and $`\mu_n(0) \ge (1 - \frac{3\alpha_0}{40})\frac{c}{2}\log M`$, there are at least $`\gg M^{\gamma_0 - \gamma}`$ indices $`j`$ with $`\operatorname{ess\,sup} V_{n, j} \ge 1`$, so $`\lim_{\lambda \to \infty} \mu_n(\lambda) \gg M^{\gamma_0 - \gamma} \gg (1 + 2\alpha_0)\frac{c}{2}\log M`$. Furthermore, for every integer $`v \ge 0`$ and $`\lambda > 0`$, $`v e^{\lambda v} \ge e^{\lambda} v`$, while at $`\lambda = 3\alpha_0`$ we have $`3\alpha_0 B_0 \le 30\log\log M + O(1)`$ (since $`\alpha_0 c \le \frac{1}{10}`$), giving $`e^{3\alpha_0 B_0}\mathbb{P}(V_{n, j} \ge 1) = o(1)`$ uniformly in $`j`$ and hence
+
+```math
+\mu_n(3\alpha_0) \;\ge\; (1 - o(1))\,e^{3\alpha_0}\,\mu_n(0) \;\ge\; (1 - o(1))(1 + 3\alpha_0)\left(1 - \frac{3\alpha_0}{40}\right)\frac{c}{2}\log M \;>\; (1 + 2\alpha_0)\frac{c}{2}\log M.
+```
+
+By continuity and strict monotonicity of $`\mu_n`$, there is a unique $`\lambda_n \in (0, 3\alpha_0)`$ with $`\mu_n(\lambda_n) = (1 + 2\alpha_0)\frac{c}{2}\log M`$. Under the tilted law $`\mathbb{P}_{\lambda_n}`$, $`\operatorname{Var}_{\lambda_n}(V(n)) \le B_0\,\mu_n(\lambda_n)`$, so Chebyshev gives
+
+```math
+\mathbb{P}_{\lambda_n}\!\left(\left|V(n) - \mu_n(\lambda_n)\right| \le \frac{\alpha_0}{2}\mu_n(\lambda_n)\right) \;\ge\; 1 - \frac{4 B_0}{\alpha_0^2 \mu_n(\lambda_n)} \;=\; 1 - o(1).
+```
+
+Define the normalized truncated tilted weights
+
+```math
+\widetilde{W}_n \;:=\; \frac{e^{\lambda_n V(n)}}{\mathbb{E}[e^{\lambda_n V(n)}]}\,\mathbf{1}\!\left\{\left|V(n) - \mu_n(\lambda_n)\right| \le \frac{\alpha_0}{2}\mu_n(\lambda_n)\right\} \qquad (n \in \mathcal{N}_1).
+```
+
+On $`\{\widetilde{W}_n > 0\}`$, $`2 U_Y(n) \ge 2 V(n) \ge (1 - \frac{\alpha_0}{2})(1 + 2\alpha_0) c \log M > (1 + \alpha_0) c \log M`$, while $`V(n) \le (1 + \frac{\alpha_0}{2})(1 + 2\alpha_0)\frac{c}{2}\log M \le (1 + 3\alpha_0)\frac{c}{2}\log M`$. By Jensen's inequality $`\Lambda_n(\lambda_n) \ge \lambda_n \mu_n(0) \ge \lambda_n (1 - \frac{3\alpha_0}{40})\frac{c}{2}\log M`$, so the diagonal second moment satisfies
+
+```math
+\mathbb{E}\big[\widetilde{W}_n^2\big] \;\le\; \exp\!\Big(\lambda_n\big((1 + 3\alpha_0) - (1 - \tfrac{3\alpha_0}{40})\big)\frac{c}{2}\log M\Big) \;\le\; \exp\!\big(4.7\,c\alpha_0^2 \log M\big) \;\le\; M^{\frac{1}{20}(\gamma_0 - \gamma)}.
+```
+
+For $`n_1 \neq n_2 \in \mathcal{N}_1`$, dropping the indicators and using independence of $`Y|_{J_1}, \dots, Y|_{J_K}`$ together with $`(\lambda_{n_1} + \lambda_{n_2}) B_0 \le 60 \log\log M + O(1)`$ gives
+
+```math
+\mathbb{E}\big[\widetilde{W}_{n_1}\widetilde{W}_{n_2}\big] \;\le\; \prod_{j : S_{n_1, j} \neq \emptyset,\, S_{n_2, j} \neq \emptyset} \Big(1 + e^{(\lambda_{n_1} + \lambda_{n_2}) B_0}\,\mathbb{P}(V_{n_1, j} \ge 1)\Big) \;\le\; \exp\!\Big(O\big((\log M)^{60}\big)\,\Delta_{\mathrm{raw}}(n_1, n_2)\Big).
+```
+
+Set $`\Delta(n_1, n_2) := C_0 (\log M)^{60} \Delta_{\mathrm{raw}}(n_1, n_2)`$; by Step 1, its average over $`\mathcal{N}_1^2`$ is $`O(M^{-(\gamma_0 - \gamma)}(\log M)^{61})`$. By Markov's inequality, the fraction of pairs $`(n_1, n_2) \in \mathcal{N}_1^2`$ with $`\Delta(n_1, n_2) > \frac{1}{4}`$ is $`O(M^{-(\gamma_0 - \gamma)}(\log M)^{61})`$. On every bad pair, Cauchy–Schwarz gives $`\mathbb{E}[\widetilde{W}_{n_1}\widetilde{W}_{n_2}] \le M^{\frac{1}{20}(\gamma_0 - \gamma)}`$, so bad pairs contribute $`O(M^{-\frac{19}{20}(\gamma_0 - \gamma)}(\log M)^{61}) = o(1)`$. Letting $`S := \frac{1}{|\mathcal{N}_1|}\sum_{n \in \mathcal{N}_1} \widetilde{W}_n`$, we have $`\mathbb{E}[S] = 1 - o(1)`$ and $`\mathbb{E}[S^2] \le e^{1/4} + o(1) < 1.3`$, so Paley–Zygmund yields
+
+```math
+\mathbb{P}\!\left(\max_{n \in I_M} 2 U_Y(n) \ge (1 + \alpha_0) c \log M \;\Big|\; A_{\mathrm{lo}}\right) \;\ge\; \frac{\mathbb{E}[S]^2}{\mathbb{E}[S^2]} \;\ge\; \frac{1}{2}.
+```
+
+**Step 3 (Case 2 — Large-jump dyadic-bucket binary tilt):** Suppose $`|\mathcal{N} \setminus \mathcal{N}_1| \ge \frac{1}{2}|\mathcal{N}|`$. For every $`n \in \mathcal{N} \setminus \mathcal{N}_1`$, $`\sum_j \mathbb{E}[W_{n, j}^{> B_0}] \ge \frac{\alpha_0}{40} c \log M = \varepsilon_0 c \log M`$. Partition $`(B_0, 2 c \log M]`$ into $`R_{\max} \le \lceil \log_2(2 c \log M) \rceil`$ dyadic levels $`[2^r, 2^{r+1})`$ with $`2^r \ge \frac{1}{2} B_0 \ge 50 c \log\log M`$, and set $`Z_{n, j}^{(r)} := \mathbf{1}\{2^r \le W_{n, j}^*(Y) < 2^{r+1}\} \in \{0, 1\}`$. By pigeonhole, there is a single level $`r^*`$ and a subset $`\mathcal{N}_2 \subseteq \mathcal{N} \setminus \mathcal{N}_1`$ of size $`|\mathcal{N}_2| \ge \frac{|\mathcal{N}|}{2 R_{\max}} \gg \frac{M}{\log\log M}`$ such that every $`n \in \mathcal{N}_2`$ has $`Z^{(r^*)}(n) := \sum_{j=1}^K Z_{n, j}^{(r^*)}`$ with mean
+
+```math
+\nu_n \;:=\; \sum_{j = 1}^{K} \mathbb{P}\big(Z_{n, j}^{(r^*)} = 1\big) \;\ge\; \frac{\varepsilon_0 c \log M}{4 R_{\max}\, 2^{r^*}} \;\ge\; \frac{\varepsilon_0 k^*}{8 R_{\max}}, \qquad k^* \;:=\; \left\lceil \frac{c \log M}{2^{r^*}} \right\rceil \;\ge\; 1.
+```
+
+Observe that $`Z^{(r^*)}(n) \ge k^*`$ implies $`2 U_Y(n) \ge 2^{r^* + 1} k^* \ge 2 c \log M > (1 + \alpha_0) c \log M`$. If some $`n \in \mathcal{N}_2`$ has $`\nu_n \ge 4 k^*`$, then Chebyshev directly gives $`\mathbb{P}(Z^{(r^*)}(n) \ge k^*) \ge 1 - \frac{\nu_n}{(3\nu_n/4)^2} \ge \frac{5}{9} > \frac{1}{2}`$ and we are done immediately! Otherwise, every $`n \in \mathcal{N}_2`$ has $`\nu_n < 4 k^*`$. Because $`\max_j \mathbb{P}(Z_{n, j}^{(r^*)} = 1) = o(M^{-(\gamma_0 - \gamma)})`$, there is a unique $`\lambda_n \in (0, \log\frac{16 k^*}{\nu_n}] \subseteq (0, \log\frac{128 R_{\max}}{\varepsilon_0}]`$ whose tilted Bernoulli sum has mean $`8 k^*`$ and variance $`\le 8 k^*`$. Defining $`\widetilde{W}_n := \frac{e^{\lambda_n Z^{(r^*)}(n)}}{\mathbb{E}[e^{\lambda_n Z^{(r^*)}(n)}]}\,\mathbf{1}\{k^* \le Z^{(r^*)}(n) \le 16 k^*\}`$:
+- Chebyshev under $`\mathbb{P}_{\lambda_n}`$ gives $`\mathbb{E}[\widetilde{W}_n] \ge 1 - \frac{8 k^*}{(7 k^*)^2} \ge \frac{41}{49}`$ uniformly for all $`k^* \ge 1`$;
+- the diagonal second moment obeys $`\mathbb{E}[\widetilde{W}_n^2] \le e^{16 \lambda_n k^*} \le \exp\bigl(16\log(\frac{128 R_{\max}}{\varepsilon_0})\cdot \frac{c\log M}{50 c\log\log M}\bigr) = M^{o(1)}`$;
+- for $`n_1 \neq n_2 \in \mathcal{N}_2`$, since $`Z_{n, j}^{(r^*)} \in \{0, 1\}`$ and $`e^{\lambda_{n_1} + \lambda_{n_2}} \ll (\log\log M)^2`$,
+
+```math
+\mathbb{E}\big[\widetilde{W}_{n_1}\widetilde{W}_{n_2}\big] \;\le\; \exp\!\Big(O\big((\log\log M)^2\big)\,\Delta_{\mathrm{raw}}(n_1, n_2)\Big).
+```
+
+By Step 1, the average of $`(\log\log M)^2 \Delta_{\mathrm{raw}}(n_1, n_2)`$ over $`\mathcal{N}_2^2`$ is $`O(M^{-(\gamma_0 - \gamma)}(\log M)(\log\log M)^4)`$, so bad pairs contribute $`O(M^{-(\gamma_0 - \gamma) + o(1)}) = o(1)`$, and Paley–Zygmund yields $`\mathbb{P}(\max_{n \in I_M} 2 U_Y(n) \ge 2 c \log M \mid A_{\mathrm{lo}}) \ge \frac{(41/49)^2}{e^{1/4} + o(1)} > \frac{1}{2}`$.
+
+**Step 4 (Contradiction):** Integrating over all good $`A_{\mathrm{lo}}`$ (probability $`\ge \frac{3}{4}`$) and transferring back from $`Y`$ to $`X`$ via Lemma 23.1(1) ($`d_{\mathrm{TV}} \le K\beta(R) = o(1)`$) gives
+
+```math
+\mathbb{P}\!\left(\max_{n \in I_M} r_A(n) \ge (1 + \alpha_0) c \log M\right) \;\ge\; \frac{3}{8} - o(1) \;\ge\; \frac{1}{3},
+```
+
+contradicting $`\mathbb{P}(E_{\mathrm{good}}(M)) \ge 1 - \delta > \frac{2}{3}`$ (on which $`\max_{n \in I_M} r_A(n) \le (1 + \varepsilon) c \log M < (1 + \alpha_0) c \log M`$). This proves Part (1).
+
+**Part 2.** Fix any $`\alpha \in (1, \alpha_{\mathrm{mix}}(c, \gamma))`$, so $`\frac{c}{2}(\alpha \log \alpha - \alpha + 1) = \frac{1}{2} - \gamma - 3\eta`$ for some $`\eta > 0`$. Take $`L := \lfloor M^\gamma \rfloor`$, $`R := \lfloor \varepsilon L \rfloor`$, and small $`\delta, \varepsilon > 0`$. For any subinterval $`I \subseteq [1, (\frac{1}{2} - \delta)M]`$ of length $`\asymp \delta M`$, the variance of $`|A \cap I|`$ satisfies
+
+```math
+\operatorname{Var}\big(|A \cap I|\big) \;\le\; \sum_{a \in I} p_a + 2\sum_{a \in I}\sum_{1 \le h \le L} \mathbb{P}(X_a = 1, X_{a+h} = 1) + 2\sum_{\substack{a, a' \in I \\ a' - a > L}} \beta(a' - a) \;=\; O(\sqrt{M \log M}) + o(M^{2\gamma}) \;=\; o(M \log M)
+```
+
+(since $`\sum_{h > L} \beta(h) = o(L^{1 - (1-\gamma)/\gamma}) = o(M^{2\gamma - 1})`$), so $`|A \cap I| = (1 + o(1))\mathbb{E}[|A \cap I|]`$ with probability $`1 - o(1)`$. Define the $`L`$-isolated subset $`A_{\mathrm{lo}}^{\mathrm{iso}} := \{a \in A_{\mathrm{lo}} : \nexists a' \in A_{\mathrm{lo}} \setminus \{a\} \text{ with } |a' - a| \le L\}`$; by hypothesis, $`\mathbb{E}[|A_{\mathrm{lo}} \setminus A_{\mathrm{lo}}^{\mathrm{iso}}|] = o(\sqrt{M \log M})`$, so $`|A_{\mathrm{lo}} \setminus A_{\mathrm{lo}}^{\mathrm{iso}}| = o(\sqrt{M \log M})`$ with probability $`1 - o(1)`$. Partitioning $`[1, (\frac{1}{2}-\delta)M]`$ into $`O(1/\delta)`$ subintervals and choosing the deterministic grid offset $`u_0`$ as in Part (1), with probability $`1 - o(1)`$ over $`A_{\mathrm{lo}}`$ every $`n \in I_M`$ has $`|(n - A_{\mathrm{lo}}^{\mathrm{iso}}) \cap J_j| \le 1`$ deterministically for all $`j = 1, \dots, K`$ and Bernoulli mean
+
+```math
+\mu_n^{\mathrm{iso}} \;:=\; \sum_{j = 1}^{K} \mathbb{E}\big[W_{n, j}^{\mathrm{iso}}(Y) \mid A_{\mathrm{lo}}\big] \;=\; \big(1 - O(\delta + \varepsilon) - o(1)\big)\frac{c}{2}\log M.
+```
+
+Applying the standard binary Esscher tilt at $`\lambda := \log \alpha > 0`$ with window $`[\alpha(1 - \varepsilon)\mu_n^{\mathrm{iso}},\, \alpha(1 + \varepsilon)\mu_n^{\mathrm{iso}}]`$ (choosing $`\delta, \varepsilon`$ small enough so the lower endpoint exceeds $`\frac{1}{2}\alpha' c \log M`$ for a given $`1 < \alpha' < \alpha`$) gives diagonal second moment $`\le M^{\frac{c}{2}(\alpha\log\alpha - \alpha + 1) + \eta} = M^{\frac{1}{2} - \gamma - 2\eta}`$, while the average collision exponent over $`I_M^2`$ is $`O(L M^{-1/2} (\log M)^{3/2}) = O(M^{-(\frac{1}{2} - \gamma)}(\log M)^{3/2})`$. Hence bad pairs contribute $`O(M^{-\eta}) = o(1)`$, and Paley–Zygmund plus Lemma 23.1(1) yields $`\mathbb{P}(\max_{n \in I_M} r_A(n) \ge \alpha' c \log M) \ge \frac{1}{2} - o(1)`$ for all large $`M`$. By Fatou's lemma and Lemma 23.1(2) (tail $`0\text{--}1`$ law), $`\mathbb{P}(\limsup_{n \to \infty} r_A(n)/\log n \ge \alpha' c) = 1`$; letting $`\alpha' \uparrow \alpha_{\mathrm{mix}}(c, \gamma)`$ along a countable sequence completes Part (2). (Exact $`K`$-block Berbee TV decoupling, Case 1 IVT and Case 2 Chebyshev bounds, and empirical overshoot across 1D hard-core Gibbs, soft-core Gibbs, attractive burst $`m`$-dependent, and persistent Markov + deterministic-core models are verified in `verify_theorem23_mixing_gibbs.py`.) $`\blacksquare`$
